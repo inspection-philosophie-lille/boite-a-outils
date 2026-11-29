@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Descartes";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Descartes";
 
 // ============================================
 // DONNÉES DU TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Je pris garde que, **pendant que** je voulais **ainsi** penser que tout était faux, il fallait nécessairement que moi, qui le pensais, fusse quelque chose. [2] Et remarquant que cette vérité : « je pense, **donc** je suis » était si ferme et si assurée, je jugeai que je pouvais la recevoir sans scrupule pour le premier principe de la philosophie. [3] **Ensuite**, examinant avec attention ce que j'étais, je vis que je pouvais feindre que je n'avais aucun corps et qu'il n'y avait aucun monde ni aucun lieu où je fusse ; **mais** que je ne pouvais pas feindre pour cela que je n'étais point. [4] **Au contraire**, de cela même que je pensais à douter de la vérité des autres choses, il suivait **très évidemment** et **très certainement** que j'étais. [5] **Tandis que**, **si** j'eusse **seulement** cessé de penser, **bien que** tout le reste de ce que j'avais imaginé eût été vrai, je n'avais aucune raison de croire que j'eusse été. [6] **Ainsi** je connus que j'étais une substance dont toute l'essence ou la nature n'est que de penser. [7] **Par conséquent**, ce moi – **c'est-à-dire** l'âme – est **entièrement** distinct du corps. »",
 	source: "René DESCARTES, <em>Discours de la méthode</em>, 4e partie, in <em>Œuvres et Lettres</em>, éd. André Bridoux, Bibliothèque de la Pléiade, Gallimard, 1953, pp.147-148."
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
     { 
         question: "Question n°1 : Que découvre Descartes en doutant de tout ?",
         answers: [
@@ -525,7 +525,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
     nodes: [
         { key: 0, parent: null, text: "Le cogito" },
         
@@ -560,7 +560,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -583,7 +583,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "start",

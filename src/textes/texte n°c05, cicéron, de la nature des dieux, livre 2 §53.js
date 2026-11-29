@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est lu par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Cicéron (De la nature des dieux)";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Cicéron (De la nature des dieux)";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Mais quelle n’est pas la bienveillance de la nature qui, pour nous alimenter, produit en quantité des fruits si variés et si délicieux, et cela non pas au même moment de l’année, mais de façon que nous ayons constamment un plaisir nouveau à goûter et une récolte nouvelle à faire ! [2] Avec quelle opportunité, quel profit non seulement pour les hommes mais pour les bêtes et pour la végétation soufflent les vents étésiens qui empêchent la chaleur de devenir excessive et rendent aussi plus sûres et plus rapides les traversées maritimes […]. [3] Ainsi, quel que soit le point de vue où l’on se place, on arrive à cette conclusion qu’une intelligence et un calcul divins ont présidé à l’arrangement merveilleux de ce monde, pour la conservation et le salut de tous ses habitants. [4] On demandera ici pour quels êtres tant de dispositions s’étendant à tant d’objets ont pu être prises. [5] Est-ce en faveur des arbres et des végétaux en général qui, bien que dépourvus de sentiment, possèdent une sorte d’activité interne qui les fait se maintenir en vie ? [6] Mais cela est absurde. [7] Est-ce en faveur des bêtes ? [8] Il n’est pas plus probable que les dieux aient pris tant de peine pour des êtres muets et sans connaissance. [9] Pour qui donc le monde a-t-il été fait, qui nous le dira ? [10] Pour les êtres animés qui ont la raison en partage. [11] Ce sont les dieux et les hommes au-dessus desquels il n’y a rien, car la raison est de toutes choses celle qui vaut le plus. [12] Il est donc à croire que le monde, avec tout ce qu’il contient a été fait pour les dieux et pour les hommes. »",
 	source: "Cicéron, <em>De la nature des dieux</em>, Livre II, 53"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Qui est l'auteur de ce texte ?",
 		answers: ["Sénèque", "Cicéron", "Lucrèce"],
@@ -332,7 +329,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Providence et finalité du monde (Cicéron)" },
 		{ key: 1, parent: 0, text: "Les bienfaits de la nature" },
@@ -355,7 +352,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -380,7 +377,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

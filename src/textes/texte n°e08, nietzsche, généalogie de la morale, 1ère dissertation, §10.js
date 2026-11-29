@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Nietzsche";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Nietzsche";
 
 // ============================================
 // DONNÉES DU TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] La morale des maîtres et la morale des esclaves s'opposent **radicalement**. [2] **D'un côté**, les forts appellent « bon » leur propre mode d'existence. [3] **De l'autre**, les faibles, par ressentiment, qualifient de « mauvais » tout ce qui est fort. [4] **Ainsi**, le jugement de valeur naît **soit** d'une affirmation de soi, **soit** d'une négation de l'autre. [5] **En effet**, la morale des esclaves a besoin, pour exister, de poser un monde extérieur hostile. [6] **Par conséquent**, elle invente le « sujet libre » et le « méchant » pour pouvoir condamner. [7] **Mais** cette condamnation est une vengeance imaginaire. [8] **Car** le ressentiment est impuissant à agir directement. [9] **C'est pourquoi** il crée des valeurs réactives, **telles que** l'altruisme et la pitié. [10] **Or**, ces valeurs nient la vie **alors que** la morale noble l'affirme joyeusement. [11] **Donc**, il faut dépasser la morale pour une évaluation qui dise « oui » à la vie. »",
 	source: "Friedrich NIETZSCHE, <em>Généalogie de la morale</em>, Première dissertation, §10, trad. Philippe Choulet, Le Livre de Poche, 2000, pp.45-46."
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
     { 
         question: "Question n°1 : Combien de types de morale Nietzsche distingue-t-il ?",
         answers: [
@@ -525,7 +525,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
     nodes: [
         { key: 0, parent: null, text: "Morale des maîtres et morale des esclaves" },
         
@@ -570,7 +570,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -593,7 +593,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

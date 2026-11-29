@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Nietzsche";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Nietzsche";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« Le mensonge. — [1] Pourquoi la plupart du temps les hommes, dans la vie de tous les jours, disent-ils la vérité ? — [2] Assurément ce n'est pas parce qu'un Dieu a défendu le mensonge. [3] Mais c'est premièrement : parce que cela est plus aisé, le mensonge exigeant invention, dissimulation et mémoire. ([4] Voilà pourquoi Swift dit : Celui qui énonce un mensonge se rend rarement compte du lourd fardeau qu'il s'impose ; il lui faut en effet, pour soutenir un mensonge, en inventer vingt autres.) [5] C'est ensuite : parce qu'en des circonstances simples, il est avantageux de parler franc : Je veux ceci, j'ai fait ceci, et ainsi de suite ; donc parce que la voie de la contrainte et de l'autorité est plus sûre que celle de la ruse. — [6] Mais pour peu qu'un enfant ait été élevé dans des circonstances domestiques compliquées, il se sert tout aussi naturellement du mensonge et dit involontairement toujours ce qui répond à son intérêt : un sens de la vérité, une répugnance au mensonge en soi, lui sont tout à fait étrangers et inaccessibles, et il ment en toute innocence. »",
 	source: "Friedrich NIETZSCHE, <em>Humain, trop humain</em>, 1ère partie, §54, Mercure de France (1906), pp.88-89"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ (inchangées — déjà alignées sur ce texte)
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Quelle question Nietzsche pose-t-il au début du texte ?", answers: ["pourquoi les hommes mentent-ils souvent ?","pourquoi les hommes disent-ils la vérité la plupart du temps ?","quel est l'origine du sens moral ?"], correct: 2, explanation: "Nietzsche commence par : « Pourquoi la plupart du temps les hommes, dans la vie de tous les jours, disent-ils la vérité ? » Cette question inaugurale est typique de la démarche généalogique nietzschéenne : partir d'un fait apparemment évident pour en interroger les causes profondes. En posant cette question, Nietzsche s'attaque à l'une des évidences morales les plus solidement établies : la préférence naturelle pour la vérité. Cette interrogation prépare le renversement de perspective qui va suivre : la véracité n'est pas une vertu innée mais une pratique dont il faut expliquer l'origine et la persistance." },
 	{ question: "Question n°2 : Pourquoi selon Nietzsche ce n'est pas par obéissance à une interdiction divine ?", answers: ["parce que Dieu n'existe pas","parce que Nietzsche cherche des explications naturelles et non transcendantes","parce que la religion encourage le mensonge"], correct: 2, explanation: "Nietzsche affirme : « Assurément ce n'est pas parce qu'un Dieu a défendu le mensonge. » Cette déclaration rejette d'emblée les explications religieuses et métaphysiques traditionnelles. Elle révèle la méthode naturaliste de Nietzsche qui cherche à expliquer les phénomènes moraux par des causes terrestres et psychologiques plutôt que par des commandements divins. Ce refus des explications transcendantes s'inscrit dans le projet plus large de « désensibilisation » du monde et de critique des valeurs chrétiennes. Nietzsche veut montrer que nos comportements moraux ont des origines humaines, trop humaines, et non célestes." },
 	{ question: "Question n°3 : Quelle est la première raison avancée par Nietzsche ?", answers: ["parce que dire la vérité est plus facile","parce que le mensonge est moralement supérieur","parce que la société punit le mensonge"], correct: 1, explanation: "Nietzsche explique : « premièrement : parce que cela est plus aisé, le mensonge exigeant invention, dissimulation et mémoire. » Cette première raison est purement pragmatique et psychologique : la vérité demande moins d'effort cognitif que le mensonge. Cette analyse réduit la véracité à une question d'économie psychique plutôt que de moralité. Nietzsche démythifie ainsi la vérité en la ramenant à un calcul d'énergie mentale. Cette perspective utilitariste contraste radicalement avec les justifications morales ou métaphysiques traditionnelles, montrant comment des considérations triviales peuvent expliquer des comportements apparemment nobles." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE — RÉÉCRITE POUR LE TEXTE SUR LE MENSONGE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Le mensonge" },
 		{ key: 1, parent: 0, text: "La question" },
@@ -104,7 +104,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -128,7 +128,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

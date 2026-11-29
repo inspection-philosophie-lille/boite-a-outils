@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est lu par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Pascal (Pensées, fr. 434)";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Pascal (Pensées, fr. 434)";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Les principales forces des pyrrhoniens, je laisse les moindres, sont que nous n’avons aucune certitude de la vérité de ces principes, hors la foi et la révélation, sinon en (ce) que nous les sentons naturellement en nous. [2] Or ce sentiment naturel n’est pas une preuve convaincante de leur vérité, puisque n’y ayant point de certitude hors la foi, si l’homme est créé par un dieu bon, par un démon méchant ou à l’aventure, il est en doute si ces principes nous sont donnés ou véritables, ou faux, ou incertains selon notre origine. [3] De plus que personne n’a d’assurance, hors de la foi, s’il veille ou s’il dort, vu que durant le sommeil on croit veiller aussi fermement que nous faisons ; on croit voir les espaces, les figures, les mouvements ; on sent couler le temps, on le mesure ; et enfin on agit de même qu’éveillé ; de sorte que la moitié de la vie se passant en sommeil par notre propre aveu, ou, quoiqu’il nous en paraisse, nous n’avons aucune idée du vrai, tous nos sentiments étant alors des illusions, qui sait si cette autre moitié de la vie où nous pensons veiller n’est pas un autre sommeil un peu différent du premier, dont nous nous éveillons quand nous pensons dormir ?\n[4] Voilà les principales forces de part et d’autre.\n[5] Je laisse les moindres, comme les discours que font les pyrrhoniens contre les impressions de la coutume, de l’éducation, des mœurs, des pays, et les autres choses semblables, qui, quoiqu’elles entraînent la plus grande partie des hommes communs, qui ne dogmatisent que sur ces vains fondements, sont renversés par le moindre souffle des pyrrhoniens. [6] On n’a qu’à voir leurs livres, si l’on n’en est pas assez persuadé ; on le deviendra bien vite, et peut-être trop.\n[7] Je m’arrête à l’unique fort des dogmatistes qui est qu’en parlant de bonne foi et sincèrement on ne peut douter des principes naturels. [8] Contre quoi les pyrrhoniens opposent, en un mot, l’incertitude de notre origine qui enferme celle de notre nature ; à quoi les dogmatistes sont encore à répondre depuis que le monde dure. […]\n[9] Quelle chimère est-ce donc que l’homme ? [10] Quelle nouveauté, quel monstre, quel chaos, quel sujet de contradiction, quel prodige ! [11] Juge de toutes choses, imbécile ver de terre ; dépositaire du vrai, cloaque d’incertitude et d’erreur ; gloire et rebut de l’univers.\n[12] Qui démêlera cet embrouillement ? [13] La nature confond les pyrrhoniens et la raison confond les dogmatiques. [14] Que deviendrez-vous donc, ô hommes qui cherchez quelle est votre véritable condition par votre raison naturelle ? [15] Vous ne pouvez fuir une de ces sectes ni subsister dans aucune.\n[16] Connaissez donc, superbe, seul paradoxe vous êtes à vous-même. [17] Humiliez-vous raison impuissante ; taisez-vous, nature imbécile ; apprenez que l’homme passe infiniment l’homme, et entendez de votre maître votre condition véritable que vous ignorez. [18] Écoutez Dieu. »",
 	source: "Blaise Pascal, <em>Pensées</em>, fragment n° 434 (éd. Brunschvicg)"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Qui est l'auteur de ce texte ?",
 		answers: ["René Descartes", "Blaise Pascal", "Michel de Montaigne"],
@@ -332,7 +329,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "L'impasse de la raison et la nécessité de la foi (Pascal)" },
 		{ key: 1, parent: 0, text: "La force des Pyrrhoniens" },
@@ -359,7 +356,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -383,7 +380,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

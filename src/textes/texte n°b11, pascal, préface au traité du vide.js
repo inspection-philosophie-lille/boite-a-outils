@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de PASCAL";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de PASCAL";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Les ruches des abeilles étaient **aussi** bien mesurées il y a mille ans qu'aujourd'hui, et chacune d'elles forme cet hexagone **aussi** exactement la première fois que la dernière. [2] Il en est **de même** de tout ce que les animaux produisent par ce mouvement occulte. [3] La nature les instruit à mesure que la nécessité les presse ; **mais** cette science fragile se perd avec les besoins qu'ils en ont : **comme** ils la reçoivent sans étude ils n'ont pas le bonheur de la conserver ; et toutes les fois qu'elle leur est donnée, elle leur est nouvelle, **puisque**, la nature n'ayant pour objet que de maintenir les animaux dans un ordre de perfection bornée elle leur inspire cette science nécessaire, toujours égale, **de peur qu'**ils ne tombent dans le dépérissement, et ne permet pas qu'ils y ajoutent, **de peur qu'**ils ne passent les limites qu'elle leur a prescrites. [4] Il n'en est pas **de même** de l'homme qui n'est produit que pour l'infinité. [5] Il est dans l'ignorance au premier Age de sa vie ; **mais** il s'instruit sans cesse dans son progrès : **car** il tire avantage **non seulement** de sa propre expérience, **mais encore** de celle de ses prédécesseurs, **parce qu'**il garde toujours dans sa mémoire les connaissances qu'il s'est une fois acquises, et que celles des anciens lui sont toujours présentes dans les livres qu'ils en ont laissés. »",
 	source: "Blaise PASCAL, <em>Préface au Traité du vide</em> (1651)"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Que remarque Pascal à propos des ruches des abeilles ?", answers: ["Elles changent constamment","Elles étaient aussi bien mesurées il y a mille ans qu'aujourd'hui","Elles sont imparfaites"], correct: 2, explanation: "Pascal affirme : « Les ruches des abeilles étaient aussi bien mesurées il y a mille ans qu'aujourd'hui. » Cette observation souligne la fixité et la perfection constante de la production animale. Les abeilles construisent leurs ruches avec une précision géométrique qui ne varie pas à travers le temps. Cette régularité contraste avec le progrès humain, qui est accumulation et dépassement continus. Pascal utilise cet exemple pour illustrer la différence entre l'instinct animal et la raison humaine." },
 	{ question: "Question n°2 : Comment les abeilles forment-elles leur hexagone selon Pascal ?", answers: ["Imparfaitement","Aussi exactement la première fois que la dernière","Différemment selon les époques"], correct: 2, explanation: "Pascal affirme que chaque abeille « forme cet hexagone aussi exactement la première fois que la dernière ». Cette précision constante montre que l'abeille n'apprend pas : elle produit son ouvrage avec une perfection immédiate et invariable. Il n'y a ni progrès ni régression dans la production animale. Cette fixité est le signe de l'instinct, qui est une science infuse et bornée. Elle contraste avec la perfectibilité humaine, qui procède par accumulation et dépassement." },
 	{ question: "Question n°3 : À quoi Pascal compare-t-il la production des abeilles ?", answers: ["À l'art humain","À tout ce que les animaux produisent par ce mouvement occulte","À la science"], correct: 2, explanation: "Pascal affirme qu'« il en est de même de tout ce que les animaux produisent par ce mouvement occulte ». L'expression « mouvement occulte » désigne l'instinct, cette force secrète qui pousse les animaux à agir de manière déterminée sans apprentissage ni réflexion. Pascal généralise l'observation faite sur les abeilles : tous les animaux produisent de manière identique et invariable, par instinct. Cette uniformité de la production animale contraste avec la diversité et le progrès de la production humaine." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Animal et homme" },
 		{ key: 1, parent: 0, text: "L'animal et l'instinct" },
@@ -107,7 +107,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -131,7 +131,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

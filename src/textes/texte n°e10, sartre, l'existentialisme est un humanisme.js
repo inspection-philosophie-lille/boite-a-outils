@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Sartre";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Sartre";
 
 // ============================================
 // DONNÉES DU TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] L'homme est condamné à être libre. [2] Condamné, **parce que** il ne s'est pas créé lui-même ; et **pourtant** libre, **parce que**, une fois jeté dans le monde, il est responsable de tout ce qu'il fait. [3] **Ainsi**, l'existentialiste affirme que l'existence précède l'essence. [4] **C'est-à-dire** que l'homme existe **d'abord**, se rencontre, surgit dans le monde, et qu'il se définit après. [5] **En effet**, il n'y a pas de nature humaine préétablie. [6] **Par conséquent**, l'homme est ce qu'il se fait. [7] **Mais** cela ne signifie pas qu'il est n'importe quoi. [8] **Car**, en se choisissant, il choisit en même temps tous les hommes. [9] **Donc**, notre responsabilité est beaucoup plus grande que nous ne pourrions le supposer, **puisque** elle engage l'humanité entière. [10] **Aussi** l'angoisse est-elle le sentiment même de cette responsabilité totale. [11] En résumé, l'homme est un projet qui se vit subjectivement. »",
 	source: "Jean-Paul SARTRE, <em>L'existentialisme est un humanisme</em>, Éditions Nagel, 1946, pp.36-37"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
     { 
         question: "Question n°1 : À quoi l'homme est-il condamné selon Sartre ?",
         answers: [
@@ -525,7 +525,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
     nodes: [
         { key: 0, parent: null, text: "L'existentialisme" },
         
@@ -566,7 +566,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -590,7 +590,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "start",

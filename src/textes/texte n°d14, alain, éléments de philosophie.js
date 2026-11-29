@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est lu par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte d'Alain (Éléments de philosophie)";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte d'Alain (Éléments de philosophie)";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] L'idée fataliste, c'est que ce qui est écrit ou prédit se réalisera quelles que soient les causes ; les fables d'Eschyle tué par la chute d'une maison, et du fils du roi qui périt par l'image d'un Lion nous montrent cette superstition à l'état naïf. [2] Et le proverbe dit de même que l'homme qui est né pour être noyé ne sera jamais pendu. [3] Au lieu que, selon le déterminisme, le plus petit changement écarte de grands malheurs, ce qui fait qu'un malheur bien clairement prédit n'arriverait point. [4] Mais on sait que le fatalisme ne se rend pas pour si peu. [5] Si le malheur a été évité, c'est que fatalement il devait l'être. [6] Il était écrit que tu guérirais, mais il l'était aussi que tu prendrais le remède, que tu demanderais le médecin, et ainsi de suite. [7] Le fatalisme se transforme ainsi en un déterminisme théologique ; et l'oracle devient un dieu parfaitement instruit, qui voit d'avance les effets parce qu'il voit aussi les causes. [8] Il reste à disputer si c'est la bonté de Dieu ou sa sagesse qui l'emportera. [9] Ces jeux de paroles sont sans fin. »",
 	source: "Alain (Émile-Auguste Chartier), <em>Éléments de philosophie</em>, coll. Idées, Gallimard, p. 240"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Qui est l'auteur de ce texte ?",
 		answers: ["Émile-Auguste Chartier (Alain)", "Henri Bergson", "Jean-Paul Sartre"],
@@ -332,7 +329,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Fatalisme vs Déterminisme (Alain)" },
 		{ key: 1, parent: 0, text: "L'idée fataliste (Superstition)" },
@@ -354,7 +351,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -378,7 +375,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

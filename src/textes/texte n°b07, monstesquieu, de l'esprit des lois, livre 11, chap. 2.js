@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de MONTESQUIEU";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de MONTESQUIEU";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] **Il est vrai que** dans les démocraties le peuple paraît faire ce qu'il veut ; **mais** la liberté politique ne consiste point à faire ce que l'on veut. [2] Dans un Etat, **c'est-à-dire** dans une société où il y a des lois, la liberté ne peut consister qu'à vouloir faire ce que l'on doit vouloir, et à n'être pas contraint de faire ce que l'on ne doit pas vouloir.\n[3] Il faut se mettre dans l'esprit ce que c'est que l'indépendance, et ce que c'est que la liberté. [4] La liberté est le droit de faire tout ce que les lois permettent ; et **si** un citoyen pouvait faire ce qu'elles défendent, il n'aurait plus de liberté, **parce que** les autres auraient **tout de même** ce pouvoir. »",
 	source: "MONTESQUIEU, <em>De l'esprit des lois</em> (1748) Livre XI, chap. II, 3, pp 394-395, Bibliothèque de la Pléiade 1970 (GF, tome I, pp 291-292)"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Que paraît faire le peuple dans les démocraties selon Montesquieu ?", answers: ["Ce qu'il doit","Ce qu'il veut","Ce que la loi permet"], correct: 2, explanation: "Montesquieu affirme : « Il est vrai que dans les démocraties le peuple paraît faire ce qu'il veut. » Cette observation reconnaît l'apparence de liberté qui caractérise les régimes démocratiques : le peuple semble agir selon sa volonté, sans contrainte extérieure. Mais Montesquieu introduit immédiatement une restriction : cette apparence ne suffit pas à définir la liberté politique. Le verbe « paraît » est essentiel : il signale que cette apparence peut être trompeuse." },
 	{ question: "Question n°2 : En quoi ne consiste pas la liberté politique selon Montesquieu ?", answers: ["À faire ce que l'on veut","À obéir aux lois","À vouloir ce que l'on doit"], correct: 1, explanation: "Montesquieu affirme clairement : « la liberté politique ne consiste point à faire ce que l'on veut. » Cette négation est fondamentale : elle écarte une conception courante mais erronée de la liberté comme absence de contrainte ou satisfaction de tous les désirs. Pour Montesquieu, faire tout ce que l'on veut n'est pas la liberté mais l'indépendance, voire la licence. La liberté politique est autre chose : elle consiste à vouloir ce que l'on doit vouloir et à ne pas être contraint de faire ce que l'on ne doit pas vouloir." },
 	{ question: "Question n°3 : Dans quel cadre Montesquieu définit-il la liberté ?", answers: ["Dans l'état de nature","Dans un Etat, c'est-à-dire une société où il y a des lois","Dans une famille"], correct: 2, explanation: "Montesquieu précise le cadre de sa définition : « Dans un Etat, c'est-à-dire dans une société où il y a des lois. » La liberté politique n'existe que dans une société organisée par des lois. C'est une liberté civile et politique, non une liberté naturelle ou métaphysique. Cette précision est essentielle : Montesquieu ne parle pas de la liberté en général mais de la liberté du citoyen dans un Etat de droit. La loi est la condition de la liberté politique, non son obstacle." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "La liberté politique" },
 		{ key: 1, parent: 0, text: "Apparence dans les démocraties" },
@@ -100,7 +100,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -124,7 +124,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

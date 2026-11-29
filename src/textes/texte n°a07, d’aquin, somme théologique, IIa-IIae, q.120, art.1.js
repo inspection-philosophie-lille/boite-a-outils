@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de D'AQUIN";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de D'AQUIN";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Nous avons dit, à propos de l'étude des lois, que les actes humains soumis aux lois portent sur des situations singulières qui peuvent varier à l'infini. [2] Il est **donc** impossible d'instituer une loi qui ne serait jamais dans aucun cas en défaut. [3] **Pour** établir une loi, les législateurs considèrent les conditions générales ; **mais** l'observance de cette loi serait dans certaines situations contraire à la justice et au bien commun que la loi entend sauvegarder. [4] Par exemple, la loi déclare qu'il faut rendre un dépôt, ce qui est juste dans la généralité des cas particuliers, **mais** peut devenir dangereux dans des cas particuliers, tel le fou qui réclame l'épée qu'il a déposée, ou l'individu qui demande son dépôt **pour** trahir sa patrie. [5] En pareilles circonstances et en d'autres semblables, il serait mal d'obéir à la loi, et le bien consiste à transgresser la lettre de la loi **pour** rester fidèle à l'esprit de justice et à l'exigence du bien commun. »",
 	source: "THOMAS D'AQUIN, <em>Somme théologique</em>, Secunda Secundae (IIa-IIae), q.120, art.1, trad. A. Lemonnyer o. p., Paris, Desclée & Brouwer/Le Cerf, pp.584-585"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Que portent les actes humains soumis aux lois selon Thomas d'Aquin ?", answers: ["sur des situations universelles et immuables","sur des situations singulières qui peuvent varier à l'infini","sur des principes métaphysiques"], correct: 2, explanation: "Thomas d'Aquin déclare : « les actes humains soumis aux lois portent sur des situations singulières qui peuvent varier à l'infini. » Cette affirmation fondamentale souligne le caractère concret et variable des situations auxquelles s'appliquent les lois, ce qui explique pourquoi aucune loi générale ne peut prévoir tous les cas particuliers." },
 	{ question: "Question n°2 : Que peut-on dire d'une loi qui ne serait jamais en défaut ?", answers: ["qu'elle est possible et souhaitable","qu'elle est impossible à instituer","qu'elle existe dans la loi divine"], correct: 2, explanation: "« Il est donc impossible d'instituer une loi qui ne serait jamais dans aucun cas en défaut. » Cette conclusion logique découle directement de la nature variable des situations humaines. Thomas d'Aquin affirme ainsi l'imperfection nécessaire des lois humaines, qui ne peuvent jamais atteindre une perfection absolue dans leur application." },
 	{ question: "Question n°3 : Que considèrent les législateurs pour établir une loi ?", answers: ["tous les cas particuliers possibles","les conditions générales","uniquement les situations exceptionnelles"], correct: 2, explanation: "« Pour établir une loi, les législateurs considèrent les conditions générales. » Cette approche est nécessaire car il serait impossible de prévoir tous les cas particuliers. Cependant, cette généralité inhérente aux lois crée le problème des exceptions où l'application stricte de la loi peut devenir injuste." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "L'équité" },
 		{ key: 1, parent: 0, text: "Le problème" },
@@ -107,7 +107,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -131,7 +131,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

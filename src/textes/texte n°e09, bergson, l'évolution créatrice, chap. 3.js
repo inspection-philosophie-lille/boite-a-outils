@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Bergson";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Bergson";
 
 // ============================================
 // DONNÉES DU TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] L'intelligence et l'instinct sont deux directions divergentes de l'évolution de la vie. [2] **En effet**, l'intelligence est tournée vers la matière inerte ; **au contraire**, l'instinct est en affinité avec la vie. [3] **Cependant**, l'intelligence humaine a pour caractère de ne pas comprendre la vie. [4] **Car** elle applique à ce qui est mouvant des formes fixes. [5] **Ainsi**, elle analyse le devenir **mais** ne le saisit pas dans sa durée réelle. [6] Par exemple, elle découpe le temps en instants identiques, **tandis que** la durée est hétérogène et créatrice. [7] **C'est pourquoi** une philosophie intuitive est nécessaire. [8] **En d'autres termes**, il faut coïncider avec le mouvement même de la réalité. [9] **Or**, cela est possible par l'intuition, qui est l'instinct devenu désintéressé. [10] **Par conséquent**, la métaphysique doit être l'expérience vécue de la durée. [11] **Finalement**, comprendre la vie exige un effort pour se placer en elle, et non pour l'observer du dehors. »",
 	source: "Henri BERGSON, <em>L'évolution créatrice</em>, chap.III, in <em>Œuvres</em>, éd. André Robinet, PUF, 1959, pp.730-731"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
     { 
         question: "Question n°1 : Que sont l'intelligence et l'instinct selon Bergson ?",
         answers: [
@@ -525,7 +525,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
     nodes: [
         { key: 0, parent: null, text: "Intelligence et intuition" },
         
@@ -566,7 +566,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -590,7 +590,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

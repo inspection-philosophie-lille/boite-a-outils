@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est lu par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Descartes (Préface aux Principes)";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Descartes (Préface aux Principes)";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Or c’est proprement avoir les yeux fermés, sans tâcher jamais de les ouvrir, que de vivre sans philosopher ; et le plaisir de voir toutes les choses que notre vue découvre n’est point comparable à la satisfaction que donne la connaissance de celles qu’on trouve par la philosophie ; et, enfin, cette étude est plus nécessaire pour régler nos mœurs et nous conduire en cette vie, que n’est l’usage de nos yeux pour guider nos pas. [2] Les bêtes brutes, qui n’ont que leur corps à conserver, s’occupent continuellement à chercher de quoi le nourrir ; mais les hommes, dont la principale partie est l’esprit, devraient employer leurs principaux soins à la recherche de la sagesse qui en est la vraie nourriture ; et je m’assure aussi qu’il y en a plusieurs qui n’y manqueraient pas, s’ils avaient espérance d’y réussir, et qu’ils sussent combien ils en sont capables. [3] Il n’y a point d’âme tant soit peu noble qui demeure si fort attachée aux objets des sens qu’elle ne s’en détourne quelque fois pour souhaiter quelque autre plus grand bien, nonobstant qu’elle ignore souvent en quoi il consiste (...) »",
 	source: "René Descartes, <em>Préface aux Principes de la philosophie</em>, 1644"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Qui est l'auteur de ce texte ?",
 		answers: ["Blaise Pascal", "René Descartes", "Emmanuel Kant"],
@@ -332,7 +329,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Nécessité de la philosophie (Descartes)" },
 		{ key: 1, parent: 0, text: "1. Vivre sans philosopher" },
@@ -356,7 +353,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -380,7 +377,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

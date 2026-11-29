@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est lu par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Platon (Protagoras)";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Platon (Protagoras)";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Au moment de produire à la lumière les races mortelles, les dieux ordonnèrent à Prométhée et à Epiméthée de distinguer entre elles toutes les qualités dont elles avaient à être pourvues. [2] Epiméthée demanda à Prométhée de lui laisser le soin de faire lui-même la distribution. (…) [3] Dans cette distribution, il donne aux uns la force sans la vitesse ; aux plus faibles, il attribue le privilège de la rapidité ; à certains il accorde des armes. (…) [4] Bref, entre toutes les qualités, il maintient un équilibre. (…) [5] Après qu'il les ait prémunis suffisamment contre les destructions réciproques, il s'occupa de les défendre contre les intempéries qui viennent de Zeus, les revêtant de poils touffus et de peaux épaisses, abris contre le froid, abris aussi contre la chaleur. (…) [6] Or Epiméthée, dont la sagesse était imparfaite, avait déjà dépensé, sans y prendre garde, toutes les facultés en faveur des animaux, et il lui restait encore à pourvoir l'espèce humaine. (…) [7] Dans cet embarras, survient Prométhée pour inspecter le travail. [8] Celui-ci voit toutes les autres races harmonieusement équipées, et l'homme nu, sans chaussures, sans couvertures, sans armes. (…) [9] Prométhée, devant cette difficulté, ne sachant quel moyen de salut trouver l'homme, se décide à dérober l'habileté artiste d'Héphaestos et d'Athéna, et en même temps le feu — car, sans le feu, il était impossible que cette habilité rendit aucun service — puis, cela fait, il en fit présent à l'homme. [10] C'est ainsi que l'homme fut mis en possession des arts utiles à la vie. »",
 	source: "Platon, <em>Protagoras</em>, 320d-321d"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Qui est l'auteur de ce texte ?",
 		answers: ["Aristote", "Platon", "Homère"],
@@ -332,7 +329,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Le mythe de Prométhée et Épiméthée (Platon)" },
 		{ key: 1, parent: 0, text: "La commande divine" },
@@ -355,7 +352,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -379,7 +376,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

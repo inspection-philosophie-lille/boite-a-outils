@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Cicéron";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Cicéron";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] **Ainsi**, **quel que soit** le point de vue où l'on se place, on arrive à cette conclusion qu'une intelligence et un calcul divins ont présidé à l'arrangement merveilleux de ce monde, pour la conservation et le salut de tous ses habitants. [2] On demandera ici **pour quels** êtres tant de dispositions s'étendant à tant d'objets ont pu être prises. [3] Est-ce en faveur des arbres et des végétaux en général qui, **bien que** dépourvus de sentiment, possèdent une sorte d'activité interne qui les fait se maintenir en vie ? [4] **Mais** cela est absurde. [5] Est-ce en faveur des bêtes ? [6] Il n'est pas plus probable que les dieux aient pris tant de peine pour des êtres muets et sans connaissance. [7] **Pour qui donc** le monde a-t-il été fait, qui nous le dira ? Pour les êtres animés qui ont la raison en partage. [8] Ce sont les dieux et les hommes au-dessus desquels il n'y a rien, **car** la raison est de toutes choses celle qui vaut le plus. [9] Il est **donc** à croire que le monde, avec tout ce qu'il contient a été fait pour les dieux et pour les hommes. »",
 	source: "CICÉRON, <em>De la nature des dieux</em>, livre II, chap. 53, Paris, Garnier, 1935"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Quelle est la conclusion à laquelle Cicéron arrive au début du texte ?", answers: ["Le monde est le fruit du hasard","Une intelligence et un calcul divins ont présidé à l'arrangement du monde","Le monde est éternel et incréé"], correct: 2, explanation: "Cicéron affirme explicitement : « on arrive à cette conclusion qu'une intelligence et un calcul divins ont présidé à l'arrangement merveilleux de ce monde. » Cette thèse est centrale dans le stoïcisme, dont Cicéron se fait ici le porte-parole. Elle postule que l'ordre du monde n'est pas le produit du hasard mais d'une providence rationnelle et bienveillante." },
 	{ question: "Question n°2 : Dans quel but le monde a-t-il été arrangé selon Cicéron ?", answers: ["Pour le plaisir des dieux","Pour la conservation et le salut de tous ses habitants","Pour servir de spectacle aux hommes"], correct: 2, explanation: "Cicéron précise que l'arrangement du monde a été fait « pour la conservation et le salut de tous ses habitants. » Cette finalité bienveillante de la providence divine est caractéristique de la théologie stoïcienne. Le monde n'est pas indifférent au sort de ses créatures : il est ordonné à leur préservation et à leur bien-être." },
 	{ question: "Question n°3 : Quelle question Cicéron pose-t-il après avoir établi la finalité du monde ?", answers: ["Comment le monde a-t-il été créé ?","Pour quels êtres tant de dispositions ont-elles été prises ?","Quand le monde a-t-il été créé ?"], correct: 2, explanation: "Cicéron formule la question suivante : « On demandera ici pour quels êtres tant de dispositions s'étendant à tant d'objets ont pu être prises. » Cette question porte sur les destinataires de la providence divine. Il s'agit de déterminer à qui profite l'ordre merveilleux du monde. La réponse à cette question permettra de comprendre la place de l'homme dans le cosmos." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Finalité du monde" },
 		{ key: 1, parent: 0, text: "Conclusion initiale" },
@@ -103,7 +103,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -127,7 +127,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

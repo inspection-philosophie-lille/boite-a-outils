@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est lu par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte d'Épictète (Entretiens)";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte d'Épictète (Entretiens)";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Un tyran me dit : « Je suis le maître, je peux tout. [2] — Eh ! que peux-tu ? [3] Peux-tu te donner un bon esprit ? [4] Peux-tu m'ôter ma liberté ? [5] Eh ! que peux-tu donc ? [6] Sur un vaisseau, ne dépends-tu pas du pilote ? [7] Sur ton char, ne dépends-tu pas du cocher ? [8] — Tout le monde me fait la cour. [9] — Mais te la fait-on comme à un homme ? [10] Montre-moi quelqu'un qui te prenne pour tel, qui voulût te ressembler, qui voulût marcher sur tes traces comme sur celles de Socrate. [11] — Mais je puis te faire couper le cou. [12] — Tu parles bien. [13] J'avais oublié qu'il faut te faire la cour comme aux dieux nuisibles, et t'offrir des sacrifices comme à la fièvre. [14] N'a-t-elle pas un autel à Rome ? [15] Tu le mérites plus qu'elle, car tu es plus malfaisant. [16] Mais que tes satellites et toute ta pompe effraient et troublent la vile populace, tu ne me troubleras point ; je ne puis être troublé que par moi-même. [17] Tu as beau me menacer, je te dis que je suis libre. [18] — Toi libre ! [19] Et comment ? [20] — C'est la divinité même qui m'a affranchi. [21] Penses-tu qu'elle souffre que son fils tombe sous ta puissance ? [22] Tu es le maître de ma carcasse ; prends-la. [23] Tu n'as aucun pouvoir sur moi. »",
 	source: "Épictète, <em>Entretiens</em>, livre 1, 52, in <em>Les stoïciens</em>, P.U.F., coll. Les grands textes, p.14"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Qui est l'auteur de ce texte ?",
 		answers: ["Sénèque", "Épictète", "Marc Aurèle"],
@@ -332,7 +329,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "La véritable liberté face à la tyrannie (Épictète)" },
 		{ key: 1, parent: 0, text: "La prétention du tyran" },
@@ -355,7 +352,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -379,7 +376,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

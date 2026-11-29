@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de PASCAL";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de PASCAL";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Nous connaissons la vérité, **non seulement** par la raison, **mais encore** par le cœur ; c'est de cette dernière sorte que nous connaissons les premiers principes, et c'est en vain que le raisonnement qui n'y a point de part essaye de les combattre. [2] Les pyrrhoniens qui n'ont que cela pour objet, y travaillent inutilement. [3] Nous savons que nous ne rêvons point ; **quelque** impuissance **où** nous soyons de le prouver par raison, cette impuissance ne conclut autre chose que la faiblesse de notre raison, **mais non point** l'incertitude de toutes nos connaissances, **comme** ils le prétendent. [4] **Car** la connaissance des premiers principes, **comme** qu'il y a espace, temps, mouvement, nombres, est **aussi** ferme **qu'**aucune de celles que nos raisonnements nous donnent. [5] Et c'est sur ces connaissances du cœur et de l'instinct qu'il faut que la raison s'appuie, et qu'elle y fonde tout son discours. [6] Le cœur sent qu'il y a trois dimensions dans l'espace et que les nombres sont infinis ; et la raison démontre **ensuite** qu'il n'y a point deux nombres carrés dont l'un soit le double de l'autre. [7] Les principes se sentent, les propositions se concluent ; et le tout avec certitude, **quoique** par différentes voies. [8] Et il est **aussi** ridicule et inutile que la raison demande au cœur des preuves de ses premiers principes, pour vouloir y consentir, **qu'**il serait ridicule que le cœur demandât à la raison un sentiment de toutes les propositions qu'elle démontre, pour vouloir les recevoir. »",
 	source: "Blaise PASCAL, <em>Pensée</em> n°110 (Lafuma), n°282 (Brunschvicg)"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Par quels moyens connaissons-nous la vérité selon Pascal ?", answers: ["Uniquement par la raison","Par la raison et par le cœur","Uniquement par le cœur"], correct: 2, explanation: "Pascal affirme d'emblée : « Nous connaissons la vérité, non seulement par la raison, mais encore par le cœur. » Cette thèse fondamentale pose deux voies d'accès à la vérité : la raison et le cœur. Pascal ne rejette pas la raison mais refuse de lui attribuer l'exclusivité de la connaissance. Le cœur est une faculté de connaissance à part entière, irréductible à la raison. Cette conception dualiste de la connaissance est au cœur de la pensée pascalienne." },
 	{ question: "Question n°2 : Par quelle faculté connaissons-nous les premiers principes selon Pascal ?", answers: ["Par la raison","Par le cœur","Par l'expérience"], correct: 2, explanation: "Pascal affirme que « c'est de cette dernière sorte [le cœur] que nous connaissons les premiers principes ». Les premiers principes (espace, temps, mouvement, nombres) sont connus par le cœur, non par la raison. Cette thèse est essentielle : les fondements de la connaissance ne sont pas démontrables rationnellement, ils sont saisis intuitivement par le cœur. La raison, elle, travaille à partir de ces principes qu'elle reçoit du cœur. Il y a donc une antériorité du cœur sur la raison dans l'ordre de la connaissance." },
 	{ question: "Question n°3 : Que peut faire le raisonnement contre les premiers principes selon Pascal ?", answers: ["Il peut les démontrer","Il essaye en vain de les combattre","Il peut les remplacer"], correct: 2, explanation: "Pascal affirme que « c'est en vain que le raisonnement qui n'y a point de part essaye de les combattre ». Le raisonnement ne peut ni fonder ni détruire les premiers principes, car il n'y a point de part. Les premiers principes sont antérieurs au raisonnement et le rendent possible. Vouloir les combattre par le raisonnement est une entreprise vaine et contradictoire : on ne peut pas utiliser la raison pour nier ce qui rend la raison possible. Cette thèse limite le pouvoir de la raison et affirme l'irréductibilité du cœur." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Cœur et raison" },
 		{ key: 1, parent: 0, text: "Deux voies de connaissance" },
@@ -110,7 +110,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -134,7 +134,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

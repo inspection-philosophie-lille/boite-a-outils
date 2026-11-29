@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est lu par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Hegel (Phénoménologie de l'Esprit)";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Hegel (Phénoménologie de l'Esprit)";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Il paraît particulièrement nécessaire de faire de nouveau de la philosophie une affaire sérieuse. [2] Pour toutes les sciences, les arts, les talents, les techniques, prévaut la conviction qu'on ne les possède pas sans se donner la peine et sans faire l'effort de les apprendre et de les pratiquer. [3] Si quiconque ayant des yeux et des doigts, à qui on fournit du cuir et un instrument, n'est pas pour cela en mesure de faire des souliers, de nos jours domine le préjugé selon lequel chacun sait immédiatement philosopher et apprécier la philosophie puisqu'il possède l'unité de mesure nécessaire dans sa raison naturelle — comme si chacun ne possédait pas aussi dans son pied la mesure d'un soulier. […] [4] Puisque le sens commun fait appel au sentiment, son oracle intérieur, il rompt tout contact avec qui n'est pas de son avis, il est ainsi contraint d'expliquer qu'il n'a rien d'autres à dire à celui qui ne trouve pas et ne sent pas en soi-même la même vérité ; [5] en d'autres termes, il foule aux pieds la racine de l'humanité, car la nature de l'humanité c'est de tendre à l'accord mutuel, son existence est seulement dans la communauté instituée des consciences. [6] Ce qui est anti-humain, ce qui est seulement animal, c'est de s'enfermer dans le sentiment et de ne pouvoir se communiquer que par le sentiment. »",
 	source: "G.W.F. Hegel, <em>Phénoménologie de l'Esprit</em>, Préface, trad. Jean Hyppolite, Aubier, 1941, pp. 57-58"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Qui est l'auteur de ce texte ?",
 		answers: ["Emmanuel Kant", "G.W.F. Hegel", "Friedrich Nietzsche"],
@@ -332,7 +329,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "La philosophie comme affaire sérieuse (Hegel)" },
 		{ key: 1, parent: 0, text: "L'exigence de sérieux" },
@@ -356,7 +353,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -380,7 +377,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Rousseau";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Rousseau";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Le plus fort n'est jamais assez fort **pour** être toujours le maître, **s'**il ne transforme sa force en droit, et l'obéissance en devoir. [2] **De là** le droit du plus fort ; droit pris ironiquement en apparence, et réellement établi en principe. [3] **Mais** ne nous expliquera-t-on jamais ce mot ? [4] La force est une puissance physique ; je ne vois point quelle moralité peut résulter de ses effets. [5] Céder à la force est un acte de nécessité, non de volonté ; c'est tout au plus un acte de prudence. [6] En quel sens pourra-ce être un devoir ?<br>[7] Supposons un moment ce prétendu droit. [8] Je dis qu'il n'en résulte qu'un galimatias inexplicable ; **car** **sitôt que** c'est la force qui fait le droit, l'effet change avec la cause : toute force qui surmonte la première succède à son droit. [9] **Sitôt qu'** on peut désobéir impunément, on le peut légitimement ; et, **puisque** le plus fort a toujours raison, il ne s'agit que de faire en sorte qu'on soit le plus fort. [10] **Or**, qu'est-ce qu'un droit qui périt quand la force cesse ? [11] **S'**il faut obéir par force, on n'a pas besoin d'obéir par devoir ; et **si** l'on n'est plus forcé d'obéir, on n'y est plus obligé. [12] On voit **donc** que ce mot de droit n'ajoute rien à la force ; il ne signifie ici rien du tout.<br>[13] Obéissez aux puissances. [14] **Si** cela veut dire, cédez à la force, le précepte est bon, **mais** superflu ; je réponds qu'il ne sera jamais violé. [15] Toute puissance vient de Dieu, je l'avoue ; **mais** toute maladie en vient aussi : est-ce à dire qu'il soit défendu d'appeler le médecin ? [16] Qu'un brigand me surprenne au coin d'un bois, **non seulement** il faut par force donner la bourse, **mais** quand je pourrais la soustraire, suis-je en conscience obligé de la donner ? [17] **Car** enfin le pistolet qu'il tient est **aussi** une puissance.<br>[18] Convenons **donc** que force ne fait pas droit, et qu'on n'est obligé d'obéir qu'aux puissances légitimes. »",
 	source: "Jean-Jacques ROUSSEAU, <em>Du contrat social</em>, livre I, chap. 3, Amsterdam chez Marc-Michel Rey, [1762], pp.12-15."
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Que doit faire le plus fort pour être toujours le maître selon Rousseau ?", answers: ["Augmenter constamment sa force physique","Transformer sa force en droit et l'obéissance en devoir","Éliminer tous ceux qui pourraient le menacer"], correct: 2, explanation: "Rousseau déclare explicitement : « Le plus fort n'est jamais assez fort pour être toujours le maître, s'il ne transforme sa force en droit, et l'obéissance en devoir. » Cette formule célèbre montre que la force physique seule est insuffisante pour assurer une domination durable, car elle doit être transfigurée en autorité légitime reconnue par les sujets." },
 	{ question: "Question n°2 : Comment Rousseau qualifie-t-il le « droit du plus fort » ?", answers: ["Un droit sérieux et légitime","Un droit pris ironiquement en apparence mais réellement établi","Un droit naturel évident pour tous"], correct: 2, explanation: "Rousseau écrit : « droit pris ironiquement en apparence, et réellement établi en principe », soulignant le paradoxe de cette notion. Bien que cette idée soit absurde sur le plan philosophique, elle fonctionne dans la réalité politique comme un principe effectif de gouvernement, ce qui rend sa critique d'autant plus nécessaire." },
 	{ question: "Question n°3 : Quelle est la nature de la force selon Rousseau ?", answers: ["Une puissance morale et spirituelle","Une puissance physique purement matérielle","Une manifestation de la volonté divine"], correct: 2, explanation: "Rousseau précise clairement : « La force est une puissance physique », ce qui la distingue radicalement du droit qui est de l'ordre moral. Cette distinction fondamentale permet de critiquer toute tentative de faire dériver des obligations morales ou juridiques de simples rapports de force matérielle." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Force et droit" },
 		{ key: 1, parent: 0, text: "Le plus fort et le droit" },
@@ -114,7 +114,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -138,7 +138,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Descartes";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Descartes";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] … **si** je considère la faculté de concevoir qui est en moi, je trouve qu'elle est d'une fort petite étendue, et grandement limitée, et tout ensemble je me représente l'idée d'une autre faculté beaucoup plus ample, et même infinie ; et **de cela seul que** je puis me représenter son idée, je connais sans difficulté qu'elle appartient à la nature de Dieu. [2] **En même façon**, **si** j'examine la mémoire, ou l'imagination, ou quelque autre puissance, je n'en trouve aucune qui ne soit en moi très petite et bornée, et qui en Dieu ne soit immense et infinie. [3] Il n'y a que la seule volonté, que j'expérimente en moi être si grande, que je ne conçois point l'idée d'aucune autre plus ample et plus étendue : **en sorte que** c'est elle principalement qui me fait connaître que je porte l'image et la ressemblance de Dieu. [4] **Car**, **encore qu'**elle soit incomparablement plus grande dans Dieu, que dans moi, soit à raison de la connaissance et de la puissance, qui s'y trouvant jointes la rendent plus ferme et plus efficace, soit à raison de l'objet, **d'autant qu'**elle se porte et s'étend infiniment à plus de choses ; elle ne me semble pas **toutefois** plus grande, **si** je la considère formellement et précisément en elle-même. [5] **Car** elle consiste seulement **en ce que** nous pouvons faire une chose, ou ne la faire pas (**c'est-à-dire** affirmer ou nier, poursuivre ou fuir), ou plutôt seulement **en ce que**, pour affirmer ou nier, poursuivre ou fuir les choses que l'entendement nous propose, nous agissons **en telle sorte que** nous ne sentons point qu'aucune force extérieure nous y contraigne. [6] **Car**, **afin que** je sois libre, il n'est pas nécessaire que je sois indifférent à choisir l'un ou l'autre des deux contraires ; **mais plutôt**, **d'autant plus que** je penche vers l'un, **soit que** je connaisse évidemment que le bien et le vrai s'y rencontrent, **soit que** Dieu dispose ainsi l'intérieur de ma pensée, d'autant plus librement j'en fais choix et je l'embrasse. [7] Et certes la grâce divine et la connaissance naturelle, bien loin de diminuer ma liberté, l'augmentent plutôt, et la fortifient. [8] **De façon que** cette indifférence que je sens, lorsque je ne suis point emporté vers un côté plutôt que vers un autre par le poids d'aucune raison, est le plus bas degré de la liberté, et fait plutôt paraître un défaut dans la connaissance, qu'(opposition) une perfection dans la volonté, **car** **si** je connaissais toujours clairement ce qui est vrai et ce qui est bon, je ne serais jamais en peine de délibérer quel jugement et quel choix je devrais faire ; et ainsi je serais entièrement libre, sans jamais être indifférent. »",
 	source: "René DESCARTES, <em>Méditations métaphysiques</em>, 4e, Adam et Tannery, Paris, Vrin, t. IX-1, [1647], pp.43-45"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Que découvre Descartes en examinant sa faculté de concevoir ?", answers: ["qu'elle est infinie et parfaite","qu'elle est très petite et limitée","qu'elle est égale à celle de Dieu"], correct: 2, explanation: "Descartes déclare : « je trouve qu'elle est d'une fort petite étendue, et grandement limitée. » Cette constatation fondamentale révèle la finitude essentielle de l'entendement humain. Cette reconnaissance des limites de la raison constitue le point de départ de la démarche cartésienne qui, partant du doute, cherche à établir des connaissances certaines sur des fondements solides." },
 	{ question: "Question n°2 : Que représente-t-il comme idée d'une autre faculté ?", answers: ["une faculté beaucoup plus ample et même infinie","une faculté semblable à la sienne","une faculté uniquement humaine"], correct: 1, explanation: "Il se représente « l'idée d'une autre faculté beaucoup plus ample, et même infinie » qu'il attribue à Dieu. Cette idée d'infini joue un rôle crucial dans l'argumentation cartésienne car elle sert de preuve ontologique de l'existence divine. Selon le principe de causalité cartésien, l'effet ne peut contenir plus de réalité que sa cause, donc l'idée d'infini ne peut provenir que d'un être effectivement infini." },
 	{ question: "Question n°3 : À quelle nature appartient cette faculté infinie selon Descartes ?", answers: ["à la nature humaine","à la nature de Dieu","à la nature des anges"], correct: 2, explanation: "« je connais sans difficulté qu'elle appartient à la nature de Dieu. » Cette attribution découle logiquement du principe cartésien selon lequel les perfections infinies ne peuvent appartenir qu'à un être infiniment parfait. Cette identification est essentielle à l'édifice métaphysique cartésien, qui fonde la certitude des connaissances humaines sur l'existence et la véracité divines." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Liberté et volonté" },
 		{ key: 1, parent: 0, text: "Facultés limitées en l'homme" },
@@ -107,7 +107,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -131,7 +131,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

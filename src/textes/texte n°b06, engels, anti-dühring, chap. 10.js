@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte d'ENGELS";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte d'ENGELS";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1a] La liberté n'est pas dans une indépendance rêvée à l'égard des lois de la nature, [1b] **mais** dans la connaissance de ces lois et dans la possibilité donnée **par là même** de les mettre en œuvre méthodiquement pour des fins déterminées [...]. [2] Cela est vrai **aussi bien** des lois de la nature extérieure **que** de celles qui régissent l'existence physique et psychique de l'homme lui-même [...], — deux classes de lois que nous pouvons séparer **tout au plus** dans la représentation, **mais non** dans la réalité. [3] La liberté de la volonté ne signifie **donc** pas autre chose que la faculté de décider en connaissance de cause. [4] **Donc**, plus le jugement d'un homme est libre sur une question déterminée, plus grande est la nécessité qui détermine la teneur de ce jugement ; **tandis que** l'incertitude reposant sur l'ignorance, — qui choisit en apparence arbitrairement entre de nombreuses possibilités de décisions diverses et contradictoires —, ne manifeste précisément par là que sa non-liberté, sa soumission à l'objet qu'elle devrait justement se soumettre. [5] La liberté consiste **par conséquent** dans l'empire sur nous-mêmes et sur la nature extérieure, fondée sur la connaissance des nécessités naturelles ; **ainsi**, elle est nécessairement un produit du développement historique. »",
 	source: "Friedrich ENGELS, <em>Anti-Dühring</em>, chap. X, tr. fr. E. Borrigelli, éd. Sociales, p. 143"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Selon Engels, où ne réside pas la liberté ?", answers: ["Dans la connaissance des lois de la nature","Dans une indépendance rêvée à l'égard des lois de la nature","Dans la mise en œuvre méthodique des lois"], correct: 2, explanation: "Engels affirme d'emblée : « La liberté n'est pas dans une indépendance rêvée à l'égard des lois de la nature. » Cette négation initiale vise à écarter une conception illusoire de la liberté, celle qui consisterait à s'affranchir des lois naturelles. Pour Engels, une telle indépendance est « rêvée », c'est-à-dire imaginaire et impossible. Nier les lois de la nature ne rend pas libre ; au contraire, cela conduit à s'y soumettre aveuglément. La liberté véritable commence par la reconnaissance de ces lois." },
 	{ question: "Question n°2 : Où réside la liberté selon Engels ?", answers: ["Dans l'ignorance des lois","Dans la connaissance des lois de la nature et leur mise en œuvre méthodique","Dans la soumission aveugle aux lois"], correct: 2, explanation: "Engels définit la liberté comme résidant « dans la connaissance de ces lois et dans la possibilité donnée par là même de les mettre en œuvre méthodiquement pour des fins déterminées ». La liberté est donc double : elle est d'abord connaissance (compréhension des lois naturelles) et ensuite action (mise en œuvre méthodique de ces lois pour atteindre des buts). Cette conception est dialectique : la liberté ne s'oppose pas à la nécessité, elle naît de sa compréhension et de son utilisation réfléchie." },
 	{ question: "Question n°3 : Que signifie l'expression « mettre en œuvre méthodiquement » ?", answers: ["Agir au hasard","Utiliser les lois de manière organisée et réfléchie","Contourner les lois"], correct: 2, explanation: "L'expression « mettre en œuvre méthodiquement » signifie utiliser les lois de manière organisée et réfléchie. La méthode implique un ordre, une progression rationnelle, une finalité consciente. Engels souligne par là que la liberté n'est pas une simple contemplation des lois mais une action efficace qui les utilise pour atteindre des buts. Cette dimension pratique et technique de la liberté est caractéristique du marxisme : la liberté est une capacité d'agir sur le monde, non une simple attitude mentale." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "La liberté" },
 		{ key: 1, parent: 0, text: "Fausse conception" },
@@ -106,7 +106,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -130,7 +130,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

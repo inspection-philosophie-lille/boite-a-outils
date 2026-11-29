@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Spinoza";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Spinoza";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Ces causes d'erreur et toutes les autres qu'il [Bacon] indique, peuvent aisément se ramener à la cause unique indiquée par Descartes, à savoir que la volonté de l'homme est libre et plus ample que l'entendement (…). [2] **Or**, sans me soucier des autres causes d'erreur **parce que** elles sont sans importance, je montrerai que celle-là est faussement assignée : ils [Bacon et Descartes] l'auraient d'ailleurs vu sans peine **s'**ils avaient pris garde qu'entre la volonté d'une part et telle ou telle volition de l'autre, il y a le même rapport que entre la blancheur et tel ou tel blanc, ou entre l'humanité et tel ou tel homme ; **si bien que** l'impossibilité est la même à concevoir la volonté comme cause d'une volition déterminée et l'humanité comme la cause de Pierre ou de Paul. [3] Puis **donc** que la volonté n'est qu'un être de raison et ne peut en aucune façon être dite la cause de telle ou telle volition, que d'autre part les volitions particulières, ayant besoin d'une cause pour exister, ne peuvent être appelées libres, **mais** sont nécessairement telles qu'il résulte des causes qui les déterminent, qu'**enfin**, suivant Descartes lui-même, les erreurs sont des volitions particulières, il suit **de là** nécessairement qu'elles ne sont point libres, **mais** déterminées par des causes extérieures et non du tout par la volonté. »",
 	source: "Baruch SPINOZA, <em>Lettre II</em> (à Oldenburg), trad. C. Appuhn, Paris, Garnier, [1677] 1926, p.136"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : À quelle cause unique Spinoza ramène-t-il les causes d'erreur de Bacon ?", answers: ["à la limitation de l'entendement humain","à la thèse cartésienne de la volonté libre et plus ample que l'entendement","à l'ignorance des lois de la nature"], correct: 2, explanation: "Spinoza déclare dès l'ouverture : « Ces causes d'erreur... peuvent aisément se ramener à la cause unique indiquée par Descartes, à savoir que la volonté de l'homme est libre et plus ample que l'entendement. » Cette identification du problème central permet à Spinoza de concentrer sa critique sur le point qu'il juge essentiel. Elle montre sa méthode de simplification philosophique qui cherche le principe fondamental derrière les apparences multiples. Cette approche est caractéristique de son rationalisme qui privilégie l'unité explicative sur la multiplicité descriptive." },
 	{ question: "Question n°2 : Quelle thèse de Descartes Spinoza critique-t-il principalement ?", answers: ["la distinction entre entendement et volonté","l'existence de Dieu","la liberté de la volonté comme cause des erreurs"], correct: 3, explanation: "Spinoza cible spécifiquement la thèse cartésienne selon laquelle la liberté de la volonté serait responsable des erreurs humaines. Cette critique s'inscrit dans sa réfutation générale du libre arbitre comme illusion métaphysique. Elle touche au cœur de l'anthropologie cartésienne qui fait de la volonté une faculté infinie capable de choisir au-delà des limites de l'entendement. Cette attaque prépare la conception spinoziste d'un déterminisme intégral qui s'applique également aux actes mentaux." },
 	{ question: "Question n°3 : Comment Spinoza qualifie-t-il la cause indiquée par Descartes ?", answers: ["correctement assignée","faussement assignée","partiellement vraie"], correct: 2, explanation: "Spinoza annonce clairement son projet : « je montrerai que celle-là est faussement assignée ». Cette qualification négative indique qu'il considère l'explication cartésienne comme fondamentalement erronée, non comme simplement incomplète ou perfectible. Cette position radicale témoigne de la profondeur du désaccord métaphysique entre les deux philosophes. Elle engage une conception entièrement différente de la nature de l'esprit humain et de ses opérations." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Critique de la liberté de la volonté" },
 		{ key: 1, parent: 0, text: "Cause unique de l'erreur" },
@@ -107,7 +107,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -131,7 +131,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

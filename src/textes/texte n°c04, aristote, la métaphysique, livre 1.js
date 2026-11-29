@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est lu par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte d'Aristote (La Métaphysique)";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte d'Aristote (La Métaphysique)";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [Philosophie :] [1] Ce doit être en effet la science théorique des premiers principes et des premières causes, car le bien, c’est-à-dire la fin, est l’une de ces causes. [2] Qu’elle ne soit pas une science poétique, c’est ce que montre l’histoire des premiers philosophes. [3] Ce fut en effet l’étonnement qui poussa les hommes, autrefois comme aujourd’hui, à philosopher. [4] Au début, ce furent les difficultés les plus apparentes qui les étonnèrent. [5] Ensuite, s’avançant peu à peu, ils cherchèrent à résoudre des problèmes plus importants, tels que les mouvements de la lune, du soleil et des étoiles, enfin la genèse de l’univers. [6] Apercevoir une difficulté et s’étonner, c’est reconnaître son ignorance, et c’est pourquoi aimer les mythes est en quelque manière aimer la sagesse, car le mythe est composé de choses étonnantes. [7] Ainsi donc, si ce fut pour fuir l’ignorance que les hommes philosophèrent, il est clair qu’ils poursuivaient la science en vue de connaître et non dans un but utilitaire. »",
 	source: "Aristote, <em>La Métaphysique</em>, Livre I, p.61 (trad. Roger Verneaux)"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Qui est l'auteur de ce texte ?",
 		answers: ["Platon", "Aristote", "Socrate"],
@@ -332,7 +329,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Nature et origine de la philosophie" },
 		{ key: 1, parent: 0, text: "Définition" },
@@ -358,7 +355,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -382,7 +379,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

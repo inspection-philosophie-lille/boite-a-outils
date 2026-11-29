@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Freud";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Freud";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Les idées religieuses, qui professent d'être des dogmes, ne sont pas le résidu de l'expérience ou le résultat final de la réflexion : elles sont des illusions, la réalisation des désirs les plus anciens, les plus forts, les plus pressants de l'humanité ; le secret de leur force est la force de ces désirs. [2] Nous le savons déjà : l'impression terrifiante de la détresse infantile avait éveillé le besoin d'être protégé — protégé en étant aimé — besoin auquel le père a satisfait ; la reconnaissance du fait que cette détresse dure toute la vie a fait que l'homme s'est cramponné à un père, à un père cette fois plus puissant. [3] L'angoisse humaine en face des dangers de la vie s'apaise à la pensée du règne bienveillant de la Providence divine, l'institution d'un ordre moral de l'univers assure la réalisation des exigences de la justice, si souvent demeurées non réalisées dans les civilisations humaines, et la prolongation de l'existence terrestre par une existence future fournit les cadres du temps et le lieu où les désirs se réaliseront. [4] Des réponses aux questions que se pose la curiosité humaine touchant ces énigmes : la genèse de l'univers, le rapport entre le corporel et le spirituel, s'élaborent suivant les prémisses du système religieux. [5] Et c'est un énorme allégement pour l'âme individuelle de voir les conflits de l'enfance — conflits qui ne sont jamais entièrement résolus — lui être pour ainsi dire enlevés et recevoir une solution acceptée de tous. [6] (…) Ce qui caractérise l'illusion, c'est d'être dérivée des désirs humains, elle se rapproche par là de l'idée délirante en psychiatrie (...). [7] **Ainsi**  nous appelons illusion une croyance quand, dans la motivation de celle-ci la réalisation d'un désir est prévalente, et nous ne tenons pas compte, ce faisant, des rapports de cette croyance à la réalité, tout comme l'illusion elle-même renonce à être confirmée par le réel. »",
 	source: "FREUD, <em>L'avenir d'une illusion</em>, chap.6, trad. Marie Bonaparte, PUF, [1943] 1971, p.43"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Que sont les idées religieuses selon Freud ?", answers: ["le résidu de l'expérience","le résultat final de la réflexion","des illusions réalisant des désirs humains"], correct: 3, explanation: "Freud déclare explicitement : « Les idées religieuses... sont des illusions, la réalisation des désirs les plus anciens, les plus forts, les plus pressants de l'humanité. » Cette affirmation constitue la thèse centrale du texte. Freud s'oppose ainsi aux conceptions qui feraient de la religion un produit de l'expérience ou de la raison pure. Cette position permet à Freud d'établir une critique radicale de la religion en la réduisant à une production psychique, ouvrant la voie à une explication naturaliste des phénomènes religieux qui les dépouille de toute prétention à la vérité transcendante." },
 	{ question: "Question n°2 : Quel est le secret de la force des idées religieuses selon Freud ?", answers: ["leur vérité rationnelle","la force des désirs humains","leur ancienneté historique"], correct: 2, explanation: "Freud précise : « le secret de leur force est la force de ces désirs. » L'efficacité sociale et psychologique de la religion ne provient donc pas d'une quelconque vérité objective mais de l'intensité des pulsions qu'elle satisfait. Cette analyse montre comment Freud transpose le concept psychanalytique de libido au domaine culturel. La persistance des croyances religieuses s'explique par leur capacité à répondre à des besoins psychiques profonds, ce qui rend leur critique difficile car elle s'attaque non à des erreurs rationnelles mais à des mécanismes de défense psychiques essentiels." },
 	{ question: "Question n°3 : Quel besoin éveille la détresse infantile selon Freud ?", answers: ["le besoin de savoir","le besoin d'être protégé et aimé","le besoin d'indépendance"], correct: 2, explanation: "Le texte indique : « l'impression terrifiante de la détresse infantile avait éveillé le besoin d'être protégé — protégé en étant aimé. » Freud identifie ici l'origine infantile du sentiment religieux. Cette analyse situe la religion dans la continuité des expériences précoces de l'enfant, marquées par la dépendance et la vulnérabilité. Le lien entre protection et amour montre comment Freud articule besoins de sécurité et besoins affectifs, établissant ainsi les fondements d'une explication psychogénétique de la religion qui en fait le prolongement des relations parentales." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "La religion comme illusion" },
 		{ key: 1, parent: 0, text: "Nature des idées religieuses" },
@@ -108,7 +108,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -132,7 +132,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

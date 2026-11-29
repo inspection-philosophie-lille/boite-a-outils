@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte d'Épicure";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte d'Épicure";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Qu'on ne remette pas à plus tard, parce qu'on est jeune, la pratique de la philosophie et qu'on ne se lasse pas de philosopher, quand on est vieux. [2] En effet, il n'est, pour personne, ni trop tôt ni trop tard, lorsqu'il s'agit de veiller à la santé de son âme. [3] D'ailleurs, celui qui dit que le moment de philosopher n'est pas encore venu, ou que ce moment est passé, ressemble à celui qui dit, s'agissant du bonheur, que son moment n'est pas encore venu ou qu'il n'est plus. [4] Aussi le jeune homme doit-il, comme le vieillard, philosopher : de la sorte, le second, tout en vieillissant, rajeunira grâce aux biens du passé, parce qu'il leur vouera de la gratitude, et le premier sera dans le même temps jeune et fort avancé en âge, parce qu'il ne craindra pas l'avenir. [5] Il faut donc faire de ce qui produit le bonheur l'objet de ses soins, tant il est vrai que, lorsqu'il est présent, nous avons tout et que, quand il est absent, nous faisons tout pour l'avoir. »",
 	source: "Épicure, <em>Lettre à Ménécée</em>"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Selon Épicure, à quel âge faut-il philosopher ?",
 		answers: [
@@ -532,7 +529,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Philosopher à tout âge" },
 		{ key: 1, parent: 0, text: "Quand philosopher ?" },
@@ -559,7 +556,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -583,7 +580,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

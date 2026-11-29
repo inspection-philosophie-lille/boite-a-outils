@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est lu par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Kant (La philosophie de l'histoire)";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Kant (La philosophie de l'histoire)";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Le dernier progrès que fit la raison, achevant d'élever l'homme tout à fait au-dessus de la société animale, ce fût qu'il comprit (obscurément encore) qu'il était proprement la fin de la Nature, et que rien de ce qui vit sur terre ne pouvait lui disputer ce droit. [2] La première fois qu'il dit au mouton : \"La peau que tu portes, ce n'est pas pour toi, mais pour moi que la Nature te l'a donnée\", qu'il lui retira et s'en revêtit (III :21), il découvrit un privilège, qu'il avait, en raison de sa nature, sur tous les animaux. [3] Et il cessa de les considérer comme ses compagnons dans la création, pour les regarder comme des moyens et des instruments mis à la disposition de sa volonté en vue d'atteindre les desseins qu'il se propose. [4] Cette représentation implique (obscurément sans doute) cette contrepartie, à savoir qu'il n'avait pas le droit de traiter un autre homme de cette façon, mais qu'il devait le considérer comme un associé participant sur un pied d'égalité avec lui aux dons de la Nature. »",
 	source: "Emmanuel Kant, <em>La philosophie de l'histoire</em> (Idée d'une histoire universelle au point de vue cosmopolitique), p.117"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Qui est l'auteur de ce texte ?",
 		answers: ["Georg Wilhelm Friedrich Hegel", "Emmanuel Kant", "Jean-Jacques Rousseau"],
@@ -332,7 +329,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "L'homme comme fin de la Nature (Kant)" },
 		{ key: 1, parent: 0, text: "Le progrès de la raison" },
@@ -354,7 +351,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -378,7 +375,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de PASCAL";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de PASCAL";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Que l'homme contemple **donc** la nature entière dans sa haute et pleine majesté, qu'il éloigne sa vue des objets bas qui l'environnent. [2] Qu'il regarde cette éclatante lumière, mise comme une lampe éternelle pour éclairer l'univers, que la terre lui paraisse comme un point au prix du vaste tour que cet astre décrit et qu'il s'étonne de ce que ce vaste tour lui-même n'est qu'une pointe très délicate à l'égard de celui que les astres qui roulent dans le firmament embrassent. (…) [3] Tout ce monde visible n'est qu'un trait imperceptible dans l'ample sein de la nature. (…) [4] Qu'est-ce qu'un homme dans l'infini ?\n[5] **Mais** pour lui présenter un autre prodige **aussi** étonnant, qu'il recherche dans ce qu'il connaît les choses les plus délicates (…). [6] Qu'il y voie une infinité d'univers, dont chacun a son firmament, ses planètes, sa terre, en la même proportion que le monde visible ; dans cette terre, des animaux, et **enfin** des cirons, dans lesquels il retrouvera ce que les premiers ont donné ; et trouvant encore dans les autres la même chose sans fin et sans repos, qu'il se perde dans ses merveilles, **aussi** étonnantes dans leur petitesse que les autres par leur étendue ; **car** qui n'admira que notre corps, qui tantôt n'était pas perceptible dans l'univers, imperceptible lui-même dans le sein du tout, soit à présent un colosse, un monde, ou plutôt un tout, à l'égard du néant où l'on ne peut arriver ? (…)\n[7] **Car enfin** qu'est-ce que l'homme dans la nature ? [8] Un néant à l'égard de l'infini, un tout à l'égard du néant, un milieu entre rien et tout. [9] Infiniment éloigné de comprendre les extrêmes, la fin des choses et leur principe sont pour lui invinciblement cachés dans un secret impénétrable, également incapable de voir le néant d'où il est tiré, et l'infini où il est englouti. »",
 	source: "Blaise PASCAL, <em>Pensée</em> n°199 (Lafuma), n°72 (Brunschvicg)"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : À quoi Pascal invite-t-il l'homme au début du texte ?", answers: ["À contempler la nature entière dans sa haute et pleine majesté","À se replier sur lui-même","À ignorer le monde extérieur"], correct: 1, explanation: "Pascal invite l'homme à « contempler la nature entière dans sa haute et pleine majesté ». Cette invitation à la contemplation cosmique est le point de départ de la méditation pascalienne sur la condition humaine. En élevant son regard vers l'immensité de l'univers, l'homme prend conscience de sa petitesse et de sa place paradoxale dans le cosmos. La contemplation est ainsi la voie d'accès à la vérité sur soi-même." },
 	{ question: "Question n°2 : Que doit faire l'homme de sa vue selon Pascal ?", answers: ["La fixer sur les objets bas","L'éloigner des objets bas qui l'environnent","La fermer"], correct: 2, explanation: "Pascal exhorte l'homme à « éloigner sa vue des objets bas qui l'environnent ». Cette prescription implique un mouvement d'élévation spirituelle : il s'agit de détourner son attention des préoccupations triviales et matérielles pour se tourner vers les réalités grandes et éternelles. Cette démarche est nécessaire pour que l'homme prenne la mesure véritable de sa condition dans l'univers." },
 	{ question: "Question n°3 : Quelle image Pascal utilise-t-il pour désigner le soleil ?", answers: ["Une boule de feu","Une lampe éternelle","Un œil du ciel"], correct: 2, explanation: "Pascal désigne le soleil comme « cette éclatante lumière, mise comme une lampe éternelle pour éclairer l'univers ». Cette métaphore de la lampe éternelle souligne à la fois l'éclat, la permanence et la fonction du soleil : illuminer et rendre visible l'univers. Elle suggère aussi une dimension providentielle : le soleil n'est pas un simple astre physique, mais un instrument au service de la vie et de la connaissance." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "L'homme entre deux infinis" },
 		{ key: 1, parent: 0, text: "L'infiniment grand" },
@@ -107,7 +107,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -131,7 +131,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

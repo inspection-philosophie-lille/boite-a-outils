@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est lu par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte d'Épictète (Manuel, I)";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte d'Épictète (Manuel, I)";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Il y a ce qui dépend de nous, il y a ce qui ne dépend pas de nous. [2] Dépendent de nous l'opinion, la tendance, le désir, l'aversion, en un mot toutes nos œuvres propres ; ne dépendent pas de nous le corps, la richesse, les témoignages de considération, les hautes charges, en un mot toutes les choses qui ne sont pas nos œuvres propres. [3] Les choses qui dépendent de nous sont naturellement libres, sans entrave ; celles qui ne dépendent pas de nous sont fragiles, serves, facilement empêchées, propres à autrui. »",
 	source: "Épictète, <em>Manuel</em> (Enchiridion), I, trad. J. Pépin, coll. Pléiade, p.1111"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Qui est l'auteur de ce texte ?",
 		answers: ["Sénèque", "Épictète", "Marc Aurèle"],
@@ -332,7 +329,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "La dichotomie du contrôle (Épictète)" },
 		{ key: 1, parent: 0, text: "Ce qui dépend de nous" },
@@ -353,7 +350,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -377,7 +374,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

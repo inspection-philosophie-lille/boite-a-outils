@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est lu par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Platon (Gorgias, 492c)";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Platon (Gorgias, 492c)";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] CALLICLES – Voici ce qui est beau et juste suivant la nature, je te le dis en toute franchise, c’est que pour bien vivre, il faut laisser prendre à ses passions tout l’accroissement possible, au lieu de les réprimer, et, quand elles ont atteint toute leur force, être capable de leur donner satisfaction par son courage et son intelligence et de remplir tous ses désirs à mesure qu’ils éclosent.\n[2] Mais cela n’est pas, je suppose, à la portée du vulgaire. [3] De là vient qu’il décrie les gens qui en sont capables, parce qu’il a honte de lui-même et veut cacher sa propre impuissance. [4] Il dit que l’intempérance est une chose laide, essayant par-là d’asservir ceux qui sont mieux doués par la nature, et ne pouvant lui-même fournir à ses passions de quoi les contenter, il fait l’éloge de la tempérance et de la justice à cause de sa propre lâcheté (...).\n[5] La vérité que tu prétends chercher, Socrate, la voici : le luxe, l’incontinence et la liberté, quand ils sont soutenus par la force, constituent la vertu et le bonheur ; le reste, toutes ces belles idées, ces conventions contraires à la nature, ne sont que niaiseries et néant. »",
 	source: "Platon, <em>Gorgias</em>, 492c"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Qui est le locuteur de ce passage ?",
 		answers: ["Socrate", "Calliclès", "Gorgias"],
@@ -332,7 +329,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "La morale de la nature selon Calliclès" },
 		{ key: 1, parent: 0, text: "Le principe fondamental du bien vivre" },
@@ -356,7 +353,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -380,7 +377,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte d'Aristote";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte d'Aristote";
 
 // ============================================
 // DONNÉES DU TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Le bien suprême auquel aspirent tous les hommes est, de l'avis général, le bonheur. [2] **Cependant**, on s'accorde sur le nom, **mais** non sur la définition. [3] **En effet**, les uns le placent dans le plaisir, **tandis que** d'autres le mettent dans les honneurs. [4] **Or** ces biens sont recherchés pour autre chose qu'eux-mêmes. [5] **Par contre**, le bonheur ne semble jamais être choisi en vue d'une autre fin. [6] **De plus**, nous le désirons par lui-même **et jamais** en vue d'autre chose. [7] **Aussi** faut-il le définir par la fonction propre de l'homme. [8] **Car** tout être accomplit son bien lorsqu'il remplit sa fonction spécifique. [9] **Par ailleurs**, la fonction de l'homme est une activité de l'âme selon la raison. [10] **Donc**, le souverain bien est une activité de l'âme conforme à la vertu. [11] **Finalement**, c'est dans une vie accomplie que réside la félicité. »",
 	source: "ARISTOTE, <em>Éthique à Nicomaque</em>, livre I, ch. 7, 1097b-1098a, trad. Jules Tricot, <em>Librairie Philosophique J. Vrin</em>, 1990, pp.54-55"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
     { 
         question: "Question n°1 : Quel est le bien suprême selon Aristote ?",
         answers: [
@@ -525,7 +525,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
     nodes: [
         { key: 0, parent: null, text: "Le bonheur" },
         
@@ -559,7 +559,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -583,7 +583,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "start",

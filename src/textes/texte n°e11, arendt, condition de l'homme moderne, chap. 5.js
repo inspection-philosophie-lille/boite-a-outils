@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Hannah Arendt";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Hannah Arendt";
 
 // ============================================
 // DONNÉES DU TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] L'action est la seule activité qui mette directement en rapport les hommes, sans l'intermédiaire des choses ou de la matière. [2] **En effet**, elle correspond à la condition humaine de la pluralité. [3] **Cependant**, elle a deux caractéristiques déroutantes : elle est irréversible et imprévisible. [4] **C'est pourquoi** les hommes ont cherché, depuis l'Antiquité, à y échapper. [5] Par exemple, en lui substituant la fabrication, qui maîtrise son matériau. [6] **Mais** l'action possède la vertu rédemptrice de la promesse, qui pallie l'imprévisibilité, et du pardon, qui remédie à l'irréversibilité. [7] **Ainsi**, sans être maîtrisable, l'action peut être sauvée de sa futilité. [8] **Car** elle fonde le pouvoir, qui n'est pas la violence **mais** la capacité d'agir de concert. [9] **Par conséquent**, l'espace public est le lieu où la parole et l'action révèlent qui nous sommes. [10] **En définitive**, c'est dans l'action que l'homme fait l'expérience de la liberté. »",
 	source: "Hannah ARENDT, <em>Condition de l'homme moderne</em>, chap. V, « L'Action », trad. Georges Fradier, Calmann-Lévy, 1961, pp.282-283"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
     { 
         question: "Question n°1 : Quelle est la seule activité qui mette directement en rapport les hommes selon Arendt ?",
         answers: [
@@ -525,7 +525,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
     nodes: [
         { key: 0, parent: null, text: "L'action" },
         
@@ -566,7 +566,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -590,7 +590,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "start",

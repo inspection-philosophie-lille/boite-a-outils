@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est lu par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Descartes (Lettre au Père Mesland)";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Descartes (Lettre au Père Mesland)";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] … l’indifférence me semble signifier proprement l’état dans lequel est la volonté lorsqu’elle n’est pas poussée d’un côté plutôt que de l’autre par la perception du vrai ou du bien ; et c’est en ce sens que je l’ai prise lorsque j’ai écrit que le plus bas degré de la liberté est celui où nous nous déterminons aux choses pour lesquelles nous sommes indifférents. [2] Mais peut-être que d’autres entendent par indifférence une faculté positive de se déterminer pour l’un ou l’autre des deux contraires, c’est-à-dire pour poursuivre ou pour fuir, pour affirmer ou pour nier. [3] Cette faculté positive, je n’ai pas nié qu’elle fut dans la volonté. [4] Bien plus, j’estime qu’elle y est, non seulement dans ces actes où elle n’est pas poussée par des raisons évidentes d’un côté plutôt que de l’autre, mais aussi dans tous les autres ; à ce point que, lorsqu’une raison très évidente nous porte d’un côté, bien que, moralement parlant, nous ne puissions guère aller à l’opposé, absolument parlant, néanmoins, nous le pourrions. [5] En effet, il nous est toujours possible de nous retenir de poursuivre un bien clairement connu ou d’admettre une vérité évidente, pourvu que nous pensions que c’est un bien d’affirmer par là notre libre arbitre.\n[6] De plus, il faut remarquer que la liberté peut être considérée dans les actions de la volonté avant l’accomplissement ou pendant l’accomplissement.\n[7] Considérée dans ces actions avant l’accomplissement, elle implique l’indifférence prise au second sens, non au premier. [8] Et bien que nous puissions dire, quand nous opposons notre propre jugement aux commandements des autres, que nous sommes plus libres de faire les choses pour lesquelles rien ne nous a été prescrit par les autres et dans lesquelles il nous est permis de suivre notre propre jugement que de faire celles qui nous sont interdites, nous ne pouvons pas dire de la même façon, quand nous opposons les uns aux autres nos jugements ou nos connaissances, que nous sommes plus libres de faire les choses qui ne nous semblent ni bonnes ni mauvaises, ou dans lesquelles nous voyons autant de bien que de mal que de faire celles où nous voyons beaucoup plus de bien que de mal. [9] Une plus grande liberté consiste en effet ou bien dans une plus grande facilité de se déterminer, ou bien dans un plus grand usage de cette puissance positive que nous avons de suivre le pire, tout en voyant le meilleur. [10] Si nous prenons le parti où nous voyons le plus de bien, nous nous déterminons plus facilement ; si nous suivons le parti contraire, nous usons davantage de cette puissance positive ; ainsi, nous pouvons toujours agir plus librement dans les choses où nous voyons plus de bien que de mal, que dans les choses appelées par nous indifférentes. [11] En ce sens on peut même dire que les choses qui nous sont commandées par les autres et que sans cela nous ne ferions point de nous-mêmes, nous les faisons moins librement que celles qui ne nous sont pas commandées ; parce que le jugement qu’elles sont difficiles à faire est opposé au jugement qu’il est bon de faire ce qui est commandé, et, ces deux jugements, plus ils nous meuvent également, plus ils mettent en nous d’indifférence prise au premier sens.\n[12] (...) C’est en ce sens que j’ai écrit que je suis porté d’autant plus librement vers quelque chose que je suis poussé par plus de raisons, car il est certain que notre volonté se meut avec plus de facilité et d’élan. »",
 	source: "René Descartes, <em>Lettre au Père Mesland</em>, 9 février 1645"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Qui est l'auteur de cette lettre ?",
 		answers: ["Blaise Pascal", "René Descartes", "Nicolas Malebranche"],
@@ -332,7 +329,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Liberté et Indifférence (Descartes, Lettre à Mesland)" },
 		{ key: 1, parent: 0, text: "Les deux sens de l'indifférence" },
@@ -355,7 +352,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -379,7 +376,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

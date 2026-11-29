@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de GIDE";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de GIDE";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] — Un crime immotivé, continuait Lafcadio : quel embarras pour la police ! [2] **Au demeurant**, sur ce sacré talus, n'importe qui peut, d'un compartiment voisin, remarquer qu'une portière s'ouvre, et voir l'ombre du Chinois cabrioler. [3] **Du moins** les rideaux du couloir sont tirés… [4] Ce n'est pas tant des événements que j'ai curiosité, que de moi-même. [5] Tel se croit capable de tout, qui, **devant que** d'agir, recule… [6] Qu'il y a loin, entre l'imagination et le fait !… [7] Et pas plus le droit de reprendre son coup qu'aux échecs. [8] Bah ! qui prévoirait tous les risques, le jeu perdrait tout intérêt !… [9] Entre l'imagination d'un fait et… [10] Tiens ! le talus cesse. [11] Nous sommes sur un pont, je crois ; une rivière…\n[12] Sur le fond de la vitre, à présent noire, les reflets apparaissaient plus clairement, Fleurissoire se pencha pour rectifier la position de sa cravate.\n[13] — Là, sous la main, cette double fermeture — **tandis que** il est distrait et regarde au loin devant lui — joue, ma foi ! plus aisément encore qu'on eût cru. [14] **Si** je puis compter jusqu'à douze, sans me presser, **avant de** voir dans la campagne quelque feu, le tapir est sauvé. [15] Je commence : Une ; deux ; trois ; quatre ; (lentement ! lentement) cinq ; six ; sept ; huit ; neuf… Dix, un feu…\n[16] Fleurissoire ne poussa pas un cri. »",
 	source: "André GIDE, <em>Les caves du Vatican</em> (1914), livre V,1, 2"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Quel type de crime Lafcadio évoque-t-il au début du texte ?", answers: ["Un crime passionnel","Un crime immotivé","Un crime politique"], correct: 2, explanation: "Lafcadio parle d'« un crime immotivé ». Cette notion est centrale dans le texte et dans l'ensemble des Caves du Vatican : il s'agit d'un crime sans motif, gratuit, commis par pur exercice de la liberté. Gide explore ici le thème de l'acte gratuit, c'est-à-dire d'une action qui ne répond à aucune nécessité, à aucun intérêt, à aucune passion. C'est précisément l'absence de motif qui rend ce crime si déroutant pour la police et pour la morale traditionnelle." },
 	{ question: "Question n°2 : Pourquoi un crime immotivé est-il un embarras pour la police ?", answers: ["Parce qu'il est plus violent","Parce qu'il est difficile à expliquer et à élucider","Parce qu'il est impossible à commettre"], correct: 2, explanation: "Lafcadio s'exclame : « Un crime immotivé, quel embarras pour la police ! » La police cherche en effet des motifs : intérêt, jalousie, vengeance, passion. Un crime sans motif échappe à cette grille d'analyse. L'absence de mobile rend l'enquête impossible à orienter, car il n'y a pas de suspect logique. Cette difficulté policière est le signe de l'étrangeté radicale de l'acte gratuit, qui défie la rationalité ordinaire et les catégories morales et juridiques habituelles." },
 	{ question: "Question n°3 : Que risque Lafcadio en commettant son crime selon le texte ?", answers: ["Rien du tout","D'être remarqué depuis un compartiment voisin","D'être arrêté immédiatement"], correct: 2, explanation: "Lafcadio envisage le risque : « sur ce sacré talus, n'importe qui peut, d'un compartiment voisin, remarquer qu'une portière s'ouvre, et voir l'ombre du Chinois cabrioler. » Cette conscience du risque montre que Lafcadio n'agit pas par inconscience mais en connaissance de cause. Il évalue les dangers, cherche à les minimiser, mais accepte finalement de courir le risque. Cette lucidité dans le calcul du risque est caractéristique de l'acte gratuit gidien : il ne s'agit pas d'une impulsivité aveugle mais d'une décision réfléchie." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "L'acte gratuit" },
 		{ key: 1, parent: 0, text: "Le crime immotivé" },
@@ -108,7 +108,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -132,7 +132,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

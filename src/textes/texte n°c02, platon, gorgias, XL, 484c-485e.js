@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est lu par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Platon (Gorgias)";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Platon (Gorgias)";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Calliclès : Il est beau d’étudier la philosophie dans la mesure où elle sert à l’instruction et il n’y a pas de honte pour un jeune garçon à philosopher ; mais, lorsqu’on continue à philosopher dans un âge avancé, la chose devient ridicule, Socrate, et, pour ma part, j’éprouve à l’égard de ceux qui cultivent la philosophie un sentiment très voisin de celui que m’inspirent les gens qui balbutient et font les enfants. [2] Quand je vois un petit enfant, à qui cela convient encore, balbutier et jouer, cela m’amuse et me paraît charmant, digne d’un homme libre et séant à cet âge, tandis que, si j’entends un bambin causer avec netteté, cela me paraît choquant, me blesse l’oreille et j’y vois quelque chose de servile. [3] Mais si c’est un homme fait qu’on entend ainsi balbutier et qu’on voit jouer, cela semble ridicule, indigne d’un homme, et mérite le fouet.\n[4] C’est juste le même sentiment que j’éprouve à l’égard de ceux qui s’adonnent à la philosophie. [5] J’aime la philosophie chez un adolescent, cela me paraît séant et dénote à mes yeux un homme libre. [6] Celui qui la néglige me paraît au contraire avoir une âme basse, qui ne se croira jamais capable d’une action belle et généreuse. [7] Mais quand je vois un homme déjà vieux qui philosophe encore et ne renonce pas à cette étude, je tiens, Socrate, qu’il mérite le fouet. »",
 	source: "Platon, <em>Gorgias</em>, 484c-485e, trad. Émile Chambry"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Qui est le locuteur de ce passage ?",
 		answers: ["Socrate", "Calliclès", "Gorgias"],
@@ -332,7 +329,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Philosophie et âge selon Calliclès" },
 		{ key: 1, parent: 0, text: "La jeunesse : un temps pour philosopher" },
@@ -358,7 +355,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -382,7 +379,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

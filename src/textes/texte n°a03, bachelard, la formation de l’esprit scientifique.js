@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Bachelard";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Bachelard";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] La science, dans son besoin d'achèvement **comme** dans son principe, s'oppose absolument à l'opinion. [2] **S'**il lui arrive, sur un point particulier, de légitimer l'opinion, c'est **pour** d'autres raisons que celles qui fondent l'opinion ; **de sorte que** l'opinion a, en droit, toujours tort. [3] L'opinion pense mal ; elle ne pense pas : elle traduit des besoins en connaissances. [4] **En** désignant les objets par leur utilité, elle s'interdit de les connaître. [5] On ne peut rien fonder sur l'opinion : **il faut d'abord** la détruire. [6] Elle est le premier obstacle à surmonter. [7] Il ne suffirait pas, **par exemple**, de la rectifier sur des points particuliers, **en** maintenant, **comme** une sorte de morale provisoire, une connaissance vulgaire provisoire. [8] L'esprit scientifique nous interdit d'avoir une opinion sur des questions que nous ne comprenons pas, sur des questions que nous ne savons pas formuler clairement. [9] **Avant tout**, il faut savoir poser des problèmes. [10] Et **quoi qu'**on dise, dans la vie scientifique, les problèmes ne se posent pas d'eux-mêmes. [11] C'est **précisément** ce sens du problème qui donne la marque du véritable esprit scientifique. [12] **Pour** un esprit scientifique, toute connaissance est une réponse à une question. [13] **S'**il n'y a pas eu de question, il ne peut y avoir connaissance scientifique. [14] Rien ne va de soi. [15] Rien n'est donné. Tout est construit. »",
 	source: "Gaston BACHELARD, <em>La formation de l'esprit scientifique</em>, I, §1, Paris, Librairie philosophique J. Vrin, 1938, p.14"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Comment Bachelard caractérise-t-il la relation entre science et opinion ?", answers: ["la science prolonge et perfectionne l'opinion","la science s'oppose absolument à l'opinion","la science et l'opinion sont complémentaires"], correct: 2, explanation: "Bachelard affirme dès la première phrase : « La science, dans son besoin d'achèvement comme dans son principe, s'oppose absolument à l'opinion. » Cette opposition radicale est fondamentale pour comprendre son épistémologie, car elle établit une rupture nécessaire entre le savoir scientifique et le sens commun. Contrairement aux conceptions continuistes, Bachelard insiste sur la discontinuité épistémologique qui sépare radicalement la pensée scientifique de la pensée préscientifique." },
 	{ question: "Question n°2 : Que signifie « l'opinion a, en droit, toujours tort » ?", answers: ["l'opinion est toujours empiriquement fausse","même quand elle dit vrai, c'est pour de mauvaises raisons","l'opinion ne peut jamais être exprimée clairement"], correct: 2, explanation: "Bachelard explique que même si la science légitime parfois l'opinion, c'est « pour d'autres raisons que celles qui fondent l'opinion ». Cela signifie que la vérité accidentelle de l'opinion ne la rend pas valide sur le plan épistémologique, car elle reste fondée sur des préjugés et non sur une méthode rationnelle. Même quand elle aboutit à des conclusions correctes, l'opinion procède par des voies erronées et non scientifiques, ce qui la discrédite en tant que démarche cognitive." },
 	{ question: "Question n°3 : Pourquoi l'opinion « pense mal » selon Bachelard ?", answers: ["parce qu'elle utilise un langage imprécis","parce qu'elle traduit des besoins en connaissances","parce qu'elle ignore les traditions scientifiques"], correct: 2, explanation: "Il écrit : « L'opinion pense mal ; elle ne pense pas : elle traduit des besoins en connaissances. » L'opinion n'est pas une pensée authentique mais une rationalisation de désirs et d'intérêts pratiques. Elle substitue la satisfaction des besoins à la recherche désintéressée de la vérité, transformant ainsi des préférences subjectives en prétendues connaissances objectives, ce qui constitue une méconnaissance fondamentale de la nature même de la connaissance." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Science et opinion" },
 		{ key: 1, parent: 0, text: "Opposition science / opinion" },
@@ -110,7 +110,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -134,7 +134,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

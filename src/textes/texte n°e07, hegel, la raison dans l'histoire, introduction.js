@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Hegel";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Hegel";
 
 // ============================================
 // DONNÉES DU TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] La ruse de la raison consiste **en ceci** qu'elle laisse agir les passions, **de sorte que** les agents réalisent ses fins sans le savoir. [2] **En effet**, les individus poursuivent leurs intérêts particuliers ; **cependant**, quelque chose de plus se produit **grâce à** leur action. [3] **Car** derrière le théâtre apparent des passions et des conflits, la raison travaille. [4] **Ainsi**, César, en poursuivant son pouvoir personnel, a abattu la République romaine et a accompli une nécessité historique. [5] **Par conséquent**, les grands hommes sont les instruments inconscients de l'Esprit du monde. [6] **Toutefois**, ils paient le prix de leur grandeur par le malheur et la solitude. [7] **En revanche**, le résultat de leur action est l'avancement de la conscience de la liberté. [8] **Donc**, l'histoire universelle est le progrès dans la conscience de la liberté. [9] **Finalement**, l'État est la réalisation de l'Idée éthique et la marche de Dieu dans le monde. »",
 	source: "Georg Wilhelm Friedrich HEGEL, <em>La Raison dans l'Histoire</em>, Introduction, trad. Kostas Papaioannou, 10/18, 1965, pp.78-79"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
     { 
         question: "Question n°1 : En quoi consiste la ruse de la raison selon Hegel ?",
         answers: [
@@ -525,7 +525,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
     nodes: [
         { key: 0, parent: null, text: "La ruse de la raison" },
         
@@ -567,7 +567,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -590,7 +590,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "start",

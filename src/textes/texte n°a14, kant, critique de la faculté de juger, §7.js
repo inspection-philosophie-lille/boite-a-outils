@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Kant";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Kant";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Lorsqu'il s'agit de ce qui est agréable, chacun consent à ce que son jugement, qu'il fonde sur un sentiment personnel et en fonction duquel il affirme qu'un objet lui plaît, soit restreint à sa seule personne. [2] Aussi bien disant : « Le vin des Canaries est agréable », il admettra volontiers qu'un autre corrige l'expression et lui rappelle qu'il doit dire : cela m'est agréable. [3] Il en est ainsi **non seulement** pour le goût de la langue, du palais et du gosier, **mais aussi** pour tout ce qui peut être agréable aux yeux et aux oreilles de chacun. [4] La couleur violette sera douce et aimable pour celui-ci, morte et éteinte pour celui-là. [5] Celui-ci aime le son des instruments à vent, celui-là aime les instruments à corde. [6] Ce serait folie que de discuter à ce propos, afin de réputer erroné le jugement d'autrui, qui diffère du nôtre, comme s'il lui était logiquement opposé ; le principe : « À chacun son goût » (s'agissant des sens) est un principe valable pour ce qui est agréable.<br>[7] Il en va tout autrement du beau. [8] Il serait (tout juste à l'inverse) ridicule que quelqu'un, s'imaginant avoir du goût, songe en faire la preuve en déclarant : cet objet (l'édifice que nous voyons, le vêtement que porte celui-ci, le concert que nous entendons, le poème que l'on soumet à notre appréciation) est beau pour moi. [9] **Car** il ne doit pas appeler beau, ce qui ne plaît qu'à lui. [10] Beaucoup de choses peuvent avoir pour lui du charme ou de l'agrément ; personne ne s'en soucie ; **toutefois** lorsqu'il dit qu'une chose est belle, il attribue aux autres la même satisfaction ; il ne juge pas seulement pour lui, **mais** **aussi** pour autrui et parle alors de la beauté comme si elle était une propriété des choses. [11] **C'est pourquoi** il dit : la chose est belle et dans son jugement exprimant sa satisfaction, il exige l'adhésion des autres, loin de compter sur leur adhésion, **parce qu'**il a constaté maintes fois que leur jugement s'accordait avec le sien. [12] Il les blâme **s'**ils jugent autrement et leur dénie un goût, qu'ils devraient **pourtant** posséder d'après ses exigences ; et ainsi on ne peut dire : « À chacun son goût ». [13] Cela reviendrait à dire : le goût n'existe pas, il n'existe pas de jugement esthétique qui pourrait légitimement prétendre à l'assentiment de tous. »",
 	source: "Emmanuel KANT, <em>Critique de la faculté de juger</em>, §7, trad. A. Philonenko, Vrin, [1790] 1993, pp.74-75."
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Comment chacun considère-t-il son jugement sur l'agréable selon Kant ?", answers: ["comme un jugement universel","comme un jugement restreint à sa seule personne","comme un jugement scientifique"], correct: 2, explanation: "Kant affirme : « chacun consent à ce que son jugement, qu'il fonde sur un sentiment personnel et en fonction duquel il affirme qu'un objet lui plaît, soit restreint à sa seule personne. » Cette caractérisation du jugement sur l'agréable est essentielle pour comprendre la distinction kantienne fondamentale entre agréable et beau. Le jugement sur l'agréable est subjectif au sens le plus radical : il ne vaut que pour le sujet qui l'énonce, sans prétention à valoir pour les autres. Cette restriction volontaire (« chacun consent ») montre que nous reconnaissons spontanément la légitimité des différences de sensibilité en matière d'agrément. Cette position fonde le relativisme légitime en matière de plaisirs sensibles et prépare le contraste avec le jugement sur le beau qui, lui, prétend à l'universalité." },
 	{ question: "Question n°2 : Que devrait dire correctement quelqu'un qui déclare : « Le vin des Canaries est agréable » ?", answers: ["cela est agréable","cela m'est agréable","cela est universellement agréable"], correct: 2, explanation: "Kant précise : « il admettra volontiers qu'un autre corrige l'expression et lui rappelle qu'il doit dire : cela m'est agréable. » Cet exemple concret montre la rectification linguistique nécessaire pour exprimer correctement le caractère purement subjectif du jugement sur l'agréable. L'expression « est agréable » suggère faussement une propriété objective de l'objet, alors que « m'est agréable » révèle la relation subjective entre le sujet et l'objet. Cette correction grammaticale n'est pas une simple convention de langage mais révèle une vérité philosophique profonde : l'agréable n'est pas dans l'objet mais dans la relation de cet objet avec la sensibilité particulière d'un sujet. Kant utilise cet exemple pour illustrer comment le langage ordinaire, s'il n'est pas corrigé, peut masquer la nature véritable de nos jugements." },
 	{ question: "Question n°3 : Quel principe Kant valide-t-il pour ce qui est agréable ?", answers: ["« Le beau est universel »","« À chacun son goût »","« L'art pour l'art »"], correct: 2, explanation: "Kant déclare : « le principe : « À chacun son goût » (s'agissant des sens) est un principe valable pour ce qui est agréable. » Cette validation du principe de relativité sensorielle constitue un moment important de l'argumentation kantienne. En acceptant ce principe pour l'agréable, Kant reconnaît la légitimité des différences individuelles dans les préférences sensibles. Cependant, il précise soigneusement « s'agissant des sens », indiquant ainsi que ce principe ne s'applique qu'au domaine des plaisirs sensoriels immédiats. Cette restriction prépare la distinction radicale avec le jugement sur le beau, pour lequel le principe « à chacun son goût » serait inacceptable. L'acceptation de ce principe pour l'agréable montre que Kant n'est pas un absolutiste naïf : il reconnaît la diversité légitime des sensibilités, mais seulement dans le domaine approprié." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Agréable et beau" },
 		{ key: 1, parent: 0, text: "L'agréable" },
@@ -111,7 +111,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -135,7 +135,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Sartre";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Sartre";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Voici, par exemple, une femme qui s'est rendue à un premier rendez-vous. [2] Elle sait fort bien les intentions que l'homme qui lui parle nourrit à son égard. [3] Elle sait aussi qu'il lui faudra prendre tôt ou tard une décision. [4] **Mais** elle n'en veut pas sentir l'urgence : elle s'attache seulement à ce qu'offre de respectueux et de discret l'attitude de son partenaire. [5] Elle ne saisit pas cette conduite comme une tentative pour réaliser ce qu'on nomme « les premières approches », **c'est-à-dire** qu'elle ne veut pas voir les possibilités de développement temporel que présente cette conduite : elle borne ce comportement à ce qu'il est dans le présent, elle ne veut pas lire dans les phrases qu'on lui adresse autre chose que leur sens explicite, **si** on lui dit : « Je vous admire tant », elle désarme cette phrase de son arrière-fond sexuel, elle attache aux discours et à la conduite de son interlocuteur des significations immédiates qu'elle envisage comme des qualités objectives. [6] L'homme qui parle lui semble sincère et respectueux comme la table est ronde ou carrée, comme la tenture murale est bleue ou grise. […] [7] **Pourtant**, elle ne trouverait aucun charme à un respect qui serait uniquement du respect. [8] Il faut, pour la satisfaire, un sentiment qui s'adresse tout entier à sa personne, **c'est-à-dire** à sa liberté plénière, et qui soit une reconnaissance de sa liberté. […] [9] **Mais** voici qu'on lui prend la main. [10] Cet acte de son interlocuteur risque de changer la situation en appelant une décision immédiate : abandonner cette main, c'est consentir de soi-même au flirt, c'est s'engager. [11] La retirer, c'est rompre cette harmonie trouble et instable qui fait le charme de l'heure. [12] Il s'agit de reculer le plus loin possible l'instant de la décision. [13] On sait ce qui se produit alors : la jeune femme abandonne sa main, **mais** ne s'en aperçoit pas qu'elle l'abandonne. [14] Elle ne s'en aperçoit pas **parce qu'**il se trouve par hasard qu'elle est, à ce moment, tout esprit. […] [15] Et pendant ce temps, le divorce du corps et de l'âme est accompli ; la main repose inerte entre les mains chaudes de son partenaire : ni consentante ni résistante, une chose. [16] Nous dirons que cette femme est de mauvaise foi. »",
 	source: "Jean-Paul SARTRE, <em>L'être et le néant</em> (1943), pp. 94-95"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Que sait la femme au début du rendez-vous selon Sartre ?", answers: ["elle ignore tout des intentions de l'homme","elle sait fort bien les intentions de l'homme à son égard","elle croit à une rencontre amicale"], correct: 2, explanation: "Sartre déclare explicitement : « Elle sait fort bien les intentions que l'homme qui lui parle nourrit à son égard. » Cette connaissance claire de la situation est essentielle pour comprendre le mécanisme de la mauvaise foi : celle-ci ne procède pas de l'ignorance mais d'un refus volontaire de prendre acte de ce qu'on sait. La femme est parfaitement consciente des enjeux sexuels et relationnels de la rencontre, ce qui rend sa conduite d'autant plus significative. Cette lucidité initiale montre que la mauvaise foi n'est pas une simple erreur ou une illusion, mais une stratégie délibérée (bien qu'inconsciente) pour éviter d'affronter la réalité. La connaissance préalable est ainsi la condition même de la mauvaise foi, qui consiste à savoir et à ne pas savoir à la fois." },
 	{ question: "Question n°2 : Que sait-elle aussi concernant la décision à prendre ?", answers: ["qu'elle devra prendre tôt ou tard une décision","qu'elle n'aura jamais à décider","que l'homme décidera pour elle"], correct: 1, explanation: "Sartre précise : « Elle sait aussi qu'il lui faudra prendre tôt ou tard une décision. » Cette conscience de l'inéluctabilité du choix est cruciale pour comprendre la dynamique de la mauvaise foi. La femme reconnaît implicitement sa liberté et sa responsabilité : elle sait qu'elle devra se déterminer par rapport aux avances de l'homme. Cependant, au lieu d'assumer cette liberté, elle cherche à en différer l'exercice. Cette temporalité de la décision (le « tôt ou tard ») devient l'enjeu central de son attitude : elle veut repousser le moment où elle devra se prononcer clairement. Cette connaissance du caractère inévitable du choix montre que la mauvaise foi n'est pas un refus de la liberté en général, mais une tentative pour en suspendre provisoirement les exigences." },
 	{ question: "Question n°3 : Comment réagit-elle face à l'urgence de cette décision ?", answers: ["elle l'affronte courageusement","elle n'en veut pas sentir l'urgence","elle décide immédiatement"], correct: 2, explanation: "Sartre explique : « Mais elle n'en veut pas sentir l'urgence. » Ce refus de ressentir l'urgence caractérise précisément l'attitude de mauvaise foi : il s'agit d'une neutralisation affective de ce qu'on connaît intellectuellement. La femme opère une dissociation entre sa connaissance objective de la situation et son expérience subjective immédiate. En refusant de « sentir » l'urgence, elle se donne l'illusion que la décision peut être indéfiniment différée. Cette opération psychologique est au cœur de la mauvaise foi : elle consiste à modifier son rapport au temps et à l'action pour échapper aux contraintes de la liberté. Le « vouloir » dans cette phrase est significatif : il indique une activité, non une passivité. La mauvaise foi est un travail sur soi, un effort pour transformer sa propre expérience." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "La mauvaise foi" },
 		{ key: 1, parent: 0, text: "La situation" },
@@ -112,7 +112,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -136,7 +136,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

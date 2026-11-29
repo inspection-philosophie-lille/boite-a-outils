@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est lu par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Diderot (Jacques le fataliste)";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Diderot (Jacques le fataliste)";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] JACQUES : C'est que, tandis que je m'enivre de son mauvais vin, j'oublie de mener nos chevaux à l'abreuvoir. [2] Mon père s'en aperçoit ; il se fâche. [3] Je hoche de la tête ; il prend un bâton et m'en frotte un peu durement les épaules. [4] Un régiment passait pour aller au camp devant Fontenoy ; de dépit je m'enrôle. [5] Nous arrivons ; la bataille se donne. [6] LE MAÎTRE : Et tu reçois la balle à ton adresse. »",
 	source: "Denis Diderot, <em>Jacques le fataliste et son maître</em>, Paris : Flammarion, coll. G.F., 1970, p.25"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Qui est l'auteur de cette œuvre ?",
 		answers: ["Voltaire", "Denis Diderot", "Jean-Jacques Rousseau"],
@@ -332,7 +329,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Le récit de la blessure (Jacques le fataliste)" },
 		{ key: 1, parent: 0, text: "La chaîne des causes (Déterminisme)" },
@@ -352,7 +349,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -376,7 +373,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

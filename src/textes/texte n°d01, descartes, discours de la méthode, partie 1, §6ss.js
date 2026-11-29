@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est lu par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Descartes (Discours de la méthode)";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Descartes (Discours de la méthode)";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] J'ai été nourri aux lettres dès mon enfance, et parce qu'on me persuadait que, par leur moyen, on pouvait acquérir une connaissance claire et assurée de tout ce qui est utile à la vie, j'avais un extrême désir de les apprendre. [2] Mais, sitôt que j'eus achevé tout ce cours d'études, au bout duquel on a coutume d'être reçu au rang des doctes, je changeai entièrement d'opinion. [3] Car je me trouvais embarrassé de tant de doutes et d'erreurs, qu'il me semblait n'avoir fait autre profit, en tâchant de m'instruire, sinon que j'avais découvert de plus en plus mon ignorance. [4] Et néanmoins j'étais en l'une des plus célèbres écoles de l'Europe, où je pensais qu'il devait y avoir de savants hommes, s'il y en avait en aucun endroit de la terre. [5] J'y avais appris tout ce que les autres y apprenaient ; et même, ne m'étant pas contenté des sciences qu'on nous enseignait, j'avais parcouru tous les livres, traitant de celles qu'on estime les plus curieuses et les plus rares, qui avaient pu tomber entre mes mains. [6] Avec cela, je savais les jugements que les autres faisaient de moi ; et je ne voyais point qu'on m'estimât inférieur à mes condisciples, bien qu'il y en eût déjà entre eux quelques-uns, qu'on destinait à remplir les places de nos maîtres. [7] Et enfin notre siècle me semblait aussi fleurissant, et aussi fertile en bons esprits, qu'ait été aucun des précédents. [8] Ce qui me faisait prendre la liberté de juger par moi de tous les autres, et de penser qu'il n'y avait aucune doctrine dans le monde qui fût telle qu'on m'avait auparavant fait espérer. [9] Je ne laissais pas toutefois d'estimer les exercices, auxquels on s'occupe dans les écoles. [10] Je savais que les langues, qu'on y apprend, sont nécessaires pour l'intelligence des livres anciens ; [11] que la gentillesse des fables réveille l'esprit ; [12] que les actions mémorables des histoires le relèvent, et qu'étant lues avec discrétion, elles aident à former le jugement ; [13] que la lecture de tous les bons livres est comme une conversation avec les plus honnêtes gens des siècles passés, qui en ont été les auteurs, et même une conversation étudiée, en laquelle ils ne nous découvrent que les meilleures de leurs pensées ; [14] que l'éloquence a des forces et des beautés incomparables ; [15] que la poésie a des délicatesses et des douceurs très ravissantes ; [16] que les mathématiques ont des inventions très subtiles et qui peuvent beaucoup servir, tant à contenter les curieux, qu'à faciliter tous les arts et diminuer le travail des hommes ; [17] que les écrits qui traitent des mœurs contiennent plusieurs enseignements et plusieurs exhortations à la vertu qui sont fort utiles ; [18] que la théologie enseigne à gagner le ciel ; [19] que la philosophie donne moyen de parler vraisemblablement de toutes choses, et se faire admirer des moins savants ; [20] que la jurisprudence, la médecine et les autres sciences apportent des honneurs et des richesses à ceux qui les cultivent ; [21] et enfin, qu'il est bon de les avoir toutes examinées, même les plus superstitieuses et les plus fausses, afin de connaître leur juste valeur et se garder d'en être trompé. »",
 	source: "René Descartes, <em>Discours de la méthode</em>, Première partie, §6 et suivants (1637)"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Qui est l'auteur de ce texte ?",
 		answers: ["Michel de Montaigne", "René Descartes", "Blaise Pascal"],
@@ -332,7 +329,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Bilan critique des études (Descartes)" },
 		{ key: 1, parent: 0, text: "Le constat d'échec" },
@@ -353,7 +350,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -377,7 +374,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

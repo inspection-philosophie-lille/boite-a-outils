@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de DESCARTES";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de DESCARTES";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] **Or**, par ces deux mêmes moyens, on peut **aussi** connaître la différence qui est entre les hommes et les bêtes. [2a] **Car** c'est une chose bien remarquable qu'il n'y a point d'hommes si hébétés et si stupides, sans en excepter même les insensés, qu'ils ne soient capables d'arranger ensemble diverses paroles, et d'en composer un discours par lequel ils fassent entendre leurs pensées ; [2b] et **qu'au contraire** il n'y a point d'autre animal, tant parfait et tant heureusement né qu'il puisse être, qui fasse le semblable. [3a] Ce qui n'arrive pas **de ce que** ils ont faute d'organes : **car** on voit que les pies et les perroquets peuvent proférer des paroles **ainsi que** nous, et **toutefois** ne peuvent parler **ainsi que** nous, **c'est-à-dire** en témoignant qu'ils pensent ce qu'ils disent ; [3b] **au lieu que** les hommes qui étant nés sourds et muets sont privés des organes qui servent aux autres pour parler, autant ou plus que les bêtes, ont coutume d'inventer d'eux-mêmes quelques signes, par lesquels ils se font entendre à ceux qui étant ordinairement avec eux ont loisir d'apprendre leur langue. [4] Et ceci ne témoigne pas **seulement** que les bêtes ont moins de raison que les hommes, **mais** qu'elles n'en ont point du tout (…) »",
 	source: "René DESCARTES, <em>Discours de la méthode</em>, 5e partie (Paris : Gallimard, Pléiade p.165)"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Que peut-on connaître par les deux mêmes moyens selon Descartes ?", answers: ["La nature de l'âme","La différence entre les hommes et les bêtes","L'existence de Dieu"], correct: 2, explanation: "Descartes affirme : « Or, par ces deux mêmes moyens, on peut aussi connaître la différence qui est entre les hommes et les bêtes. » Les « deux mêmes moyens » renvoient aux critères établis précédemment dans le Discours : le langage et la raison. Descartes va utiliser ces deux critères pour établir une distinction radicale entre l'homme et l'animal. Cette distinction est fondamentale dans sa philosophie : elle fonde la spécificité de l'être humain et justifie la thèse de l'animal-machine." },
 	{ question: "Question n°2 : Quel est le premier critère de distinction entre l'homme et la bête selon Descartes ?", answers: ["La capacité de parler et de composer un discours","La taille du cerveau","La force physique"], correct: 2, explanation: "Le premier critère de distinction entre l'homme et la bête selon Descartes est la capacité de parler et de composer un discours. Il affirme qu'il n'y a point d'hommes si stupides qu'ils ne soient « capables d'arranger ensemble diverses paroles, et d'en composer un discours par lequel ils fassent entendre leurs pensées ». Le langage est donc le propre de l'homme : c'est la capacité d'exprimer ses pensées par des signes articulés. Cette capacité est universelle chez les hommes, même les plus hébétés, mais absente chez tous les animaux." },
 	{ question: "Question n°3 : Quels hommes sont capables de composer un discours selon Descartes ?", answers: ["Seulement les savants","Tous les hommes, même les plus hébétés et les insensés","Seulement les philosophes"], correct: 2, explanation: "Descartes affirme qu'« il n'y a point d'hommes si hébétés et si stupides, sans en excepter même les insensés, qu'ils ne soient capables d'arranger ensemble diverses paroles, et d'en composer un discours par lequel ils fassent entendre leurs pensées ». Cette universalité du langage chez les hommes est remarquable : même les plus démunis intellectuellement sont capables de parler. Cette capacité universelle contraste avec l'absence totale de langage chez les animaux. Elle témoigne de la spécificité radicale de l'être humain." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Différence homme-animal" },
 		{ key: 1, parent: 0, text: "L'homme et le langage" },
@@ -104,7 +104,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -128,7 +128,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

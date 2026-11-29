@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est lu par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Malebranche (De la Recherche de la Vérité)";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Malebranche (De la Recherche de la Vérité)";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Il est assez difficile de comprendre, comment il se peut faire que des gens qui ont de l’esprit, aiment mieux se servir de l’esprit des autres dans la recherche de la vérité, que de celui que Dieu leur a donné. [2] Il y a sans doute infiniment plus de plaisir et plus d’honneur à se conduire par ses propres yeux, que par ceux des autres ; et un homme qui a de bons yeux ne s’avisa jamais de se les fermer, ou de se les arracher, dans l’espérance d’avoir un conducteur. [3] (…) Pourquoi le fou marche-t-il dans les ténèbres ? [4] C’est qu’il ne voit que par les yeux d’autrui, et que ne voir que de cette manière, à proprement parler, c’est ne rien voir. [5] L’usage de l’esprit est à l’usage des yeux, ce que l’esprit est aux yeux ; et de même que l’esprit est infiniment au-dessus des yeux, l’usage de l’esprit est accompagné de satisfactions bien plus solides, et qui le contentent bien autrement que la lumière et les couleurs ne contentent la vue. [6] Les hommes toutefois se servent toujours de leurs yeux pour se conduire, et ils ne se servent presque jamais de leur esprit pour découvrir la vérité. »",
 	source: "Nicolas Malebranche, <em>De la Recherche de la Vérité</em>, Livre 2, chap. 3 (10e éclaircissement), 1675"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Qui est l'auteur de ce texte ?",
 		answers: ["René Descartes", "Nicolas Malebranche", "Blaise Pascal"],
@@ -332,7 +329,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "L'usage de l'esprit et l'autonomie de la pensée" },
 		{ key: 1, parent: 0, text: "Le constat paradoxal" },
@@ -355,7 +352,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -379,7 +376,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

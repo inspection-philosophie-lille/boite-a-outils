@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est lu par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Kant (Critique de la raison pure)";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Kant (Critique de la raison pure)";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] THÈSE : La causalité selon les lois de la nature n'est pas la seule dont puissent être dérivés tous les phénomènes du monde. [2] Il est encore nécessaire d'admettre une causalité libre pour l'explication de ces phénomènes. [3] ANTITHÈSE : Il n'y a pas de liberté, mais tout arrive dans le monde uniquement suivant des lois de la nature. »",
 	source: "Emmanuel Kant, <em>Critique de la raison pure</em>, « Troisième conflit des idées transcendantales » (Troisième Antinomie), PUF, 1971, pp. 348-349"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Qui est l'auteur de ce texte ?",
 		answers: ["Georg Wilhelm Friedrich Hegel", "Emmanuel Kant", "Arthur Schopenhauer"],
@@ -332,7 +329,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Troisième Antinomie : Causalité et Liberté" },
 		{ key: 1, parent: 0, text: "La THÈSE" },
@@ -355,7 +352,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -379,7 +376,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

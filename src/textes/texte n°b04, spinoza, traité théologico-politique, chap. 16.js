@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de SPINOZA";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de SPINOZA";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] On pense que l'esclave est celui qui agit par commandement et l'homme libre celui qui agit selon son bon plaisir. [2] Cela **cependant** n'est pas absolument vrai, **car** **en réalité** être captif de son plaisir et incapable de rien voir ni faire qui nous soit vraiment utile, c'est le pire esclavage, et la liberté n'est qu'à celui qui de son entier consentement vit sous la seule conduite de la Raison. [3] **Quant à** l'action par commandement, **c'est-à-dire** l'obéissance, elle ôte **bien** en quelque manière la liberté, elle ne fait **cependant** pas sur-le-champ un esclavage, c'est la raison déterminante de l'action qui le fait. [4] **Si** la fin de l'action n'est pas l'utilité de l'agent lui-même, **mais** de celui qui commande, **alors** l'agent est un esclave, inutile à lui-même ; **au contraire**, dans un Etat et sous un commandement pour lesquels la loi suprême est le salut de tout le peuple, **non** de celui qui commande, celui qui obéit en tout au souverain ne doit pas être dit un esclave inutile à lui-même, **mais** un sujet. [5] **Ainsi** cet Etat est le plus libre, dont les lois sont fondées en droite Raison, **car** dans cet Etat chacun, dès qu'il le veut, peut être libre, **c'est-à-dire** vivre de son entier consentement sous la conduite de la Raison ».",
 	source: "Baruch SPINOZA, <em>Traité théologico-politique</em>, chap. XVI (1665), in <em>Œuvres</em>, Garnier-Flammarion, t. 2, p.267"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Quelle est l'opinion courante sur l'esclave selon Spinoza ?", answers: ["L'esclave est celui qui agit par commandement","L'esclave est celui qui agit selon son bon plaisir","L'esclave est celui qui obéit à la Raison"], correct: 1, explanation: "Spinoza rapporte l'opinion commune : « On pense que l'esclave est celui qui agit par commandement et l'homme libre celui qui agit selon son bon plaisir. » Cette conception spontanée identifie la liberté à l'absence de contrainte extérieure et à la satisfaction des désirs immédiats. Spinoza va renverser cette vision en montrant qu'elle est superficielle et qu'elle confond la vraie liberté avec une forme d'esclavage." },
 	{ question: "Question n°2 : Quelle est l'opinion courante sur l'homme libre selon Spinoza ?", answers: ["L'homme libre est celui qui agit par commandement","L'homme libre est celui qui agit selon son bon plaisir","L'homme libre est celui qui obéit aux lois"], correct: 2, explanation: "Selon l'opinion commune rapportée par Spinoza, « l'homme libre [est] celui qui agit selon son bon plaisir ». Cette conception identifie la liberté à la capacité de faire tout ce que l'on désire, sans contrainte ni règle. Spinoza va critiquer cette vision en montrant que celui qui suit aveuglément ses désirs est en réalité esclave de ses passions, tandis que la vraie liberté consiste à vivre sous la conduite de la Raison." },
 	{ question: "Question n°3 : Spinoza accepte-t-il entièrement l'opinion courante ?", answers: ["Oui, entièrement","Non, elle n'est pas absolument vraie","Il ne se prononce pas"], correct: 2, explanation: "Spinoza rejette l'opinion courante : « Cela cependant n'est pas absolument vrai. » Cette formule marque la distance critique que Spinoza prend par rapport au sens commun. L'opinion commune confond la liberté avec la satisfaction des désirs et l'esclavage avec l'obéissance. Spinoza va montrer que c'est l'inverse : la vraie liberté est dans la Raison, et l'esclavage véritable est dans la soumission aux passions." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Liberté et esclavage" },
 		{ key: 1, parent: 0, text: "Opinion commune" },
@@ -108,7 +108,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -132,7 +132,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

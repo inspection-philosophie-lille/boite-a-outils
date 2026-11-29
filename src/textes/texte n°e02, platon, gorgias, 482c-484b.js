@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Platon";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Platon";
 
 // ============================================
 // DONNÉES DU TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] **En effet**, Calliclès, **c'est pourquoi** la vraie politique, c'est bien celle que tu pratiques toi-même. [2] **Mais** il faut considérer ceci : **si** la vie ne doit pas être **uniquement** la conservation de soi **mais** une existence meilleure, **il s'ensuit qu'**il nous faut réfléchir à ce qui est véritablement utile. [3] **Car** ce n'est pas n'importe quel plaisir qui est un bien. [4] **Au contraire**, la plupart d'entre eux sont mauvais. [5] **C'est pourquoi** l'homme tempérant, qui fuit les plaisirs, est heureux, **tandis que** l'intempérant est malheureux. [6] **Ainsi**, la vertu ne consiste pas à assouvir ses désirs **mais** à les maîtriser par la raison. [7] **Par conséquent**, ce que tu appelles justice naturelle n'est qu'une loi du plus fort. [8] **Or** la loi véritable est celle qui vise l'avantage commun, **et non** l'intérêt particulier. [9] **En réalité**, le tyran est le plus malheureux des hommes, **puisque** son âme est en désordre. »",
 	source: "PLATON, <em>Gorgias</em>, 482c-484b, in <em>Œuvres complètes</em>, trad. Léon Robin, Bibliothèque de la Pléiade, Gallimard, 1950, pp.406-407"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
     { 
         question: "Question n°1 : Que doit-on rechercher dans la vie selon Socrate ?",
         answers: [
@@ -525,7 +525,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
     nodes: [
         { key: 0, parent: null, text: "Plaisir, vertu et justice" },
         
@@ -561,7 +561,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -585,7 +585,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "start",

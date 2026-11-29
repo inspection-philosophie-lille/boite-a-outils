@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de BERGSON";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de BERGSON";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Conscience signifie **d'abord** mémoire. (…) [2] Une conscience qui ne conserverait rien de son passé, qui s'oublierait sans cesse elle-même, périrait et renaîtrait à chaque instant : comment définir **autrement** l'inconscience ? (…) [3] Toute conscience est **donc** mémoire — conservation et accumulation du passé dans le présent.\n[4] **Mais** toute conscience est anticipation de l'avenir. [5] Considérez la direction de votre esprit à n'importe quel moment : vous trouverez qu'il s'occupe de ce qui est, **mais** en vue **surtout** de ce qui va être. (…) [6] L'avenir est là ; il nous appelle, **ou plutôt** il nous tire à lui : cette traction ininterrompue, qui nous fait avancer sur la route du temps, est cause **aussi** que nous agissons continuellement. Toute action est un empiétement sur l'avenir.\n[7] (…) Disons **donc**, **si vous voulez**, que la conscience est un trait d'union entre ce qui a été et ce qui sera, un pont jeté entre le passé et l'avenir. »",
 	source: "Henri BERGSON, <em>L'énergie spirituelle</em>, P.U.F., coll. Quadrige, 5e éd., 1996, p.5"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Que signifie d'abord la conscience selon Bergson ?", answers: ["Anticipation","Mémoire","Action"], correct: 2, explanation: "Bergson affirme d'emblée : « Conscience signifie d'abord mémoire. » Cette première définition fait de la mémoire la caractéristique fondamentale de la conscience. La conscience n'est pas d'abord perception ou pensée : elle est conservation du passé. Cette thèse est au cœur de la philosophie bergsonienne : la durée intérieure de la conscience est essentiellement mémoire, conservation et accumulation du passé dans le présent. La conscience est d'abord tournée vers ce qui a été." },
 	{ question: "Question n°2 : Que se passerait-il pour une conscience qui ne conserverait rien de son passé ?", answers: ["Elle serait plus libre","Elle périrait et renaîtrait à chaque instant","Elle serait plus claire"], correct: 2, explanation: "Bergson décrit le cas d'« une conscience qui ne conserverait rien de son passé, qui s'oublierait sans cesse elle-même ». Une telle conscience « périrait et renaîtrait à chaque instant ». Cette description est une expérience de pensée visant à montrer que la mémoire est constitutive de la conscience. Sans mémoire, il n'y aurait pas de continuité du moi, pas d'identité personnelle. Chaque instant serait un commencement absolu, sans lien avec le précédent. Cette conscience sans mémoire serait en réalité une inconscience." },
 	{ question: "Question n°3 : Comment Bergson définit-il l'inconscience ?", answers: ["Comme l'absence de mémoire, une conscience qui s'oublie sans cesse","Comme le sommeil","Comme la mort"], correct: 2, explanation: "Bergson définit l'inconscience comme l'absence de mémoire, une conscience qui s'oublie sans cesse. Il pose la question rhétorique : « comment définir autrement l'inconscience ? » Une conscience sans mémoire serait une conscience qui périt et renaît à chaque instant, sans continuité ni identité. Elle serait donc équivalente à l'inconscience. Cette définition de l'inconscience par l'absence de mémoire est significative : elle fait de la mémoire la condition de la conscience. La conscience se définit par la conservation du passé." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "La conscience" },
 		{ key: 1, parent: 0, text: "Conscience et mémoire" },
@@ -103,7 +103,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -127,7 +127,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

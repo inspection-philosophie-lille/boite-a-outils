@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est lu par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Wittgenstein (Tractatus)";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Wittgenstein (Tractatus)";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] 4.111 – La philosophie n’est aucune des sciences de la nature. [2] Le mot « philosophie » doit signifier quelque chose qui est au-dessus ou au-dessous, mais non pas à côté des sciences de la nature.\n[3] 4.112 — Le but de la philosophie est la clarification logique de la pensée. [4] La philosophie n’est pas une doctrine mais une activité. [5] Une œuvre philosophique consiste essentiellement en élucidations. [6] Le résultat de la philosophie n’est pas un nombre de « propositions philosophiques », mais le fait que des propositions s’éclaircissent. [7] La philosophie a pour but de rendre claires et de délimiter rigoureusement les pensées qui autrement, pour ainsi dire, sont troubles et floues (…)\n[8] 6.53 — La juste méthode de la philosophie serait en somme la suivante : ne rien dire sinon ce qui se peut dire, donc les propositions des sciences de la nature — donc quelque chose qui n’a rien à voir avec la philosophie — et puis à chaque fois qu’un autre voudrait dire quelque chose de métaphysique, lui démontrer qu’il n’a pas donné de signification à certains signes dans ses propositions. [9] Cette méthode ne serait pas satisfaisante pour l’autre — il n’aurait pas le sentiment que nous lui enseignons la philosophie — mais elle serait la seule rigoureusement juste. »",
 	source: "Ludwig Wittgenstein, <em>Tractatus logico-philosophicus</em>, propositions 4.111, 4.112, 6.53, trad. Pierre Klossowski, Gallimard, 1961"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Qui est l'auteur de ce texte ?",
 		answers: ["Bertrand Russell", "Ludwig Wittgenstein", "Gottlob Frege"],
@@ -332,7 +329,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Nature et méthode de la philosophie (Tractatus)" },
 		{ key: 1, parent: 0, text: "Ce qu'elle n'est pas" },
@@ -357,7 +354,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -381,7 +378,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

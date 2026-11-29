@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Rousseau";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Rousseau";
 
 // ============================================
 // DONNÉES DU TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Trouver une forme d'association qui défende et protège de toute la force commune la personne et les biens de chaque associé, et par laquelle chacun, s'unissant à tous, n'obéisse **pourtant** qu'à lui-même et reste **aussi** libre qu'auparavant. [2] **Tel est** le problème fondamental dont le contrat social donne la solution. [3] Les clauses de ce contrat se réduisent à une seule : l'aliénation totale de chaque associé avec tous ses droits à toute la communauté. [4] **Car** **premièrement**, chacun se donnant tout entier, la condition est égale pour tous. [5] **En outre**, la condition étant égale pour tous, nul n'a intérêt à la rendre onéreuse aux autres. [6] **De plus**, l'aliénation se faisant sans réserve, l'union est **aussi** parfaite qu'elle peut l'être. [7] **Enfin**, chacun se donnant à tous ne se donne à personne. [8] **Ainsi**, **puisqu'**il n'y a pas un associé sur lequel on n'acquière le même droit qu'on lui cède sur soi, on gagne l'équivalent de tout ce qu'on perd. [9] **Par conséquent**, cet acte d'association produit un corps moral et collectif, qui est la République ou le corps politique. »",
 	source: "Jean-Jacques ROUSSEAU, <em>Du contrat social</em>, livre I, chapitre 6, in <em>Œuvres complètes</em>, tome III, Bibliothèque de la Pléiade, Gallimard, 1964, pp.360-361"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
     { 
         question: "Question n°1 : Quel est le problème fondamental selon Rousseau ?",
         answers: [
@@ -525,7 +525,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
     nodes: [
         { key: 0, parent: null, text: "Le contrat social" },
         
@@ -566,7 +566,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -590,7 +590,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "start",

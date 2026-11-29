@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est lu par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Spinoza (Éthique)";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Spinoza (Éthique)";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] … les hommes se trompent en ce qu’ils se croient libres ; et cette opinion consiste en cela seul qu’ils ont conscience de leurs actions et sont ignorants des causes par où ils sont déterminés ; ce qui constitue donc leur idée de la liberté, c’est qu’ils ne connaissent aucune cause de leurs actions. [2] Pour ce qu’ils disent en effet : que les actions humaines dépendent de la volonté, ce sont des mots auxquels ne correspond aucune idée. [3] Car tous ignorent ce que peut être la volonté et comment elle peut mouvoir le corps ; pour ceux qui ont plus de prétention et forgent un siège ou une demeure de l’âme, ils excitent habituellement le rire ou le dégoût. [4] De même, quand nous regardons le soleil, nous imaginons qu’il est distant de nous d’environ deux cents pieds, et l’erreur ici ne consiste pas dans l’action d’imaginer cela, prise en elle-même, mais en ce que, tandis que nous l’imaginons, nous ignorons la vraie distance du soleil et la cause de cette imagination que nous avons. [5] Plus tard, en effet, tout en sachant que le soleil est distant de plus de 600 fois le diamètre terrestre, nous ne laisserons pas néanmoins imaginer qu’il est près de nous ; car nous n’imaginons pas le soleil aussi proche parce que nous ignorons sa vraie distance, mais parce qu’une affection de notre corps enveloppe l’essence du soleil, en tant que le corps lui-même est affecté par cet astre. »",
 	source: "Spinoza, <em>Éthique</em>, proposition 35, scolie"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Qui est l'auteur de ce texte ?",
 		answers: ["Descartes", "Spinoza", "Leibniz"],
@@ -332,7 +329,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "L'illusion du libre arbitre et l'imagination (Spinoza)" },
 		{ key: 1, parent: 0, text: "L'illusion de la liberté (§1-3)" },
@@ -358,7 +355,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -382,7 +379,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

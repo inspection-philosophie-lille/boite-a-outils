@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de D'AQUIN";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de D'AQUIN";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Toute loi, avons-nous dit, vise l'intérêt commun des hommes, et c'est seulement **dans cette mesure** qu'elle acquiert force et valeur de loi. [2] **Dans la mesure**, **au contraire**, où elle ne réalise pas ce but, elle perd sa force d'obligation […]. [3] **Or**, il arrive fréquemment qu'une disposition légale utile à observer pour le bien public en règle générale devienne, en certains cas, extrêmement nuisible. [4] **Car** le législateur, ne pouvant envisager tous les cas particuliers, rédige la loi en fonction de ce qui se présente le plus souvent, portant son attention sur l'utilité commune. [5] **C'est pourquoi** **s'**il surgit un cas où l'observation de telle loi soit préjudiciable au bien commun, celle-ci ne doit plus être observée.<br>[6] **Ainsi** **à supposer que** dans une ville assiégée on promulgue la loi que les portes doivent demeurer closes, c'est évidemment utile au bien public, en règle générale ; **mais** **s'**il arrive que les ennemis poursuivent des citoyens dont dépend le salut de la cité, il serait très préjudiciable à cette ville de ne pas leur ouvrir ses portes. [7] Et **par conséquent** dans une telle occurrence, il faudrait ouvrir les portes, **malgré** les termes de la loi, afin de sauvegarder l'intérêt général que le législateur a en vue. »",
 	source: "THOMAS D'AQUIN, <em>Somme théologique</em>, Prima Secundae (Ia-IIae), q.96, art.6, trad. A. Lemonnyer o. p., Paris, Desclée & Brouwer / Le Cerf, 1955, pp.174-175"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Quel est le but de toute loi selon Thomas d'Aquin ?", answers: ["l'intérêt particulier du législateur","l'intérêt commun des hommes","la punition des délinquants"], correct: 2, explanation: "Thomas d'Aquin affirme explicitement : « Toute loi, avons-nous dit, vise l'intérêt commun des hommes. » Cette définition téléologique place le bien commun comme finalité essentielle de toute législation, héritant ainsi de la tradition aristotélicienne pour qui la loi est un instrument au service de la cité." },
 	{ question: "Question n°2 : Quand une loi acquiert-elle force et valeur de loi ?", answers: ["quand elle est promulguée par l'autorité","seulement dans la mesure où elle vise l'intérêt commun","quand elle est conforme aux traditions"], correct: 2, explanation: "Le texte précise : « c'est seulement dans cette mesure qu'elle acquiert force et valeur de loi. » Pour Thomas d'Aquin, la validité d'une loi ne dépend pas seulement de son origine formelle mais essentiellement de sa finalité morale et sociale. Une loi qui ne sert pas le bien commun perd sa légitimité fondamentale." },
 	{ question: "Question n°3 : Que perd une loi quand elle ne réalise pas son but ?", answers: ["sa validité formelle","sa force d'obligation","son caractère écrit"], correct: 2, explanation: "Thomas d'Aquin déclare sans ambiguïté : « elle perd sa force d'obligation. » Cette thèse signifie que les citoyens ne sont plus moralement tenus d'obéir à une loi qui trahit sa finalité. Cette conception contraste avec le positivisme juridique pour qui la validité formelle suffit à créer l'obligation." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "La loi et le bien commun" },
 		{ key: 1, parent: 0, text: "Finalité de la loi" },
@@ -104,7 +104,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -128,7 +128,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

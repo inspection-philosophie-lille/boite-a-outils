@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Machiavel";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Machiavel";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] … les hommes ont tant de crédulité, ils se plient si servilement aux nécessités du moment que le trompeur trouvera toujours quelqu'un qui se laisse tromper. […]<br>[2] Il n'est **donc** pas nécessaire à un prince de posséder toutes les vertus énumérées plus haut ; ce qu'il faut, c'est qu'il paraisse les avoir. [3] Bien mieux, j'affirme que **s'**il les avait et les appliquait toujours, elles lui porteraient préjudice ; **mais** **si** ce sont de simples apparences, il en tirera profit. [4] Ainsi, tu peux sembler — et être réellement — pitoyable, fidèle, humain, intègre, religieux : fort bien ; **mais** tu dois avoir entraîné ton cœur à être exactement l'opposé, **si** les circonstances l'exigent. [5] **Si bien qu'**un prince doit comprendre — et spécialement un prince nouveau — qu'il ne peut pratiquer toutes ces vertus qui rendent les hommes dignes de louanges, **puisqu'**il lui faut souvent, **s'**il veut garder le pouvoir, agir contre la foi, contre la charité, contre l'humanité, contre la religion. »",
 	source: "MACHIAVEL, <em>Le Prince</em>, chap. XVIII, trad. E. Barincou, in <em>Œuvres complètes</em>, Paris, Gallimard, coll. Pléiade, [1532] 1952, p.341"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Que souligne Machiavel à propos de la crédulité des hommes ?", answers: ["leur incrédulité et leur méfiance naturelle","leur crédulité et leur servilité face aux nécessités du moment","leur capacité à toujours détecter les tromperies"], correct: 2, explanation: "Machiavel déclare : « les hommes ont tant de crédulité, ils se plient si servilement aux nécessités du moment. » Cette observation psychologique constitue le fondement de sa théorie politique : la tendance des masses à la crédulité rend possible l'art de gouverner par la ruse et l'apparence. Cette analyse réaliste de la nature humaine s'oppose aux conceptions idéalisées de l'être humain comme être rationnel et vertueux. Pour Machiavel, cette crédulité n'est pas un défaut accidentel mais une caractéristique structurelle qui permet au prince habile de manipuler l'opinion publique et de conserver son pouvoir en paraissant vertueux plutôt qu'en l'étant réellement." },
 	{ question: "Question n°2 : Que trouvera toujours le trompeur selon Machiavel ?", answers: ["quelqu'un qui se laisse tromper","une résistance systématique","une punition divine"], correct: 1, explanation: "Machiavel affirme : « le trompeur trouvera toujours quelqu'un qui se laisse tromper. » Cette affirmation découle directement de son analyse de la crédulité humaine et fonde la possibilité de la manipulation politique. Elle révèle une vision pessimiste mais réaliste des relations sociales où la tromperie rencontre toujours un terrain favorable. Cette idée justifie la stratégie politique machiavélienne : si les hommes sont naturellement crédules, alors le prince a intérêt à utiliser la tromperie comme instrument de gouvernement. Cette position rompt avec la tradition morale qui condamne le mensonge absolument, et inaugure une conception instrumentale de la vérité en politique." },
 	{ question: "Question n°3 : Que doit faire un prince concernant les vertus selon Machiavel ?", answers: ["les posséder réellement","paraître les avoir","les mépriser totalement"], correct: 2, explanation: "Machiavel affirme : « Il n'est donc pas nécessaire à un prince de posséder toutes les vertus énumérées plus haut ; ce qu'il faut, c'est qu'il paraisse les avoir. » Cette distinction entre être et paraître constitue le cœur de la pensée machiavélienne. Le prince doit cultiver les apparences de la vertu pour gagner la faveur du peuple et des alliés, sans être contraint par la réalité morale. Cette approche instrumentalise les vertus traditionnelles en les réduisant à des moyens au service de la conservation du pouvoir. Elle marque une rupture radicale avec l'éthique politique classique qui exigeait la coïncidence entre l'être et le paraître, et fonde une conception moderne de la politique comme art de la représentation." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Le prince et les vertus" },
 		{ key: 1, parent: 0, text: "Crédulité des hommes" },
@@ -110,7 +110,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -134,7 +134,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

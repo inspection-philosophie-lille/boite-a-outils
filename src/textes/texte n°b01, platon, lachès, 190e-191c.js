@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de PLATON";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de PLATON";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Socrate : Voyons, essaye de dire ce que je te demande : qu'est-ce que le courage ? [2] Lachès : Par Zeus, Socrate, ce n'est pas difficile à dire. [3] Quand un homme est déterminé à faire tête à l'ennemi en gardant son rang, sans prendre la fuite, sois sûr que c'est un homme courageux. [4] Socrate : C'est bien dit, Lachès : … (…) que dire de celui qui combat l'ennemi en fuyant, au lieu de rester à son poste ? [5] Lachès : Comment, en fuyant ? [6] Socrate : Comme les Scythes, **par exemple**, qui, dit-on, combattent tout **aussi** bien en fuyant qu'en chargeant. (…) [7] Lachès : Et avec raison, Socrate ; **car** il parlait de chars, comme toi, tu parles des cavaliers scythes. [8] La cavalerie des Scythes combat **en effet** de cette manière, **mais** la grosse infanterie des Grecs, comme je le dis. [9] Socrate : Excepté peut-être celle des Lacédémoniens, Lachès ; **car** on rapporte qu'à Platées, **quand** ils se trouvèrent devant les gerrophores, ils ne jugèrent pas à propos de les combattre de pied ferme, **mais** qu'ils prirent la fuite ; **puis**, **quand** les rangs des Perses furent rompus, qu'ils firent volte-face, et, par cette manœuvre imitée de la cavalerie, gagnèrent la bataille. »",
 	source: "PLATON, <em>Lachès</em> 190e-191c"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Quelle question Socrate pose-t-il à Lachès au début du texte ?", answers: ["Qu'est-ce que la vertu ?","Qu'est-ce que le courage ?","Qu'est-ce que la justice ?"], correct: 2, explanation: "Socrate formule explicitement sa question : « essaye de dire ce que je te demande : qu'est-ce que le courage ? » Cette interrogation inaugure la recherche définitionnelle qui structure tout le dialogue. Socrate cherche non pas des exemples de courage, mais l'essence universelle du courage, ce qui le distingue d'une simple énumération de cas particuliers." },
 	{ question: "Question n°2 : Comment Lachès réagit-il à la question de Socrate ?", answers: ["Il trouve la question très difficile","Il affirme que ce n'est pas difficile à dire","Il refuse de répondre"], correct: 2, explanation: "Lachès répond avec assurance : « Par Zeus, Socrate, ce n'est pas difficile à dire. » Cette confiance initiale contraste avec la difficulté que Socrate va progressivement révéler. Ce contraste est caractéristique de la méthode socratique : l'interlocuteur, croyant savoir, découvre son ignorance au fil de l'examen critique, ce qui constitue le premier pas vers la véritable connaissance." },
 	{ question: "Question n°3 : Quelle première définition du courage Lachès propose-t-il ?", answers: ["Combattre en fuyant","Faire tête à l'ennemi en gardant son rang, sans prendre la fuite","Gagner toutes les batailles"], correct: 2, explanation: "Lachès définit le courage comme le fait, pour un homme, d'être « déterminé à faire tête à l'ennemi en gardant son rang, sans prendre la fuite ». Cette définition reflète l'idéal militaire traditionnel du hoplite grec : le courage consiste à tenir sa position dans la phalange, à ne pas reculer devant l'ennemi. C'est une conception essentiellement statique et défensive du courage." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Le courage" },
 		{ key: 1, parent: 0, text: "Question de Socrate" },
@@ -107,12 +107,12 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
-		contenu: philosophyData.texte,
-		source: philosophyData.source,
+		contenu: window.philosophyData.texte,
+		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "La vérité",
 			these: "La définition du courage comme fait de tenir son rang sans fuir ne résiste pas à l'examen : les Scythes et les Lacédémoniens à Platées combattent en fuyant et sont pourtant courageux, ce qui montre que la recherche de la vérité exige de mettre à l'épreuve les opinions par des contre-exemples plutôt que de s'en tenir à une évidence première",
 			interet: "Ce texte montre que la vérité ne s'obtient pas par la simple affirmation d'une évidence familière : en opposant à la définition de Lachès des cas concrets qui la contredisent, Socrate fait apparaître que l'opinion droite doit être examinée et réfutée pour laisser place à une recherche plus exigeante de l'essence universelle du courage",
@@ -131,7 +131,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

@@ -1,22 +1,19 @@
 // ============================================================
 // DONNÉES PARTAGÉES ENTRE PLUSIEURS APPLICATIONS
-// ------------------------------------------------------------
-// ⚠ Ce fichier est lu par plusieurs pages. 
-// Chaque application lit uniquement les constantes qui la concernent
 // ============================================================
 
 // ============================================
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte d'Épictète (Manuel)";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte d'Épictète (Manuel)";
 
 // ============================================
 // APP : QUIZ — TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] Souviens-toi que tu dois te comporter comme dans un festin. [2] Le plat qui circule arrive-t-il à toi ? [3] Tends la main et prends modérément. [4] Passe-t-il loin de toi ? [5] Ne le recherche pas. [6] Tarde-t-il à venir ? [7] Ne jette pas de loin sur lui ton désir, mais patiente jusqu’à ce qu’il arrive à toi. [8] Sois ainsi pour tes enfants, ainsi pour ta femme, ainsi pour les charges publiques, ainsi pour la richesse, et tu seras un jour digne d’être le convive des Dieux.\n[9] Souviens-toi que tu es comme un acteur dans le rôle que l’auteur dramatique a voulu te donner : court, s’il est court ; long, s’il est long. [10] S’il veut que tu joues un rôle de mendiant, joue-le encore convenablement. [11] Fais de même pour un rôle de boiteux, de magistrat, de simple particulier. [12] Il dépend de toi, en effet, de bien jouer le personnage qui t’est donné ; mais le choisir appartient à un autre.\n[13] Si tu prends un rôle au-dessus de tes forces, non seulement tu y fais pauvre figure, mais celui que tu aurais pu remplir, tu le laisses de côté.\n[14] Décline les repas extérieurs et ceux des gens vulgaires... [15] Pour ce qui regarde le corps, ne prends que selon la stricte utilité, qu’il s’agisse de nourriture, de boisson, de vêtement, d’habitation, de domesticité. [16] Tout ce qui a trait à l’ostentation et au luxe, efface-le.\n[17] Toute chose a deux anses : l’une par où on peut la porter, l’autre par où on ne le peut pas. [18] Si ton frère a des torts, ne le prends pas du côté par où il a des torts ; ce serait l’anse par où on ne peut rien porter. [19] Prends-le plutôt par l’autre, te rappelant qu’il est ton frère, qu’il a été nourri avec toi, et tu prendras la chose par où on peut la porter. »",
 	source: "Épictète, <em>Manuel</em> (Enchiridion)"
 };
@@ -25,7 +22,7 @@ const philosophyData = {
 // APP : QUIZ — QUESTIONS
 // ============================================
 
-const questions = [
+window.questions = [
 	{
 		question: "Question n°1 : Qui est l'auteur de ce texte ?",
 		answers: ["Sénèque", "Épictète", "Marc Aurèle"],
@@ -332,7 +329,7 @@ const questions = [
 // APP : CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "La sagesse stoïcienne selon Épictète" },
 		{ key: 1, parent: 0, text: "1. La métaphore du festin (Modération)" },
@@ -359,7 +356,7 @@ const carte = {
 // APP : EXPLICATION DE TEXTE
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -383,7 +380,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",

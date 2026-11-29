@@ -2,14 +2,14 @@
 // DONNÉES GÉNÉRALES
 // ============================================
 
-const titre = "QUIZ";
-const sousTitre = "Tester ses connaissances sur un texte de Hegel";
+window.titre = "QUIZ";
+window.sousTitre = "Tester ses connaissances sur un texte de Hegel";
 
 // ============================================
 // TEXTE PHILOSOPHIQUE
 // ============================================
 
-const philosophyData = {
+window.philosophyData = {
 	texte: "« [1] En entrant en rivalité avec la Nature, on se livre à un artifice sans valeur. [2] Un homme s'étant vanté de pouvoir lancer des lentilles à travers un petit orifice, Alexandre, devant qui il exécuta son tour de force, lui fit offrir quelques boisseaux de lentilles ; et avec raison, **car** cet homme avait acquis une adresse **non seulement** inutile, **mais** dépourvue de toute signification. [3] On peut en dire autant de toute adresse dont on fait preuve dans l'imitation de la nature. [4] C'est ainsi que Zeuxis peignait des raisins qui avaient une apparence tellement naturelle que les pigeons s'y trompaient et venaient les picorer, et Praxeas peignit un rideau qui trompa un homme, le peintre lui-même. [5] On connaît plus d'une de ces histoires d'illusions créées par l'art. [...] [6] On peut dire d'une façon générale qu'en voulant rivaliser avec la nature par l'imitation, l'art restera toujours au-dessous de la nature et pourra être comparé à un ver faisant des efforts pour égaler un éléphant. [7] Il y a des hommes qui savent imiter les trilles du rossignol, et Kant a dit à ce propos que, dès que nous nous apercevons que c'est un homme qui chante ainsi, et non un rossignol, nous trouvons ce chant insipide. [8] Nous y voyons un simple artifice, non une libre production de la nature ou une œuvre d'art. [9] Le chant du rossignol nous réjouit naturellement, **parce que** nous entendons un animal, dans son inconscience naturelle, émettre des sons qui ressemblent à l'expression de sentiments humains. [10] Ce qui nous réjouit **donc** ici c'est l'imitation de l'humain par la nature. »",
 	source: "Georg Wilhelm Friedrich HEGEL, <em>Esthétique</em>, introduction : chap.1, section 2, §1, trad. S. Jankélévitch, Flammarion, pp.35-37"
 };
@@ -18,7 +18,7 @@ const philosophyData = {
 // QUESTIONS DU QUIZ
 // ============================================
 
-const questions = [
+window.questions = [
 	{ question: "Question n°1 : Que devient-on en entrant en rivalité avec la Nature selon Hegel ?", answers: ["un créateur de valeur","un artiste accompli","on se livre à un artifice sans valeur"], correct: 3, explanation: "Hegel affirme catégoriquement : « En entrant en rivalité avec la Nature, on se livre à un artifice sans valeur. » Cette déclaration inaugurale constitue la thèse centrale du texte : l'art qui se contente d'imiter la nature est un art dégradé et vain. Pour Hegel, cette rivalité est non seulement impossible à gagner (la nature sera toujours supérieure dans son propre domaine), mais surtout elle méconnaît la vocation propre de l'art. L'expression « artifice sans valeur » est particulièrement forte : elle signifie que cette activité artistique est non seulement inutile mais dépourvue de signification spirituelle. Hegel rejette ainsi toute conception de l'art comme simple technique de reproduction, et prépare sa propre définition de l'art comme expression de l'Esprit et manifestation de la liberté humaine." },
 	{ question: "Question n°2 : Quelle histoire Hegel raconte-t-il concernant Alexandre ?", answers: ["un homme qui savait lancer des lentilles à travers un petit orifice","un homme qui pouvait soulever des montagnes","un homme qui imitait le chant des oiseaux"], correct: 1, explanation: "Hegel rapporte cette anecdote : « Un homme s'étant vanté de pouvoir lancer des lentilles à travers un petit orifice, Alexandre... lui fit offrir quelques boisseaux de lentilles. » Cette histoire sert d'illustration concrète à sa thèse : l'adresse purement technique, dénuée de signification spirituelle, n'a aucune valeur réelle. Le choix de cette anecdote n'est pas anodin : le lancement de lentilles représente une habileté si spécifique et si dépourvue de sens qu'elle en devient absurde. Alexandre, figure du souverain éclairé, reconnaît cette absurdité en offrant non une récompense mais davantage de matière pour un exercice vain. Cette mise en scène montre comment Hegel utilise des exemples historiques pour donner corps à sa réflexion philosophique. L'anecdote fonctionne comme une parabole de l'art imitatif : une prouesse technique impressionnante mais spirituellement vide." },
 	{ question: "Question n°3 : Pourquoi Alexandre donne-t-il des lentilles à cet homme ?", answers: ["pour le récompenser","pour lui montrer l'inutilité de son adresse","pour l'encourager"], correct: 2, explanation: "Selon Hegel, Alexandre agit « avec raison » en offrant des lentilles à l'homme, car cette adresse est « non seulement inutile, mais dépourvue de toute signification. » Ce geste n'est pas une récompense mais une mise en évidence ironique de la vanité de l'exploit. En donnant plus de lentilles, Alexandre souligne que cette habileté ne sert à rien d'autre qu'à elle-même, qu'elle ne produit rien de valable, qu'elle est un pur jeu technique sans portée. Hegel approuve ce geste car il correspond parfaitement à sa critique de l'art imitatif : comme le lanceur de lentilles, l'artiste qui se contente d'imiter la nature développe une adresse qui, aussi impressionnante soit-elle, reste « dépourvue de toute signification » spirituelle. Cette notion de « signification » est cruciale : pour Hegel, l'art véritable doit signifier quelque chose, exprimer une idée, manifester l'Esprit, non reproduire mécaniquement des apparences." },
@@ -75,7 +75,7 @@ const questions = [
 // CARTE MENTALE
 // ============================================
 
-const carte = {
+window.carte = {
 	nodes: [
 		{ key: 0, parent: null, text: "Critique de l'imitation" },
 		{ key: 1, parent: 0, text: "Rivaliser avec la nature" },
@@ -105,7 +105,7 @@ const carte = {
 // DONNÉES POUR L'APPLICATION "EXPLICATION DE TEXTE"
 // ============================================
 
-const textes = [
+window.textes = [
 	{
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
@@ -129,7 +129,7 @@ const textes = [
 // Le nom de la variable doit commencer par « algorigramme ».
 // ============================================
 
-const algorigramme = {
+window.algorigramme = {
 	"nodeDataArray": [
 		{
 			"key": "1",
