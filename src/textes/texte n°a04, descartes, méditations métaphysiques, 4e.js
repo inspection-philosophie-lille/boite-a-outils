@@ -112,7 +112,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "La liberté",
 			these: "La volonté est la seule faculté qui, dans son essence formelle, égale celle de Dieu et fait de l'homme son image ; la liberté ne consiste pas dans l'indifférence, qui n'en est que le plus bas degré, mais dans la détermination éclairée par la connaissance du vrai et du bien",
 			interet: "Ce texte montre que la liberté n'est pas le pouvoir arbitraire de choisir sans raison, mais l'accord de la volonté avec l'évidence rationnelle : plus le choix est éclairé, plus il est libre, ce qui fait de la connaissance et de la grâce des auxiliaires et non des obstacles à la liberté",

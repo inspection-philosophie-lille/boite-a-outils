@@ -112,7 +112,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "La justice",
 			these: "Les situations humaines variant à l'infini, aucune loi générale ne peut être sans défaut : lorsque l'observance littérale d'une loi juste en général contredirait la justice et le bien commun qu'elle veut sauvegarder, il faut transgresser la lettre pour rester fidèle à l'esprit de justice",
 			interet: "Ce texte montre que la justice ne se réduit pas à l'application mécanique de la loi : la loi n'est juste qu'en tant qu'elle sert le bien commun, de sorte que l'équité, loin d'être une exception arbitraire, accomplit plus fidèlement l'intention du législateur que l'obéissance littérale",

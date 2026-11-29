@@ -113,7 +113,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "La liberté",
 			these: "Lafcadio médite et accomplit un crime immotivé, sans autre motif que la curiosité de soi-même et le désir de franchir l'écart entre l'imagination et le fait : par cet acte gratuit, il veut éprouver sa liberté en échappant à toute raison déterminante, au risque de réduire autrui à un simple moyen de cette expérience",
 			interet: "Ce texte met en scène l'acte gratuit comme expérience limite de la liberté : en montrant un personnage qui veut agir sans motif et se découvrir lui-même dans le passage à l'acte, Gide interroge les pouvoirs et les dangers d'une liberté affranchie de toute détermination, qui peut basculer dans le nihilisme et la négation de la valeur d'autrui",

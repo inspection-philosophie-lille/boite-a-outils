@@ -116,7 +116,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "L'art",
 			these: "Le jugement sur l'agréable est purement subjectif et ne vaut que pour chacun, mais il en va tout autrement du beau : celui qui juge une chose belle lui attribue la même satisfaction qu'à lui-même et exige l'adhésion de tous, de sorte que dire « à chacun son goût » du beau reviendrait à nier l'existence même du goût et du jugement esthétique",
 			interet: "Ce texte montre que le jugement de goût n'est ni une simple préférence sensible ni un jugement de connaissance : subjectif quant à son fondement, il prétend néanmoins à une universalité qui l'oppose radicalement à l'agréable, et c'est cette prétention qui fonde l'autonomie de l'expérience esthétique et la possibilité de discuter du beau",

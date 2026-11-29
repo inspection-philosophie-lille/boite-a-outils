@@ -109,7 +109,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "La justice",
 			these: "La loi ne tire sa force obligatoire que de sa finalité, l'intérêt commun ; lorsque son application littérale, dans un cas particulier imprévu par le législateur, se retourne contre le bien commun, il faut la déroger au nom de l'équité, car l'esprit de la loi prime sur sa lettre",
 			interet: "Ce texte montre que l'obéissance à la loi n'est pas inconditionnelle : la justice d'une loi se mesure à sa capacité effective à servir le bien commun, ce qui fonde la possibilité légitime d'une exception, non par mépris du droit, mais pour accomplir plus fidèlement l'intention du législateur",

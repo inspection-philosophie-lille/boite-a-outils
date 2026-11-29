@@ -571,7 +571,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "La liberté",
 			these: "L'homme est condamné à être libre : il ne s'est pas créé lui-même, mais une fois jeté dans le monde il est responsable de tout ce qu'il fait, de sorte que l'existence précède l'essence, qu'il n'y a pas de nature humaine préétablie et que l'homme est ce qu'il se fait ; mais en se choisissant il choisit en même temps tous les hommes, ce qui rend sa responsabilité totale et fait de l'angoisse le sentiment même de cette responsabilité",
 			interet: "Ce texte montre que la liberté n'est pas un attribut donné mais une condition à assumer : en faisant de l'homme un être sans nature préétablie qui se définit par ses choix, Sartre lie indissolublement liberté et responsabilité, et montre que cette responsabilité, loin d'être seulement individuelle, engage l'humanité entière, ce qui donne à la liberté son poids et son angoisse",

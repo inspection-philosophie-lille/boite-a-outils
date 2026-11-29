@@ -115,7 +115,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "La vérité",
 			these: "La science s'oppose absolument à l'opinion, qu'il faut d'abord détruire comme premier obstacle, car toute connaissance scientifique est une réponse à une question posée : rien n'est donné, tout est construit",
 			interet: "Ce texte montre que la connaissance scientifique n'est pas une accumulation passive de données ni le prolongement du sens commun, mais une construction méthodique qui suppose la rupture avec l'opinion et le primat du questionnement",

@@ -561,7 +561,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "Le bonheur",
 			these: "Il faut philosopher à tout âge, car la philosophie est le soin de l'âme qui mène au bonheur, bien suprême dont la présence nous donne tout et l'absence motive toutes nos actions",
 			interet: "Ce texte montre que la philosophie n'est pas un savoir réservé à un âge ou à une élite, mais une pratique vitale et universelle, orientée vers le bonheur et le soin de soi",

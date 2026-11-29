@@ -119,7 +119,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "La justice",
 			these: "La force ne fait pas droit : céder à la force n'est qu'un acte de nécessité ou de prudence, non un devoir, et l'on n'est obligé d'obéir qu'aux puissances légitimes, car un droit qui périt quand la force cesse n'est pas un droit",
 			interet: "Ce texte montre que la légitimité du pouvoir ne peut se réduire à son efficacité physique : en distinguant radicalement la contrainte et l'obligation morale, Rousseau sape le fondement de tout pouvoir qui ne se justifie que par la force et ouvre la voie à une conception contractuelle de l'autorité légitime",

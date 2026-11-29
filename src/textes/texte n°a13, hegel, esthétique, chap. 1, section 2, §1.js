@@ -110,7 +110,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "L'art",
 			these: "En voulant rivaliser avec la nature par l'imitation, l'art reste toujours au-dessous d'elle et se réduit à un artifice sans valeur : il n'est qu'un ver s'efforçant d'égaler un éléphant, car ce qui nous touche vraiment, c'est non l'imitation de la nature par l'art, mais l'imitation de l'humain par la nature",
 			interet: "Ce texte montre que la valeur de l'art ne réside pas dans la fidélité de la copie mais dans l'expression de l'esprit : en disqualifiant le trompe-l'œil et l'adresse technique vide de sens, Hegel déplace le critère du beau de la ressemblance vers la manifestation de l'Idée, et prépare une conception de l'art comme production libre de l'esprit plutôt que comme rivalité servile avec la nature",

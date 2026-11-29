@@ -112,7 +112,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "La nature",
 			these: "La nature maintient les animaux dans un ordre de perfection bornée : leur science, reçue sans étude, se perd avec le besoin et ne s'accumule jamais, de sorte que les abeilles font toujours le même hexagone ; l'homme au contraire n'est produit que pour l'infinité : ignorant au premier âge, il s'instruit sans cesse, conserve ses connaissances dans sa mémoire et profite de celles de ses prédécesseurs transmises par les livres",
 			interet: "Ce texte montre que la différence entre l'homme et l'animal n'est pas une différence de degré mais de nature : en opposant la fixité de l'instinct animal, enfermé dans un ordre borné, à la perfectibilité humaine, ouverte à l'infini par la mémoire et la transmission, Pascal fonde la spécificité de l'homme sur sa capacité de progresser historiquement, et non sur une supériorité naturelle donnée d'emblée",

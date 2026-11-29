@@ -112,7 +112,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "La liberté",
 			these: "La volonté n'est qu'un être de raison, une abstraction, et ne peut être la cause des volitions particulières ni des erreurs : celles-ci, n'étant pas libres, sont nécessairement déterminées par des causes extérieures, de sorte que le libre arbitre cartésien est une illusion",
 			interet: "Ce texte montre que la liberté conçue comme pouvoir d'indifférence de la volonté est une fiction : en ramenant la volonté à une pure abstraction et en soumettant les volitions au déterminisme causal, Spinoza dissout l'idée de libre arbitre et prépare une conception de la liberté comme connaissance et compréhension de la nécessité",

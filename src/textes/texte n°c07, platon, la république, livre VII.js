@@ -128,7 +128,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "La vérité",
 			these: "L'éducation est la conversion de l'âme tout entière, qui doit s'arracher aux illusions du monde sensible pour contempler, par degrés, la vérité dans le monde intelligible, dont le soleil est l'image et l'Idée du Bien le principe",
 			interet: "Ce texte montre que l'accès à la vérité n'est pas une accumulation de savoirs, mais une libération douloureuse et progressive des apparences, qui engage la responsabilité de l'individu et fonde la mission du philosophe dans la cité",

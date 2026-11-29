@@ -108,7 +108,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "La nature",
 			these: "Une intelligence et un calcul divins ont arrangé le monde pour la conservation et le salut de ses habitants : puisque ni les végétaux ni les bêtes ne peuvent être la fin d'un tel ordre, le monde a été fait pour les êtres animés qui ont la raison en partage, c'est-à-dire les dieux et les hommes, car la raison est de toutes choses celle qui vaut le plus",
 			interet: "Ce texte montre que la nature n'est pas un chaos ni un simple mécanisme, mais un ordre finalisé et providentiel : en établissant une hiérarchie des êtres fondée sur la raison, Cicéron fait de la nature un cosmos intelligible où l'homme occupe une place éminente, et fonde ainsi une conception finaliste et anthropocentrique du monde",

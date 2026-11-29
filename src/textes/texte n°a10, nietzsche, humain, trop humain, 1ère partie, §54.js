@@ -109,7 +109,7 @@ window.textes = [
 		contenu: philosophyData.texte,
 		source: philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "La vérité",
 			these: "La plupart des hommes disent la vérité non par obéissance à un commandement divin, mais par facilité (le mensonge exige invention, dissimulation et mémoire) et par intérêt (en circonstances simples, la franchise est avantageuse) : le « sens de la vérité » n'est donc ni inné ni universel, comme le montre l'enfant élevé dans un milieu compliqué qui ment en toute innocence",
 			interet: "Ce texte montre que la véracité n'est pas une vertu morale transcendante mais une pratique dont il faut chercher les causes psychologiques et sociales : en substituant aux justifications religieuses des explications utilitaires et généalogiques, Nietzsche démythifie la vérité et ouvre la voie à une réévaluation des valeurs morales",

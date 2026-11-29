@@ -571,7 +571,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "La liberté",
 			these: "L'impératif catégorique, qui commande d'agir uniquement d'après la maxime dont on peut vouloir qu'elle devienne une loi universelle, s'impose à toute volonté rationnelle parce que l'être raisonnable se conçoit comme législateur universel : la valeur des maximes ne résidant pas dans les effets attendus mais dans le principe du vouloir, la moralité d'une action dépend uniquement du principe de la volonté, et la bonne volonté est bonne non par ce qu'elle effectue mais par son seul vouloir",
 			interet: "Ce texte montre que la liberté morale ne consiste pas à suivre ses inclinations ni à obéir à une autorité extérieure, mais dans l'autonomie d'une volonté qui se donne à elle-même la loi universelle qu'elle respecte : en faisant de l'être raisonnable un législateur universel, Kant unit liberté et moralité et fonde une éthique déontologique où la valeur de l'action réside dans l'intention, non dans les résultats",

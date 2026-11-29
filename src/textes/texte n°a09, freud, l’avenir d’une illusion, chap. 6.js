@@ -113,7 +113,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "La religion",
 			these: "Les idées religieuses ne sont ni le résidu de l'expérience ni le résultat de la réflexion, mais des illusions issues des désirs les plus anciens et les plus pressants de l'humanité : elles tirent leur force de la force de ces désirs, non de leur rapport à la réalité, et se rapprochent par là de l'idée délirante",
 			interet: "Ce texte montre que la puissance de la religion ne se mesure pas à sa vérité mais à sa capacité à satisfaire des besoins psychiques profonds, hérités de la détresse infantile : en expliquant la croyance par le désir plutôt que par la raison, Freud naturalise et démystifie les dogmes religieux tout en expliquant leur persistance",

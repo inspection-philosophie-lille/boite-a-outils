@@ -111,7 +111,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "La liberté",
 			these: "La liberté ne consiste pas dans une indépendance rêvée à l'égard des lois de la nature, mais dans leur connaissance et dans la possibilité de les mettre en œuvre méthodiquement pour des fins déterminées : la liberté de la volonté n'est que la faculté de décider en connaissance de cause, de sorte que la liberté est un empire sur nous-mêmes et sur la nature, fondé sur la connaissance des nécessités et produit du développement historique",
 			interet: "Ce texte renverse l'opposition traditionnelle entre liberté et nécessité : en faisant de la liberté la connaissance et la maîtrise des lois naturelles, Engels montre que l'ignorance et l'incertitude, loin d'être des formes de liberté, sont des formes de servitude, et que la liberté se conquiert historiquement par le développement du savoir et de la maîtrise technique du monde",

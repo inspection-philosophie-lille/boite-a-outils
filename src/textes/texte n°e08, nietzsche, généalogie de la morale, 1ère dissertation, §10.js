@@ -575,7 +575,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "La liberté",
 			these: "La morale des maîtres et la morale des esclaves s'opposent radicalement : les forts appellent « bon » leur propre mode d'existence et affirment ainsi la vie, tandis que les faibles, par ressentiment, qualifient de « mauvais » tout ce qui est fort et inventent le « sujet libre » et le « méchant » pour se venger imaginairement, créant des valeurs réactives comme l'altruisme et la pitié qui nient la vie, de sorte qu'il faut dépasser la morale pour une évaluation qui dise « oui » à la vie",
 			interet: "Ce texte montre que les valeurs morales ne sont pas des vérités éternelles mais des créations humaines qui expriment la force ou la faiblesse de celui qui les pose : en opposant la morale active des maîtres, qui affirme la vie, à la morale réactive des esclaves, qui la nie, Nietzsche invite à une libération de l'homme à l'égard des valeurs imposées par le ressentiment, et à la création de valeurs nouvelles au-delà du bien et du mal",

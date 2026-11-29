@@ -571,7 +571,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "La nature",
 			these: "L'intelligence et l'instinct sont deux directions divergentes de l'évolution de la vie : l'intelligence, tournée vers la matière inerte, applique à ce qui est mouvant des formes fixes et ne saisit pas la durée réelle, tandis que l'instinct est en affinité avec la vie, de sorte qu'une philosophie intuitive est nécessaire, qui coïncide avec le mouvement même de la réalité et se place en elle plutôt que de l'observer du dehors",
 			interet: "Ce texte montre que la connaissance de la nature vivante exige une méthode autre que l'analyse intellectuelle : en opposant à l'intelligence, qui découpe et spatialise, une intuition qui coïncide avec le mouvement créateur de la vie, Bergson révèle les limites d'une raison purement mathématisante et ouvre une compréhension de la nature comme durée et création plutôt que comme mécanisme",

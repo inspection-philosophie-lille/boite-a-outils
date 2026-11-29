@@ -572,7 +572,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "La liberté",
 			these: "La ruse de la raison consiste à laisser agir les passions pour que les agents réalisent ses fins sans le savoir : derrière le théâtre apparent des conflits, la raison travaille, de sorte que les grands hommes, comme César, sont les instruments inconscients de l'Esprit du monde et que l'histoire universelle est le progrès dans la conscience de la liberté, l'État étant la réalisation de l'Idée éthique",
 			interet: "Ce texte montre que la liberté n'est pas un donné naturel ni une affaire purement individuelle, mais un accomplissement historique : en faisant de l'histoire le progrès de la conscience de la liberté et de l'État le lieu où cette liberté se réalise, Hegel substitue à la conception d'une liberté subjective et abstraite une conception concrète et rationnelle, où les passions individuelles elles-mêmes servent, sans le savoir, l'avènement de la liberté",
