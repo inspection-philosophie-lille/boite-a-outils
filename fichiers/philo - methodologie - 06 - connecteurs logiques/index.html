@@ -2500,31 +2500,42 @@
 			}
 		}
 
-		function parseJSContent(rawCode) {
-			var prepared = prepareLoadedCode(rawCode);
-			try {
-				var sandbox = {};
-				var fn = new Function('window', prepared + '\nreturn window;');
-				var result = fn(sandbox);
-				if (result && result.philosophyData && result.philosophyData.texte) {
-					var connecteursData = result.connecteursData
-						|| (result.connecteurs ? { connecteurs: result.connecteurs } : null)
-						|| (result.CONNECTEURS ? { connecteurs: result.CONNECTEURS } : null)
-						|| window.DEFAULT_CONNECTEURS;
-					return {
-						titre: result.titre || 'quiz',
-						sousTitre: result.sousTitre || '',
-						source: result.philosophyData.source || '',
-						philosophyData: result.philosophyData,
-						questions: result.questions || [],
-						connecteursData: connecteursData
-					};
-				}
-			} catch (e) {
-				console.warn('Erreur parse JS', e);
-			}
-			return null;
+function parseJSContent(rawCode) {
+	// 1. Détection des pages HTML (ex: erreur 404 de GitHub ou limite atteinte)
+	if (typeof rawCode === 'string' && rawCode.trim().startsWith('<')) {
+		console.warn('⚠️ Le fichier récupéré est une page HTML (erreur 404 ou autre), pas du JavaScript.');
+		return null;
+	}
+
+	var prepared = prepareLoadedCode(rawCode);
+	try {
+		var sandbox = {};
+		var fn = new Function('window', prepared + '\nreturn window;');
+		var result = fn(sandbox);
+		
+		if (result && result.philosophyData && result.philosophyData.texte) {
+			var connecteursData = result.connecteursData
+				|| (result.connecteurs ? { connecteurs: result.connecteurs } : null)
+				|| (result.CONNECTEURS ? { connecteurs: result.CONNECTEURS } : null)
+				|| window.DEFAULT_CONNECTEURS;
+			return {
+				titre: result.titre || 'quiz',
+				sousTitre: result.sousTitre || '',
+				source: result.philosophyData.source || '',
+				philosophyData: result.philosophyData,
+				questions: result.questions || [],
+				connecteursData: connecteursData
+			};
+		} else {
+			console.warn('⚠️ Le fichier JS ne contient pas les variables attendues (philosophyData, titre, etc.).');
 		}
+	} catch (e) {
+		// Message d'erreur clair et lisible pour le débogage
+		console.error('❌ Erreur de syntaxe dans le fichier .js chargé. Détail :', e.message);
+		console.error('💡 Astuce : Vérifiez les guillemets non fermés, les virgules manquantes ou les accolades autour de la ligne mentionnée dans l\'erreur ci-dessus.');
+	}
+	return null;
+}
 
 		function addLoadedText(parsed, fileName, rawCode) {
 			parsed.fileName = fileName || 'fichier';
