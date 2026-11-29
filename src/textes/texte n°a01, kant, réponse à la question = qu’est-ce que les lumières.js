@@ -566,7 +566,7 @@ window.textes = [
 		contenu: window.philosophyData.texte,
 		source: window.philosophyData.source,
 		reponses: {
-			origine: philosophyData.source,
+			origine: window.philosophyData.source,
 			theme: "La liberté",
 			these: "Les Lumières consistent à sortir de la minorité, dont l'homme est lui-même responsable, par un acte de courage et de décision",
 			interet: "Ce texte montre que l'émancipation intellectuelle est d'abord une décision morale individuelle et non un simple progrès collectif ou une accumulation de savoirs",
