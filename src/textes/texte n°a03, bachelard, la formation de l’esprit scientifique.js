@@ -112,8 +112,8 @@ window.carte = {
 
 window.textes = [
 	{
-		contenu: philosophyData.texte,
-		source: philosophyData.source,
+		contenu: window.philosophyData.texte,
+		source: window.philosophyData.source,
 		reponses: {
 			origine: philosophyData.source,
 			theme: "La vérité",

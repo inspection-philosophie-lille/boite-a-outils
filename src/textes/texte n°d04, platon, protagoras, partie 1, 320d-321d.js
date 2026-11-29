@@ -354,8 +354,8 @@ window.carte = {
 
 window.textes = [
 	{
-		contenu: philosophyData.texte,
-		source: philosophyData.source,
+		contenu: window.philosophyData.texte,
+		source: window.philosophyData.source,
 		reponses: {
 			origine: "Platon, Protagoras, 320d-321d",
 			theme: "La technique",

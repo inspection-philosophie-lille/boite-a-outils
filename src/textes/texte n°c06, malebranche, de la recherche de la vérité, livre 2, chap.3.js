@@ -354,8 +354,8 @@ window.carte = {
 
 window.textes = [
 	{
-		contenu: philosophyData.texte,
-		source: philosophyData.source,
+		contenu: window.philosophyData.texte,
+		source: window.philosophyData.source,
 		reponses: {
 			origine: "Nicolas Malebranche, De la Recherche de la Vérité, Livre 2, chap. 3 (10e éclaircissement), 1675",
 			theme: "La vérité",

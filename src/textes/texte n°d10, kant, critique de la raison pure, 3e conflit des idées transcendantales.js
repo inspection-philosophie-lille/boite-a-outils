@@ -354,8 +354,8 @@ window.carte = {
 
 window.textes = [
 	{
-		contenu: philosophyData.texte,
-		source: philosophyData.source,
+		contenu: window.philosophyData.texte,
+		source: window.philosophyData.source,
 		reponses: {
 			origine: "Emmanuel Kant, Critique de la raison pure, « Troisième conflit des idées transcendantales »",
 			theme: "La liberté",

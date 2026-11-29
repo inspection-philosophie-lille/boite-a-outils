@@ -105,8 +105,8 @@ window.carte = {
 
 window.textes = [
 	{
-		contenu: philosophyData.texte,
-		source: philosophyData.source,
+		contenu: window.philosophyData.texte,
+		source: window.philosophyData.source,
 		reponses: {
 			origine: "Henri Bergson, L'énergie spirituelle, P.U.F., coll. Quadrige, 5e éd., 1996, p.5",
 			theme: "La liberté",

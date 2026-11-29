@@ -354,8 +354,8 @@ window.carte = {
 
 window.textes = [
 	{
-		contenu: philosophyData.texte,
-		source: philosophyData.source,
+		contenu: window.philosophyData.texte,
+		source: window.philosophyData.source,
 		reponses: {
 			origine: "René Descartes, Discours de la méthode, 6e partie",
 			theme: "La nature",

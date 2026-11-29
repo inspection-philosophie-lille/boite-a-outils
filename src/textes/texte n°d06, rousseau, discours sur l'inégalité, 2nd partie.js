@@ -352,8 +352,8 @@ window.carte = {
 
 window.textes = [
 	{
-		contenu: philosophyData.texte,
-		source: philosophyData.source,
+		contenu: window.philosophyData.texte,
+		source: window.philosophyData.source,
 		reponses: {
 			origine: "Jean-Jacques Rousseau, Discours sur l'origine et les fondements de l'inégalité parmi les hommes, II",
 			theme: "La nature",

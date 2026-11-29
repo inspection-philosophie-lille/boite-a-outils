@@ -357,8 +357,8 @@ window.carte = {
 
 window.textes = [
 	{
-		contenu: philosophyData.texte,
-		source: philosophyData.source,
+		contenu: window.philosophyData.texte,
+		source: window.philosophyData.source,
 		reponses: {
 			origine: "Spinoza, Éthique, proposition 35, scolie (Partie III, prop. 2, scolie)",
 			theme: "La critique du libre arbitre et la théorie de l'imagination et de l'erreur",

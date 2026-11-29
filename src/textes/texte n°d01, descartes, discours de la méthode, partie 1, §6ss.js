@@ -352,8 +352,8 @@ window.carte = {
 
 window.textes = [
 	{
-		contenu: philosophyData.texte,
-		source: philosophyData.source,
+		contenu: window.philosophyData.texte,
+		source: window.philosophyData.source,
 		reponses: {
 			origine: "René Descartes, Discours de la méthode, Première partie, §6 et suivants",
 			theme: "La vérité",

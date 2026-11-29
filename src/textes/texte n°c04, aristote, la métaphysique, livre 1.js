@@ -357,8 +357,8 @@ window.carte = {
 
 window.textes = [
 	{
-		contenu: philosophyData.texte,
-		source: philosophyData.source,
+		contenu: window.philosophyData.texte,
+		source: window.philosophyData.source,
 		reponses: {
 			origine: "Aristote, La Métaphysique, Livre I, p.61 (trad. Roger Verneaux)",
 			theme: "La vérité",

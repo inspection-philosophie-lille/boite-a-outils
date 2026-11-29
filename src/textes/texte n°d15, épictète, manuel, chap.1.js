@@ -352,8 +352,8 @@ window.carte = {
 
 window.textes = [
 	{
-		contenu: philosophyData.texte,
-		source: philosophyData.source,
+		contenu: window.philosophyData.texte,
+		source: window.philosophyData.source,
 		reponses: {
 			origine: "Épictète, Manuel (Enchiridion), I, trad. J. Pépin",
 			theme: "La liberté",

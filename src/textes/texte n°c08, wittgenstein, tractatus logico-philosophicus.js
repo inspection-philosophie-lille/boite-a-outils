@@ -356,8 +356,8 @@ window.carte = {
 
 window.textes = [
 	{
-		contenu: philosophyData.texte,
-		source: philosophyData.source,
+		contenu: window.philosophyData.texte,
+		source: window.philosophyData.source,
 		reponses: {
 			origine: "Ludwig Wittgenstein, Tractatus logico-philosophicus, propositions 4.111, 4.112, 6.53",
 			theme: "La vérité",

@@ -355,8 +355,8 @@ window.carte = {
 
 window.textes = [
 	{
-		contenu: philosophyData.texte,
-		source: philosophyData.source,
+		contenu: window.philosophyData.texte,
+		source: window.philosophyData.source,
 		reponses: {
 			origine: "René Descartes, Préface aux Principes de la philosophie, 1644",
 			theme: "La vérité",

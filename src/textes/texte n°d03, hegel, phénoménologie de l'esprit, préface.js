@@ -355,8 +355,8 @@ window.carte = {
 
 window.textes = [
 	{
-		contenu: philosophyData.texte,
-		source: philosophyData.source,
+		contenu: window.philosophyData.texte,
+		source: window.philosophyData.source,
 		reponses: {
 			origine: "G.W.F. Hegel, Phénoménologie de l'Esprit, Préface, trad. Jean Hyppolite",
 			theme: "La vérité",
