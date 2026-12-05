@@ -1335,7 +1335,20 @@
 
 		function openTracks() { 
 			tracksDropdown.classList.add('open'); 
-			if (configLoaded) { showEditView(); return; }
+			
+			// Si on est en ligne et qu'il y a des fichiers .js, toujours montrer la liste
+			if (isOnline() && onlineJsFiles.length > 0) {
+				showOnlineListView();
+				if (!onlineScanDone && !onlineScanInProgress) scanOnlineFolder(false);
+				return;
+			}
+			
+			// Sinon, logique originale
+			if (configLoaded) { 
+				showEditView(); 
+				return; 
+			}
+			
 			if (isOnline()) {
 				if (onlineScanDone && onlineJsFiles.length === 0 && onlineAudioCount === 0) {
 					showConfigChoiceView();
@@ -1347,6 +1360,7 @@
 				showConfigChoiceView();
 			}
 		}
+
 		function closeTracks() { 
 			if (folderSelectionInProgress) return;
 			tracksDropdown.classList.remove('open'); 
