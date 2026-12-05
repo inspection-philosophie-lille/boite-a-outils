@@ -504,7 +504,7 @@
 	• s = steps : nombre total de divisions (la longueur totale de la boucle)<br>
 	• o = offset : décalage (rotation) du pattern, de 0 à s-1<br><br>
 	</div>
-		<div class="settings-info"><p><svg class="submenu-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="21" x2="9" y2="9"/></svg><strong>fonctionnalités</strong><br><br></p><p>• mode sombre</p><p>• mode daltonien</p><p>• import / export fichiers .js</p><p>• glisser-déposer de fichiers</p><p>• pistes regroupées dans un menu</p><p>• sons synthétisés intégrés (fonctionne hors ligne)</p><p>• <strong>en ligne : le dossier samples/ est lu automatiquement</strong> (configs + sons, sans aucun clic)</p><p>• <strong>chargement automatique des samples</strong> (local ou hébergé)</p><br></div>
+		<div class="settings-info"><p><svg class="submenu-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="21" x2="9" y2="9"/></svg><strong>fonctionnalités</strong><br><br></p><p>• <strong>démarrage sur une bateria de samba complète</strong> (11 pistes, 110 BPM)</p><p>• mode sombre</p><p>• mode daltonien</p><p>• import / export fichiers .js</p><p>• glisser-déposer de fichiers</p><p>• pistes regroupées dans un menu</p><p>• sons synthétisés intégrés (fonctionne hors ligne)</p><p>• <strong>en ligne : le dossier samples/ est lu automatiquement</strong> (configs + sons, sans aucun clic)</p><p>• <strong>chargement automatique des samples</strong> (local ou hébergé)</p><br></div>
 	</div>
 	</div>
 
@@ -589,7 +589,7 @@
 						<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
 						<line x1="7" y1="7" x2="7.01" y2="7"/>
 					</svg>
-					<span class="about-text">2026 – version 2.4.7 (samples en ligne automatiques)</span>
+					<span class="about-text">2026 – version 2.5.0 (bateria de samba par défaut)</span>
 				</div>
 			</div>
 		</div>
@@ -616,7 +616,7 @@
 						choisir un dossier local
 					</button>
 				</div>
-				<button class="samples-btn" id="start-blank-composition-btn" style="background: var(--primary-color); color: #fff; border: none;" data-title="démarrer de zéro">
+				<button class="samples-btn" id="start-blank-composition-btn" style="background: var(--primary-color); color: #fff; border: none;" data-title="démarrer avec la bateria par défaut">
 					<svg viewBox="0 0 24 24" style="stroke: #fff;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
 					nouvelle composition
 				</button>
@@ -666,7 +666,7 @@
 				<span id="header-title-text" style="flex: 1; text-align: center;">ÉDITION</span>
 				<div class="bpm-control-inline btn-tempo" data-title="tempo (BPM)">
 					<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-					<input type="number" id="bpm" value="90" min="20" max="240">
+					<input type="number" id="bpm" value="110" min="20" max="240">
 				</div>
 				<button class="dropdown-add-btn" id="dropdown-add-btn" data-title="ajouter une piste">
 					<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -682,7 +682,7 @@
 
 	<script>
 	document.addEventListener('DOMContentLoaded', () => {
-		let audioContext, isPlaying = false, currentStep = 0, bpm = 100, timerID;
+		let audioContext, isPlaying = false, currentStep = 0, bpm = 110, timerID;
 		let sequencers = [], soundEnabled = true;
 		let needleSyncRaf = null;
 		let syncStartTime = 0;
@@ -699,9 +699,10 @@
 		let onlineAudioCount = 0;
 		let onlineScanInProgress = false;
 		let decodeCtx = null;
+		let noiseBuffer = null;
 
 		const audioBuffers = {};
-		let knownInstruments = ['agogo', 'tamborim', 'recoreco', 'caixa', 'pandeiro', 'tanta', 'surdo', 'claves'];
+		let knownInstruments = ['surdo 1ª', 'surdo 2ª', 'surdo 3ª', 'caixa', 'tamborim', 'cincerro', 'agogô', 'chocalho', 'apito', 'claves', 'cuica', 'pandeiro', 'recoreco', 'tanta', 'surdo'];
 		const MAX_STEPS = 32;
 
 		const playPauseButton = document.getElementById('play-pause-button');
@@ -730,11 +731,19 @@
 		const onlineSamplesInfo = document.getElementById('online-samples-info');
 
 		const DEFAULT_CONFIG = {
-			"bpm": 100,
+			"bpm": 110,
 			"sequencers": [
-				{ "baseInstrument": "surdo", "p": 4, "s": 16 },
-				{ "baseInstrument": "caixa", "p": 5, "s": 16 },
-				{ "baseInstrument": "agogo", "p": 7, "s": 16 }
+				{ "baseInstrument": "surdo 1ª", "p": 2, "s": 16, "o": 4, "pattern": [0,0,0,0, 2,0,0,0, 0,0,0,0, 2,0,0,0] },
+				{ "baseInstrument": "surdo 2ª", "p": 2, "s": 16, "o": 0, "pattern": [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0] },
+				{ "baseInstrument": "surdo 3ª", "p": 5, "s": 16, "o": 0, "pattern": [1,0,0,1, 0,0,1,0, 0,0,1,0, 0,1,0,0] },
+				{ "baseInstrument": "caixa", "p": 16, "s": 16, "o": 0, "pattern": [1,2,2,1, 2,2,1,2, 2,2,1,2, 2,1,2,2] },
+				{ "baseInstrument": "tamborim", "p": 5, "s": 16, "o": 0, "pattern": [1,0,0,1, 0,0,1,0, 0,0,1,0, 0,1,0,0] },
+				{ "baseInstrument": "cincerro", "p": 9, "s": 16, "o": 0, "pattern": [1,0,1,1, 0,1,0,1, 1,0,1,0, 1,1,0,1] },
+				{ "baseInstrument": "agogô", "p": 11, "s": 16, "o": 0, "pattern": [1,0,1,1, 0,1,1,0, 1,1,0,1, 1,0,1,1] },
+				{ "baseInstrument": "chocalho", "p": 16, "s": 16, "o": 0, "pattern": [1,3,3,1, 1,3,3,1, 1,3,3,1, 1,3,3,1] },
+				{ "baseInstrument": "apito", "p": 9, "s": 16, "o": 0, "pattern": [1,0,1,1, 0,1,0,1, 1,0,1,0, 1,1,0,1] },
+				{ "baseInstrument": "claves", "p": 5, "s": 16, "o": 0, "pattern": [1,0,0,1, 0,0,1,0, 0,0,1,0, 0,1,0,0] },
+				{ "baseInstrument": "cuica", "p": 6, "s": 16, "o": 0, "pattern": [0,1,0,0, 0,2,0,1, 0,1,0,0, 0,2,0,1] }
 			]
 		};
 
@@ -771,71 +780,122 @@
 			return name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[ªº°]/g, '').replace(/\s+/g, '').toLowerCase();
 		}
 
+		function velAmp(vel, soft, mid, strong) {
+			return vel >= 3 ? strong : (vel === 2 ? mid : soft);
+		}
+
+		function getNoiseBuffer() {
+			if (!noiseBuffer) {
+				const len = audioContext.sampleRate;
+				noiseBuffer = audioContext.createBuffer(1, len, audioContext.sampleRate);
+				const d = noiseBuffer.getChannelData(0);
+				for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+			}
+			return noiseBuffer;
+		}
+
+		function noiseVoice(t, vel, filterType, freq, q, dur, soft, mid, strong) {
+			const src = audioContext.createBufferSource();
+			src.buffer = getNoiseBuffer();
+			const f = audioContext.createBiquadFilter();
+			f.type = filterType; f.frequency.value = freq; if (q) f.Q.value = q;
+			const g = audioContext.createGain();
+			src.connect(f); f.connect(g); g.connect(audioContext.destination);
+			g.gain.setValueAtTime(velAmp(vel, soft, mid, strong), t);
+			g.gain.exponentialRampToValueAtTime(0.01, t + dur);
+			src.start(t); src.stop(t + dur);
+		}
+
+		function surdoVoice(t, vel, fund, dur) {
+			const osc = audioContext.createOscillator(), gain = audioContext.createGain();
+			osc.type = 'sine';
+			osc.connect(gain); gain.connect(audioContext.destination);
+			osc.frequency.setValueAtTime(fund, t);
+			osc.frequency.exponentialRampToValueAtTime(0.01, t + dur);
+			gain.gain.setValueAtTime(velAmp(vel, 0.6, 0.85, 1.0), t);
+			gain.gain.exponentialRampToValueAtTime(0.01, t + dur);
+			osc.start(t); osc.stop(t + dur);
+		}
+
 		const soundSynth = {
-			surdo: (t, vel) => {
-				const osc = audioContext.createOscillator(), gain = audioContext.createGain();
-				osc.connect(gain); gain.connect(audioContext.destination);
-				osc.frequency.setValueAtTime(60, t); gain.gain.setValueAtTime(vel === 2 ? 1.0 : 0.7, t);
-				osc.frequency.exponentialRampToValueAtTime(0.01, t + 0.5); gain.gain.exponentialRampToValueAtTime(0.01, t + 0.5);
-				osc.start(t); osc.stop(t + 0.5);
+			surdo: (t, vel) => surdoVoice(t, vel, 60, 0.5),
+			surdo1: (t, vel) => surdoVoice(t, vel, 52, 0.6),
+			surdo2: (t, vel) => surdoVoice(t, vel, 72, 0.45),
+			surdo3: (t, vel) => {
+				surdoVoice(t, vel, 96, 0.28);
+				noiseVoice(t, vel, 'highpass', 2500, 0, 0.03, 0.12, 0.2, 0.3);
 			},
-			caixa: (t, vel) => {
-				const noise = audioContext.createBufferSource();
-				const buf = audioContext.createBuffer(1, audioContext.sampleRate, audioContext.sampleRate);
-				let d = buf.getChannelData(0); for (let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
-				noise.buffer = buf;
-				const f = audioContext.createBiquadFilter(); f.type='highpass'; f.frequency.value=1500;
-				const e = audioContext.createGain(); noise.connect(f); f.connect(e); e.connect(audioContext.destination);
-				e.gain.setValueAtTime(vel === 2 ? 0.8 : 0.5, t); e.gain.exponentialRampToValueAtTime(0.01, t + 0.15);
-				noise.start(t); noise.stop(t + 0.15);
-			},
+			caixa: (t, vel) => noiseVoice(t, vel, 'highpass', 1500, 0, 0.15, 0.4, 0.6, 0.8),
 			agogo: (t, vel) => {
 				const osc = audioContext.createOscillator(), gain = audioContext.createGain();
 				osc.type = 'triangle'; osc.connect(gain); gain.connect(audioContext.destination);
-				osc.frequency.setValueAtTime(800, t); gain.gain.setValueAtTime(vel === 2 ? 0.8 : 0.5, t);
+				osc.frequency.setValueAtTime(800, t);
+				gain.gain.setValueAtTime(velAmp(vel, 0.4, 0.6, 0.8), t);
 				gain.gain.exponentialRampToValueAtTime(0.01, t + 0.1);
 				osc.start(t); osc.stop(t + 0.1);
 			},
 			tamborim: (t, vel) => {
 				const osc = audioContext.createOscillator(), gain = audioContext.createGain();
 				osc.type = 'square'; osc.connect(gain); gain.connect(audioContext.destination);
-				osc.frequency.setValueAtTime(600, t); gain.gain.setValueAtTime(vel === 2 ? 0.7 : 0.4, t);
+				osc.frequency.setValueAtTime(600, t);
+				gain.gain.setValueAtTime(velAmp(vel, 0.3, 0.45, 0.6), t);
 				gain.gain.exponentialRampToValueAtTime(0.01, t + 0.08);
 				osc.start(t); osc.stop(t + 0.08);
 			},
-			pandeiro: (t, vel) => {
-				const noise = audioContext.createBufferSource();
-				const buf = audioContext.createBuffer(1, Math.floor(audioContext.sampleRate*0.15), audioContext.sampleRate);
-				let d = buf.getChannelData(0); for (let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
-				noise.buffer = buf;
-				const bp = audioContext.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=4000; bp.Q.value=10;
-				const g = audioContext.createGain(); noise.connect(bp); bp.connect(g); g.connect(audioContext.destination);
-				g.gain.setValueAtTime(vel === 2 ? 0.8 : 0.5, t); g.gain.exponentialRampToValueAtTime(0.01, t + 0.15);
-				noise.start(t); noise.stop(t + 0.15);
-			},
+			pandeiro: (t, vel) => noiseVoice(t, vel, 'bandpass', 4000, 10, 0.15, 0.4, 0.6, 0.8),
 			tanta: (t, vel) => {
 				const osc = audioContext.createOscillator(), gain = audioContext.createGain();
-				osc.connect(gain); gain.connect(audioContext.destination); osc.type='sine';
-				osc.frequency.setValueAtTime(150, t); gain.gain.setValueAtTime(vel === 2 ? 0.9 : 0.6, t);
-				osc.frequency.exponentialRampToValueAtTime(80, t + 0.3); gain.gain.exponentialRampToValueAtTime(0.01, t + 0.3);
+				osc.type = 'sine'; osc.connect(gain); gain.connect(audioContext.destination);
+				osc.frequency.setValueAtTime(150, t);
+				osc.frequency.exponentialRampToValueAtTime(80, t + 0.3);
+				gain.gain.setValueAtTime(velAmp(vel, 0.5, 0.7, 0.9), t);
+				gain.gain.exponentialRampToValueAtTime(0.01, t + 0.3);
 				osc.start(t); osc.stop(t + 0.3);
 			},
-			recoreco: (t, vel) => {
-				const noise = audioContext.createBufferSource();
-				const buf = audioContext.createBuffer(1, Math.floor(audioContext.sampleRate*0.1), audioContext.sampleRate);
-				let d = buf.getChannelData(0); for (let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
-				noise.buffer = buf;
-				const bp = audioContext.createBiquadFilter(); bp.type='bandpass'; bp.frequency.setValueAtTime(3000,t); bp.Q.value=6;
-				const g = audioContext.createGain(); noise.connect(bp); bp.connect(g); g.connect(audioContext.destination);
-				g.gain.setValueAtTime(vel === 2 ? 0.7 : 0.4, t); g.gain.exponentialRampToValueAtTime(0.01, t + 0.08);
-				noise.start(t); noise.stop(t + 0.08);
-			},
+			recoreco: (t, vel) => noiseVoice(t, vel, 'bandpass', 3000, 6, 0.08, 0.3, 0.5, 0.7),
 			claves: (t, vel) => {
 				const osc = audioContext.createOscillator(), gain = audioContext.createGain();
-				osc.connect(gain); gain.connect(audioContext.destination); osc.type='sine';
-				osc.frequency.setValueAtTime(1200, t); gain.gain.setValueAtTime(vel === 2 ? 0.8 : 0.5, t);
+				osc.type = 'sine'; osc.connect(gain); gain.connect(audioContext.destination);
+				osc.frequency.setValueAtTime(1200, t);
+				gain.gain.setValueAtTime(velAmp(vel, 0.4, 0.6, 0.8), t);
 				gain.gain.exponentialRampToValueAtTime(0.01, t + 0.05);
 				osc.start(t); osc.stop(t + 0.05);
+			},
+			cincerro: (t, vel) => {
+				const amp = velAmp(vel, 0.3, 0.45, 0.65);
+				[[540, 'triangle', 1], [810, 'square', 0.35]].forEach(([freq, type, mul]) => {
+					const osc = audioContext.createOscillator(), gain = audioContext.createGain();
+					osc.type = type; osc.frequency.setValueAtTime(freq, t);
+					osc.connect(gain); gain.connect(audioContext.destination);
+					gain.gain.setValueAtTime(amp * mul, t);
+					gain.gain.exponentialRampToValueAtTime(0.01, t + 0.28);
+					osc.start(t); osc.stop(t + 0.28);
+				});
+			},
+			chocalho: (t, vel) => noiseVoice(t, vel, 'highpass', 5500, 0, 0.07, 0.28, 0.48, 0.72),
+			apito: (t, vel) => {
+				const osc = audioContext.createOscillator(), gain = audioContext.createGain();
+				osc.type = 'sine';
+				osc.frequency.setValueAtTime(2000, t);
+				osc.frequency.linearRampToValueAtTime(2350, t + 0.05);
+				osc.frequency.linearRampToValueAtTime(2100, t + 0.16);
+				osc.connect(gain); gain.connect(audioContext.destination);
+				gain.gain.setValueAtTime(velAmp(vel, 0.22, 0.35, 0.5), t);
+				gain.gain.exponentialRampToValueAtTime(0.01, t + 0.18);
+				osc.start(t); osc.stop(t + 0.18);
+				noiseVoice(t, vel, 'highpass', 3500, 0, 0.12, 0.05, 0.08, 0.12);
+			},
+			cuica: (t, vel) => {
+				const osc = audioContext.createOscillator(), f = audioContext.createBiquadFilter(), gain = audioContext.createGain();
+				osc.type = 'sawtooth';
+				osc.frequency.setValueAtTime(280, t);
+				osc.frequency.linearRampToValueAtTime(540, t + 0.08);
+				osc.frequency.linearRampToValueAtTime(300, t + 0.22);
+				f.type = 'bandpass'; f.frequency.value = 650; f.Q.value = 4;
+				osc.connect(f); f.connect(gain); gain.connect(audioContext.destination);
+				gain.gain.setValueAtTime(velAmp(vel, 0.35, 0.55, 0.8), t);
+				gain.gain.exponentialRampToValueAtTime(0.01, t + 0.25);
+				osc.start(t); osc.stop(t + 0.25);
 			}
 		};
 
@@ -899,13 +959,15 @@
 			agogo: '#FF8C00', tamborim: '#DC143C', recoreco: '#DAA520',
 			caixa: '#4682B4', pandeiro: '#32CD32', tanta: '#9370DB', surdo: '#8B4513',
 			surdo1: '#8B4513', surdo2: '#A0522D', surdo3: '#CD853F',
-			cincerro: '#DAA520', chocalho: '#20B2AA', apito: '#FF1493', claves: '#708090'
+			cincerro: '#B8860B', chocalho: '#20B2AA', apito: '#FF1493', claves: '#708090',
+			cuica: '#9ACD32'
 		};
 		const colorblindColors = {
 			agogo: '#FF8C00', tamborim: '#4d96ff', recoreco: '#DAA520',
 			caixa: '#4682B4', pandeiro: '#3CB371', tanta: '#9370DB', surdo: '#8B4513',
 			surdo1: '#8B4513', surdo2: '#A0522D', surdo3: '#CD853F',
-			cincerro: '#DAA520', chocalho: '#20B2AA', apito: '#FF1493', claves: '#708090'
+			cincerro: '#B8860B', chocalho: '#20B2AA', apito: '#FF1493', claves: '#708090',
+			cuica: '#9ACD32'
 		};
 
 		function getInstrumentColor(baseInst) {
@@ -1032,48 +1094,40 @@
 			const centerY = (size / 2) + decalageY;
 			const inactiveBg = document.body.classList.contains('dark-theme') ? '#3d3d3d' : '#e0e0e0';
 			
-sequencers.forEach((seq, ringIndex) => {
-    const radius = baseRadius + radiusIncrement * ringIndex;
-    const color = getInstrumentColor(seq.baseInstrument);
+			sequencers.forEach((seq, ringIndex) => {
+				const radius = baseRadius + radiusIncrement * ringIndex;
+				const color = getInstrumentColor(seq.baseInstrument);
+				const circumference = 2 * Math.PI * radius;
+				const spacing = circumference / seq.steps;
+				const baseDiskSize = 14;
+				const adaptiveSize = Math.max(4, Math.min(baseDiskSize, spacing * 0.75));
 
-    // ---- NOUVEAU : taille adaptative des disques ----
-    const circumference = 2 * Math.PI * radius;
-    const spacing = circumference / seq.steps;
-    const baseDiskSize = 14;                       // taille nominale CSS
-    // On garde 75% de l'espacement, plafonné à la taille nominale,
-    // avec un plancher de 4px pour rester visible.
-    const adaptiveSize = Math.max(4, Math.min(baseDiskSize, spacing * 0.75));
-    const sizeRatio = adaptiveSize / baseDiskSize; // 1.0 si pas de réduction
+				for (let i = 0; i < seq.steps; i++) {
+					const stepDiv = document.createElement('div');
+					stepDiv.className = 'step';
+					stepDiv.style.width = `${adaptiveSize}px`;
+					stepDiv.style.height = `${adaptiveSize}px`;
 
-    for (let i = 0; i < seq.steps; i++) {
-        const stepDiv = document.createElement('div');
-        stepDiv.className = 'step';
+					const velocity = seq.pattern[i] || 0;
+					if (velocity > 0) {
+						stepDiv.classList.add('active');
+						const brightness = velocity === 1 ? -10 : (velocity === 2 ? 0 : 15);
+						stepDiv.style.background = `linear-gradient(145deg, ${color}, ${adjustColor(color, brightness)})`;
+						const velScale = velocity === 1 ? 1.0 : (velocity === 2 ? 1.15 : 1.25);
+						stepDiv.style.transform = `translate(-50%, -50%) scale(${velScale})`;
+					} else {
+						stepDiv.style.background = inactiveBg;
+						stepDiv.style.transform = `translate(-50%, -50%)`;
+					}
 
-        // Taille appliquée directement (évite le débordement des box-shadow via scale)
-        stepDiv.style.width = `${adaptiveSize}px`;
-        stepDiv.style.height = `${adaptiveSize}px`;
-
-        const velocity = seq.pattern[i] || 0;
-        if (velocity > 0) {
-            stepDiv.classList.add('active');
-            const brightness = velocity === 1 ? -10 : (velocity === 2 ? 0 : 15);
-            stepDiv.style.background = `linear-gradient(145deg, ${color}, ${adjustColor(color, brightness)})`;
-            // Le scale reste pour la vélocité, mais borné à 1.2 max
-            const velScale = velocity === 1 ? 1.0 : (velocity === 2 ? 1.15 : 1.25);
-            stepDiv.style.transform = `translate(-50%, -50%) scale(${velScale})`;
-        } else {
-            stepDiv.style.background = inactiveBg;
-            stepDiv.style.transform = `translate(-50%, -50%)`;
-        }
-
-        stepDiv.dataset.seqId = seq.id;
-        stepDiv.dataset.stepIndex = i;
-        const angle = (i / seq.steps) * 2 * Math.PI;
-        stepDiv.style.left = `${centerX + radius * Math.cos(angle)}px`;
-        stepDiv.style.top = `${centerY + radius * Math.sin(angle)}px`;
-        stage.appendChild(stepDiv);
-    }
-});
+					stepDiv.dataset.seqId = seq.id;
+					stepDiv.dataset.stepIndex = i;
+					const angle = (i / seq.steps) * 2 * Math.PI;
+					stepDiv.style.left = `${centerX + radius * Math.cos(angle)}px`;
+					stepDiv.style.top = `${centerY + radius * Math.sin(angle)}px`;
+					stage.appendChild(stepDiv);
+				}
+			});
 
 			const maxRadius = baseRadius + radiusIncrement * (n - 1);
 			const needle = document.createElement('div');
@@ -1501,7 +1555,7 @@ sequencers.forEach((seq, ringIndex) => {
 				}
 			} catch (e) { /* liste indisponible : on tente les noms connus */ }
 
-			const core = ['surdo', 'caixa', 'agogo', 'tamborim', 'pandeiro', 'tanta', 'recoreco', 'claves'];
+			const core = ['surdo', 'surdo1', 'surdo2', 'surdo3', 'caixa', 'tamborim', 'cincerro', 'agogo', 'chocalho', 'apito', 'claves', 'cuica'];
 			const candidates = [];
 			core.forEach(i => { candidates.push(`${i}.wav`, `${i}.mp3`, `${i}-01.wav`, `${i}-02.wav`); });
 			const results = await Promise.allSettled(candidates.map(async n => {
@@ -1728,7 +1782,7 @@ sequencers.forEach((seq, ringIndex) => {
 		
 		document.getElementById('start-blank-composition-btn').addEventListener('click', () => {
 			applyConfig(DEFAULT_CONFIG);
-			currentLoadedFileName = 'nouvelle';
+			currentLoadedFileName = 'bateria de samba';
 			configLoaded = true;
 			pendingJsFiles = [];
 			pendingAudioFiles = [];
@@ -1842,6 +1896,8 @@ sequencers.forEach((seq, ringIndex) => {
 
 		loadSettings();
 		applyConfig(DEFAULT_CONFIG);
+		currentLoadedFileName = 'bateria de samba';
+		updateLoadedFileNameDisplay();
 		requestAnimationFrame(() => { redrawConcentric(); });
 		scanOnlineFolder(false);
 	});
