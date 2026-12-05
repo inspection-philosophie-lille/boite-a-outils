@@ -3,8 +3,8 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-	<link rel="icon" href="../../src/favicon.ico">
 	<title>harmonie temporelle</title>
+	<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Ccircle%20cx='16'%20cy='16'%20r='15'%20fill='%23e0e0e0'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='11'%20fill='none'%20stroke='%238B4513'%20stroke-width='2.5'%20stroke-dasharray='3%204'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='6'%20fill='none'%20stroke='%234682B4'%20stroke-width='2.5'%20stroke-dasharray='2%203'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='2.2'%20fill='red'/%3E%3C/svg%3E">
 	<style>
 	* { box-sizing: border-box; margin: 0; padding: 0; }
 	html, body { height: 100%; }
@@ -145,7 +145,7 @@
 	.dropdown-header {
 		padding: 0px 8px 10px 8px; font-weight: bold; color: var(--primary-color);
 		font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px;
-		display: flex; justify-content: space-between; align-items: center;
+		display: flex; justify-content: space-between; align-items: center; gap: 8px;
 		border-bottom: 1px solid rgba(0,0,0,0.1); margin-bottom: 10px;
 	}
 	body.dark-theme .dropdown-header { border-bottom-color: rgba(255,255,255,0.08); }
@@ -164,6 +164,7 @@
 	
 	#back-btn svg, #back-to-config-btn svg, #online-back-btn svg { transition: transform 0.2s ease; }
 	#back-btn:hover svg, #back-to-config-btn:hover svg, #online-back-btn:hover svg { transform: translateX(-3px); }
+	#online-refresh-btn:hover svg { animation: rotate 0.8s linear; }
 
 	.js-file-list-container { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
 	.js-file-item {
@@ -504,7 +505,7 @@
 	• s = steps : nombre total de divisions (la longueur totale de la boucle)<br>
 	• o = offset : décalage (rotation) du pattern, de 0 à s-1<br><br>
 	</div>
-		<div class="settings-info"><p><svg class="submenu-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="21" x2="9" y2="9"/></svg><strong>fonctionnalités</strong><br><br></p><p>• <strong>démarrage sur une bateria de samba complète</strong> (11 pistes, 110 BPM)</p><p>• mode sombre</p><p>• mode daltonien</p><p>• import / export fichiers .js</p><p>• glisser-déposer de fichiers</p><p>• pistes regroupées dans un menu</p><p>• sons synthétisés intégrés (fonctionne hors ligne)</p><p>• <strong>en ligne : le dossier samples/ est lu automatiquement</strong> (configs + sons, sans aucun clic)</p><p>• <strong>chargement automatique des samples</strong> (local ou hébergé)</p><br></div>
+		<div class="settings-info"><p><svg class="submenu-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="21" x2="9" y2="9"/></svg><strong>fonctionnalités</strong><br><br></p><p>• <strong>démarrage sur une bateria de samba complète</strong> (11 pistes, 110 BPM)</p><p>• mode sombre</p><p>• mode daltonien</p><p>• import / export fichiers .js</p><p>• glisser-déposer de fichiers</p><p>• pistes regroupées dans un menu</p><p>• sons synthétisés intégrés (fonctionne hors ligne)</p><p>• <strong>en ligne : « pistes » ouvre directement la liste des fichiers .js du dossier samples/</strong></p><p>• <strong>chargement automatique des samples</strong> (local ou hébergé)</p><br></div>
 	</div>
 	</div>
 
@@ -589,7 +590,7 @@
 						<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
 						<line x1="7" y1="7" x2="7.01" y2="7"/>
 					</svg>
-					<span class="about-text">2026 – version 2.5.0 (bateria de samba par défaut)</span>
+					<span class="about-text">2026 – version 2.5.1 (liste en ligne directe + légende nom de fichier)</span>
 				</div>
 			</div>
 		</div>
@@ -628,7 +629,10 @@
 				<button class="dropdown-add-btn" id="online-back-btn" data-title="retour au choix initial">
 					<svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
 				</button>
-				<span style="flex: 1; text-align: right;">fichiers en ligne — samples/</span>
+				<span style="flex: 1; text-align: center;">fichiers en ligne — samples/</span>
+				<button class="dropdown-add-btn" id="online-refresh-btn" data-title="actualiser la liste">
+					<svg viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+				</button>
 			</div>
 			<div style="padding: 0 15px 10px 15px;">
 				<p class="online-samples-info" id="online-samples-info"></p>
@@ -637,7 +641,7 @@
 					<span style="font-style: italic; opacity: 0.7;">Les samples audio du dossier ont été chargés automatiquement.</span>
 				</p>
 				<div class="js-file-list-container" id="online-js-list-items"></div>
-				<div class="dropdown-empty" id="onlineJsEmpty" style="display: none;">aucun fichier .js trouvé dans samples/</div>
+				<div class="dropdown-empty" id="onlineJsEmpty" style="display: none;">aucun fichier .js trouvé dans samples/ — ajoutez un manifest.json les listant</div>
 			</div>
 		</div>
 
@@ -698,6 +702,7 @@
 		let onlineJsFiles = [];
 		let onlineAudioCount = 0;
 		let onlineScanInProgress = false;
+		let onlineScanDone = false;
 		let decodeCtx = null;
 		let noiseBuffer = null;
 
@@ -777,7 +782,7 @@
 		}
 
 		function normalizeInstrumentName(name) {
-			return name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[ªº°]/g, '').replace(/\s+/g, '').toLowerCase();
+			return name.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[ªº°]/g, '').replace(/\s+/g, '').toLowerCase();
 		}
 
 		function velAmp(vel, soft, mid, strong) {
@@ -1063,11 +1068,7 @@
 
 		function updateLoadedFileNameDisplay() {
 			if (!loadedFileNameDisplay) return;
-			if (currentLoadedFileName) {
-				loadedFileNameDisplay.textContent = currentLoadedFileName;
-			} else {
-				loadedFileNameDisplay.textContent = '';
-			}
+			loadedFileNameDisplay.textContent = currentLoadedFileName || '';
 		}
 
 		function redrawConcentric() {
@@ -1259,6 +1260,16 @@
 			const emptyMsg = document.getElementById('onlineJsEmpty');
 			container.innerHTML = '';
 
+			if (!onlineScanDone || onlineScanInProgress) {
+				onlineSamplesInfo.innerHTML = '⏳ lecture du dossier samples/ en ligne…';
+				emptyMsg.style.display = 'none';
+				const loading = document.createElement('div');
+				loading.className = 'dropdown-empty';
+				loading.textContent = 'recherche des fichiers .js…';
+				container.appendChild(loading);
+				return;
+			}
+
 			if (onlineAudioCount > 0) {
 				onlineSamplesInfo.innerHTML = `🔊 <strong>${onlineAudioCount} sample(s)</strong> chargé(s) automatiquement depuis samples/`;
 			} else {
@@ -1298,7 +1309,7 @@
 				await loadAudioFiles(pendingAudioFiles);
 			}
 			
-			currentLoadedFileName = file.name.replace(/\.js$/i, '');
+			currentLoadedFileName = file.name;
 			configLoaded = true;
 			updateLoadedFileNameDisplay();
 			showEditView();
@@ -1311,7 +1322,7 @@
 				if (!r.ok) throw new Error('fichier introuvable sur le serveur');
 				const text = await r.text();
 				applyConfig(parseConfigText(text));
-				currentLoadedFileName = name.replace(/\.js$/i, '');
+				currentLoadedFileName = name;
 				configLoaded = true;
 				updateLoadedFileNameDisplay();
 				showEditView();
@@ -1324,11 +1335,17 @@
 
 		function openTracks() { 
 			tracksDropdown.classList.add('open'); 
-			if (!configLoaded) {
-				if (onlineJsFiles.length > 0) showOnlineListView();
-				else showConfigChoiceView();
+			if (configLoaded) { showEditView(); return; }
+			if (isOnline()) {
+				if (onlineScanDone && onlineJsFiles.length === 0 && onlineAudioCount === 0) {
+					showConfigChoiceView();
+				} else {
+					showOnlineListView();
+					if (!onlineScanDone && !onlineScanInProgress) scanOnlineFolder(false);
+				}
+			} else {
+				showConfigChoiceView();
 			}
-			else showEditView();
 		}
 		function closeTracks() { 
 			if (folderSelectionInProgress) return;
@@ -1600,6 +1617,7 @@
 			onlineScanInProgress = true;
 			samplesStatus.textContent = '⏳ lecture du dossier samples/ en ligne…';
 			if (manual) showToaster('⏳ Lecture du dossier samples/…', 2000);
+			if (document.getElementById('tracks-online-list-view').style.display === 'block') renderOnlineJsList();
 			try {
 				const names = await fetchOnlineFileList();
 				const audioNames = names.filter(isAudioFile);
@@ -1608,6 +1626,7 @@
 				let loaded = 0;
 				if (audioNames.length) loaded = await loadOnlineAudioFiles(audioNames);
 				onlineAudioCount = Object.keys(audioBuffers).length;
+				onlineScanDone = true;
 				updateOnlineUI();
 				if (loaded > 0) {
 					samplesStatus.textContent = `✅ ${loaded} sample(s) en ligne chargés automatiquement`;
@@ -1619,13 +1638,16 @@
 					samplesStatus.textContent = 'sons synthétisés actifs — aucun dossier samples/ détecté';
 					if (manual) showToaster('ℹ️ Aucun fichier trouvé dans samples/ — la synthèse suffit, rien à charger.', 3500);
 				}
-				if (!configLoaded && onlineJsFiles.length > 0 && tracksDropdown.classList.contains('open')) {
-					showOnlineListView();
+				if (tracksDropdown.classList.contains('open') && !configLoaded) {
+					if (onlineJsFiles.length > 0) showOnlineListView();
+					else if (document.getElementById('tracks-online-list-view').style.display === 'block') showConfigChoiceView();
 				}
 			} catch (e) {
 				console.error(e);
+				onlineScanDone = true;
 				samplesStatus.textContent = 'sons synthétisés actifs par défaut';
 				if (manual) showToaster('❌ Impossible de lire le dossier samples/ en ligne.', 3500);
+				if (tracksDropdown.classList.contains('open') && !configLoaded && document.getElementById('tracks-online-list-view').style.display === 'block') showConfigChoiceView();
 			}
 			onlineScanInProgress = false;
 		}
@@ -1674,7 +1696,7 @@
 			const audioFiles = files.filter(f => isAudioFile(f.name));
 			if (jsFiles.length > 0) {
 				await processJsFile(jsFiles[0]);
-				currentLoadedFileName = jsFiles[0].name.replace(/\.js$/i, '');
+				currentLoadedFileName = jsFiles[0].name;
 				updateLoadedFileNameDisplay();
 			}
 			if (audioFiles.length > 0) await loadAudioFiles(audioFiles);
@@ -1733,7 +1755,7 @@
 			const audioFiles = files.filter(f => isAudioFile(f.name));
 			if (jsFiles.length > 0) {
 				await processJsFile(jsFiles[0]);
-				currentLoadedFileName = jsFiles[0].name.replace(/\.js$/i, '');
+				currentLoadedFileName = jsFiles[0].name;
 				updateLoadedFileNameDisplay();
 			}
 			if (audioFiles.length > 0) await loadAudioFiles(audioFiles);
@@ -1809,6 +1831,11 @@
 		document.getElementById('online-back-btn').addEventListener('click', (e) => {
 			e.stopPropagation();
 			showConfigChoiceView();
+		});
+
+		document.getElementById('online-refresh-btn').addEventListener('click', (e) => {
+			e.stopPropagation();
+			scanOnlineFolder(true);
 		});
 
 		openOnlineListBtn.addEventListener('click', (e) => {
