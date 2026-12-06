@@ -1381,9 +1381,8 @@
 
 			requestAnimationFrame(() => {
 				const contentHeight = tracksDropdown.scrollHeight;
-				const maxAvailableSpace = Math.max(spaceBelow, spaceAbove);
-				const finalHeight = Math.min(contentHeight, maxAvailableSpace);
-
+				
+				// --- CONSERVEZ LA LOGIQUE DE LARGEUR (Desktop / Mobile) ---
 				if (isDesktop) {
 					tracksDropdown.style.width = '395px';
 				} else {
@@ -1397,17 +1396,13 @@
 					tracksDropdown.style.transform = 'translateX(-50%)';
 				}
 
-				tracksDropdown.style.height = `${finalHeight}px`;
-				tracksDropdown.style.overflowY = contentHeight > maxAvailableSpace ? 'auto' : 'hidden';
+				tracksDropdown.style.height = '550px';
+				tracksDropdown.style.top = '70px';
+				tracksDropdown.style.bottom = 'auto';
+				
+				// Ajuste le scroll uniquement si le contenu dépasse les 550px fixés
+				tracksDropdown.style.overflowY = contentHeight > 550 ? 'auto' : 'hidden';
 				tracksDropdown.style.overflowX = 'hidden';
-
-				if (spaceAbove > spaceBelow && spaceAbove > finalHeight) {
-					tracksDropdown.style.top = 'auto';
-					tracksDropdown.style.bottom = `${viewportHeight - btnRect.top + 10}px`;
-				} else {
-					tracksDropdown.style.top = `${btnRect.bottom + 10}px`;
-					tracksDropdown.style.bottom = 'auto';
-				}
 			});
 		}
 
