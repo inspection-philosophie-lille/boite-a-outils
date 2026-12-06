@@ -272,7 +272,7 @@
 
 	#concentric-visualization { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; position: relative; width: 100%; }
 	.concentric-steps { position: relative; flex-shrink: 0; }
-	.step { position: absolute; width: 14px; height: 14px; border-radius: 50%; box-shadow: 2px 2px 4px #bebebe, -2px -2px 4px #ffffff; transition: all 0.12s ease; transform: translate(-50%, -50%); }
+	.step { position: absolute; width: 14px; height: 14px; border-radius: 50%; box-shadow: 2px 2px 4px #bebebe, -2px -2px 4px #ffffff; transition: all 0.12s ease; transform: translate(-50%, -50%); z-index: 2; }
 	body.dark-theme .step { box-shadow: 2px 2px 4px rgba(0,0,0,0.5), -2px -2px 4px rgba(255,255,255,0.1); }
 	.step.active { box-shadow: inset 2px 2px 4px #bebebe, inset -2px -2px 4px #ffffff; }
 	.step.current { transform: translate(-50%, -50%) scale(1.4); box-shadow: 4px 4px 8px #bebebe, -4px -4px 8px #ffffff; z-index: 10; }
@@ -569,6 +569,7 @@
 		
 		<div class="toggle-container"><span class="toggle-label"><svg class="submenu-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>mode sombre</span><label class="theme-switch"><input type="checkbox" id="darkModeToggle"><span class="slider"></span></label></div>
 		<div class="toggle-container"><span class="toggle-label"><svg class="submenu-icon" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="0.5" fill="currentColor"/><circle cx="17.5" cy="10.5" r="0.5" fill="currentColor"/><circle cx="8.5" cy="7.5" r="0.5" fill="currentColor"/><circle cx="6.5" cy="12.5" r="0.5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>mode daltonien</span><label class="theme-switch"><input type="checkbox" id="colorblindToggle"><span class="slider"></span></label></div>
+		<div class="toggle-container"><span class="toggle-label"><svg class="submenu-icon" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" fill="none"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>polygones rythmiques</span><label class="theme-switch"><input type="checkbox" id="polygonsToggle" checked><span class="slider"></span></label></div>
 		<div class="toggle-container"><span class="toggle-label"><svg class="submenu-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>sons</span><label class="theme-switch"><input type="checkbox" id="soundToggle" checked><span class="slider"></span></label></div>
 	</div>
 	</div>
@@ -620,7 +621,7 @@
 						<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
 						<line x1="7" y1="7" x2="7.01" y2="7"/>
 					</svg>
-					<span class="about-text">2026 – version 2.5.1 (liste en ligne directe + légende nom de fichier)</span>
+					<span class="about-text">2026 – version 2.5.2 (polygones rythmiques optionnels + disques inactifs réduits)</span>
 				</div>
 			</div>
 		</div>
@@ -659,7 +660,7 @@
 				<button class="dropdown-add-btn" id="online-back-btn" data-title="retour au choix initial">
 					<svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
 				</button>
-				<span style="flex: 1; text-align: center;">fichiers en ligne — samples/</span>
+				<span style="flex: 1; text-align: center;">pistes audio</span>
 				<button class="dropdown-add-btn" id="online-refresh-btn" data-title="actualiser la liste">
 					<svg viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
 				</button>
@@ -717,6 +718,7 @@
 	document.addEventListener('DOMContentLoaded', () => {
 		let audioContext, isPlaying = false, currentStep = 0, bpm = 110, timerID;
 		let sequencers = [], soundEnabled = true;
+		let showPolygons = true;
 		let needleSyncRaf = null;
 		let syncStartTime = 0;
 		const lookahead = 25.0, scheduleAheadTime = 0.1;
@@ -1098,7 +1100,8 @@
 
 		function updateLoadedFileNameDisplay() {
 			if (!loadedFileNameDisplay) return;
-			loadedFileNameDisplay.textContent = currentLoadedFileName || '';
+			const displayName = (currentLoadedFileName || '').replace(/\.[^/.]+$/, '');
+			loadedFileNameDisplay.textContent = displayName;
 		}
 
 		function redrawConcentric() {
@@ -1120,6 +1123,18 @@
 			const stage = document.createElement('div');
 			stage.className = 'concentric-steps';
 			stage.style.width = `${size}px`; stage.style.height = `${size}px`;
+			stage.style.position = 'relative';
+
+			const linesSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+			linesSvg.setAttribute("width", "100%");
+			linesSvg.setAttribute("height", "100%");
+			linesSvg.style.position = "absolute";
+			linesSvg.style.top = "0";
+			linesSvg.style.left = "0";
+			linesSvg.style.pointerEvents = "none";
+			linesSvg.style.zIndex = "1";
+			stage.appendChild(linesSvg);
+
 			const decalageY = 15;
 			const centerX = size / 2;
 			const centerY = (size / 2) + decalageY;
@@ -1131,13 +1146,16 @@
 				const circumference = 2 * Math.PI * radius;
 				const spacing = circumference / seq.steps;
 				const baseDiskSize = 14;
-				const adaptiveSize = Math.max(4, Math.min(baseDiskSize, spacing * 0.75));
+				const activeSize = Math.max(4, Math.min(baseDiskSize, spacing * 0.75));
+				const inactiveSize = Math.max(2.5, activeSize * 0.35);
+
+				const activePoints = [];
 
 				for (let i = 0; i < seq.steps; i++) {
 					const stepDiv = document.createElement('div');
 					stepDiv.className = 'step';
-					stepDiv.style.width = `${adaptiveSize}px`;
-					stepDiv.style.height = `${adaptiveSize}px`;
+					stepDiv.style.width = `${activeSize}px`;
+					stepDiv.style.height = `${activeSize}px`;
 
 					const velocity = seq.pattern[i] || 0;
 					if (velocity > 0) {
@@ -1146,8 +1164,16 @@
 						stepDiv.style.background = `linear-gradient(145deg, ${color}, ${adjustColor(color, brightness)})`;
 						const velScale = velocity === 1 ? 1.0 : (velocity === 2 ? 1.15 : 1.25);
 						stepDiv.style.transform = `translate(-50%, -50%) scale(${velScale})`;
+
+						const angle = (i / seq.steps) * 2 * Math.PI;
+						const px = centerX + radius * Math.cos(angle);
+						const py = centerY + radius * Math.sin(angle);
+						activePoints.push(`${px},${py}`);
 					} else {
+						stepDiv.style.width = `${inactiveSize}px`;
+						stepDiv.style.height = `${inactiveSize}px`;
 						stepDiv.style.background = inactiveBg;
+						stepDiv.style.opacity = '0.7';
 						stepDiv.style.transform = `translate(-50%, -50%)`;
 					}
 
@@ -1157,6 +1183,19 @@
 					stepDiv.style.left = `${centerX + radius * Math.cos(angle)}px`;
 					stepDiv.style.top = `${centerY + radius * Math.sin(angle)}px`;
 					stage.appendChild(stepDiv);
+				}
+
+				if (showPolygons && activePoints.length >= 2) {
+					const polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+					const closedPoints = [...activePoints, activePoints[0]].join(" ");
+					polyline.setAttribute("points", closedPoints);
+					polyline.setAttribute("fill", "none");
+					polyline.setAttribute("stroke", color);
+					polyline.setAttribute("stroke-width", "2");
+					polyline.setAttribute("stroke-linecap", "round");
+					polyline.setAttribute("stroke-linejoin", "round");
+					polyline.style.opacity = "0.6";
+					linesSvg.appendChild(polyline);
 				}
 			});
 
@@ -1366,14 +1405,12 @@
 		function openTracks() { 
 			tracksDropdown.classList.add('open'); 
 			
-			// Si on est en ligne et qu'il y a des fichiers .js, toujours montrer la liste
 			if (isOnline() && onlineJsFiles.length > 0) {
 				showOnlineListView();
 				if (!onlineScanDone && !onlineScanInProgress) scanOnlineFolder(false);
 				return;
 			}
 			
-			// Sinon, logique originale
 			if (configLoaded) { 
 				showEditView(); 
 				return; 
@@ -1935,9 +1972,10 @@
 		document.getElementById('openAboutSub')?.addEventListener('click', () => openSubmenu('submenuAbout'));
 		document.getElementById('resetAppBtn')?.addEventListener('click', () => { localStorage.removeItem('appSettings'); location.reload(); });
 
-		function saveSettings() { localStorage.setItem('appSettings', JSON.stringify({ darkMode: document.body.classList.contains('dark-theme'), colorblindMode: document.body.classList.contains('colorblind-mode'), soundEnabled })); }
+		function saveSettings() { localStorage.setItem('appSettings', JSON.stringify({ darkMode: document.body.classList.contains('dark-theme'), colorblindMode: document.body.classList.contains('colorblind-mode'), soundEnabled, showPolygons })); }
 		document.getElementById('darkModeToggle')?.addEventListener('change', e => { document.body.classList.toggle('dark-theme', e.target.checked); saveSettings(); redrawConcentric(); });
 		document.getElementById('colorblindToggle')?.addEventListener('change', e => { document.body.classList.toggle('colorblind-mode', e.target.checked); saveSettings(); redrawConcentric(); });
+		document.getElementById('polygonsToggle')?.addEventListener('change', e => { showPolygons = e.target.checked; saveSettings(); redrawConcentric(); });
 		document.getElementById('soundToggle')?.addEventListener('change', e => { soundEnabled = e.target.checked; saveSettings(); });
 		function loadSettings() {
 			const s = localStorage.getItem('appSettings');
@@ -1946,8 +1984,9 @@
 				if (d.darkMode) document.body.classList.add('dark-theme');
 				if (d.colorblindMode) document.body.classList.add('colorblind-mode');
 				soundEnabled = d.soundEnabled !== undefined ? d.soundEnabled : true;
-				const dt = document.getElementById('darkModeToggle'), cb = document.getElementById('colorblindToggle'), st = document.getElementById('soundToggle');
-				if (dt) dt.checked = !!d.darkMode; if (cb) cb.checked = !!d.colorblindMode; if (st) st.checked = soundEnabled;
+				showPolygons = d.showPolygons !== undefined ? d.showPolygons : true;
+				const dt = document.getElementById('darkModeToggle'), cb = document.getElementById('colorblindToggle'), st = document.getElementById('soundToggle'), pt = document.getElementById('polygonsToggle');
+				if (dt) dt.checked = !!d.darkMode; if (cb) cb.checked = !!d.colorblindMode; if (st) st.checked = soundEnabled; if (pt) pt.checked = showPolygons;
 			}
 		}
 
