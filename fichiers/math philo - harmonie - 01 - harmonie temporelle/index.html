@@ -14,6 +14,8 @@
 		--shadow-in: inset 4px 4px 8px #bebebe, inset -4px -4px 8px #ffffff;
 		--tooltip-bg: #ffffff; --primary-color: red; --color-correct: #28a745;
 		--scroll-thumb: #b0b8c4; --scroll-thumb-hover: #98a2b0;
+		--beat-ring-color: #000000;
+		--beat-text-color: #000000;
 	}
 	body.dark-theme {
 		--bg: #121212; --btn: #3d3d3d; --font-color: #ffffff;
@@ -21,6 +23,8 @@
 		--shadow-in: inset 0.2rem 0.2rem 0.4rem rgba(0,0,0,0.5), inset -0.2rem -0.2rem 0.4rem rgba(255,255,255,0.05);
 		--tooltip-bg: #1a1a1a; --primary-color: #ff6b6b;
 		--scroll-thumb: #3d3d3d; --scroll-thumb-hover: #555555;
+		--beat-ring-color: #ffffff;
+		--beat-text-color: #ffffff;
 		background-color: #121212 !important; color: #ffffff !important;
 	}
 	body.colorblind-mode { --primary-color: #2c7be5; --color-correct: #2c7be5; }
@@ -270,8 +274,8 @@
 	.remove-sequencer:hover { transform: scale(1.1); }
 	.remove-sequencer:active { transform: scale(0.92); }
 
-	#concentric-visualization { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; position: relative; width: 100%; }
-	.concentric-steps { position: relative; flex-shrink: 0; }
+	#concentric-visualization { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; position: relative; width: 100%; overflow: visible; }
+	.concentric-steps { position: relative; flex-shrink: 0; overflow: visible; top: 30px; }
 	.step { position: absolute; width: 14px; height: 14px; border-radius: 50%; box-shadow: 2px 2px 4px #bebebe, -2px -2px 4px #ffffff; transition: all 0.12s ease; transform: translate(-50%, -50%); z-index: 2; }
 	body.dark-theme .step { box-shadow: 2px 2px 4px rgba(0,0,0,0.5), -2px -2px 4px rgba(255,255,255,0.1); }
 	.step.active { box-shadow: inset 2px 2px 4px #bebebe, inset -2px -2px 4px #ffffff; }
@@ -289,13 +293,38 @@
 		background-color: #000000; box-shadow: 0 0 0 1px rgba(255,255,255,0.15), 0 2px 6px rgba(0,0,0,0.6);
 	}
 
+	/* ===== CERCLE EXTÉRIEUR + CHIFFRES DE TEMPS ===== */
+	.beat-ring-svg { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 1; overflow: visible; }
+	.beat-ring-circle {
+		fill: none;
+		stroke: var(--beat-ring-color);
+		stroke-width: 2;
+		transition: stroke 0.4s ease;
+	}
+	.beat-tick {
+		stroke: var(--beat-ring-color);
+		stroke-width: 1.5;
+		opacity: 0.5;
+		transition: stroke 0.4s ease;
+	}
+	.beat-number {
+		fill: var(--beat-text-color);
+		font-family: Arial, sans-serif;
+		font-size: 14px;
+		font-weight: 700;
+		text-anchor: middle;
+		dominant-baseline: middle;
+		transition: fill 0.4s ease;
+	}
+	body.dark-theme .beat-number { font-weight: 600; }
+
 	#loaded-file-name {
 		text-align: center;
 		font-size: 0.9rem;
 		font-weight: 600;
 		color: var(--font-color);
 		opacity: 0.7;
-		padding-top: 53px;
+		padding-top: 186px;
 		transition: opacity 0.3s ease;
 		min-height: 24px;
 		flex-shrink: 0;
@@ -375,6 +404,7 @@
 	.samples-btn svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 	.samples-status { font-size: 0.75rem; color: var(--font-color); opacity: 0.7; margin-top: 6px; font-style: italic; text-align: center; width: 100%; }
 
+	/* ===== CORRECTION MOBILE : dropdown "pistes" ===== */
 	@media (max-width: 600px) {
 		body { padding: 5px; }
 		.container { padding: 8px; }
@@ -394,11 +424,15 @@
 		.bpm-control-inline { padding: 4px 5px; justify-content: center; height: 34px; }
 		.bpm-control-inline svg { width: 16px; height: 16px; }
 		.bpm-control-inline input { width: 45px; height: 24px; font-size: 0.6em; }
-		.tracks-dropdown { position: fixed; left: 50%; transform: translateX(-50%); top: 62px; z-index: 999999; padding: 10px; }
+		.tracks-dropdown { position: fixed; left: 50%; transform: translateX(-50%); top: 62px; z-index: 999999; padding: 10px 12px; }
 		.sequencer-controls { flex-wrap: nowrap; }
-		.instrument-select { min-width: 75px; max-width: 100px; font-size: 0.6em; }
-		.spin-group { min-width: 50px; padding: 0px; }
-		.remove-sequencer { width: 28px; height: 28px; margin-top: 0; margin-left: auto; border-radius: 50%; }
+		.instrument-select { min-width: 60px; max-width: 75px; font-size: 0.55em; padding: 4px 18px 4px 4px; }
+		.spin-group { min-width: 44px; padding: 0px; }
+		.spin-value { width: 16px; font-size: 0.6em; padding: 0 0px; }
+		.spin-btn { width: 12px; height: 24px; }
+		.mute-sequencer, .remove-sequencer { width: 24px; height: 24px; }
+		.mute-sequencer svg, .remove-sequencer svg { width: 12px; height: 12px; }
+		.remove-sequencer { margin-top: 0; margin-left: auto; border-radius: 50%; }
 		#sequencers { align-items: center; }
 		.sequencer { width: fit-content; margin: 0 auto; }
 		.slide-menu, .submenu { width: 260px; }
@@ -407,8 +441,10 @@
 		.step { width: 10px !important; height: 10px !important; box-shadow: 1px 1px 2px #bebebe, -1px -1px 2px #ffffff !important; }
 		body.dark-theme .step { box-shadow: 1px 1px 2px rgba(0,0,0,0.5), -1px -1px 2px rgba(255,255,255,0.1) !important; }
 		.step.current { box-shadow: 2px 2px 4px #bebebe, -2px -2px 4px #ffffff !important; }
-		#loaded-file-name { font-size: 0.78rem; padding: 30px 0 2px 0; min-height: 18px; }
-		.spin-value { min-width: 0; width: 18px; text-align: center; font-size: 0.6em; font-weight: 700; color: var(--font-color); padding: 0 0px; align-self: center; }
+		#loaded-file-name { font-size: 0.78rem; padding: 130px 0 2px 0; min-height: 18px; }
+		.beat-number { font-size: 12px; }
+		/* Mobile : on rapproche le cercle de l'animation et on réduit la marge externe */
+		#concentric-visualization { padding: 4px; }
 	}
 	</style>
 </head>
@@ -549,10 +585,6 @@
 				<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
 				sélectionner des fichiers
 			</button>
-			<button class="samples-btn" id="load-samples-online-btn">
-				<svg viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-				actualiser les samples en ligne
-			</button>
 		</div>
 		<input type="file" id="samples-folder-upload" webkitdirectory directory multiple hidden>
 		<input type="file" id="samples-files-upload" multiple hidden>
@@ -562,6 +594,7 @@
 		<div class="toggle-container"><span class="toggle-label"><svg class="submenu-icon" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="0.5" fill="currentColor"/><circle cx="17.5" cy="10.5" r="0.5" fill="currentColor"/><circle cx="8.5" cy="7.5" r="0.5" fill="currentColor"/><circle cx="6.5" cy="12.5" r="0.5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>mode daltonien</span><label class="theme-switch"><input type="checkbox" id="colorblindToggle"><span class="slider"></span></label></div>
 		<div class="toggle-container"><span class="toggle-label"><svg class="submenu-icon" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" fill="none"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>polygones rythmiques</span><label class="theme-switch"><input type="checkbox" id="polygonsToggle" checked><span class="slider"></span></label></div>
 		<div class="toggle-container"><span class="toggle-label"><svg class="submenu-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>sons</span><label class="theme-switch"><input type="checkbox" id="soundToggle" checked><span class="slider"></span></label></div>
+		<div class="toggle-container"><span class="toggle-label"><svg class="submenu-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="6" x2="12" y2="12"/><line x1="12" y1="12" x2="16" y2="14"/></svg>cercle du tempo</span><label class="theme-switch"><input type="checkbox" id="beatRingToggle" checked><span class="slider"></span></label></div>
 	</div>
 	</div>
 
@@ -612,7 +645,7 @@
 						<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
 						<line x1="7" y1="7" x2="7.01" y2="7"/>
 					</svg>
-					<span class="about-text">2026 – version 2.5.3 (synchronisation aiguille/son + spin offset)</span>
+					<span class="about-text">2026 – version 2.6.1 (cercle du tempo adaptatif + polygones complets)</span>
 				</div>
 			</div>
 		</div>
@@ -710,6 +743,7 @@
 		let audioContext, isPlaying = false, currentStep = 0, bpm = 110, timerID;
 		let sequencers = [], soundEnabled = true;
 		let showPolygons = true;
+		let showBeatRing = true;
 		let needleSyncRaf = null;
 		let audioStartTime = 0;
 		const lookahead = 25.0, scheduleAheadTime = 0.1;
@@ -748,10 +782,8 @@
 		const dropdownAddBtn = document.getElementById('dropdown-add-btn');
 		const fullscreenButton = document.getElementById('fullscreen-button');
 		const folderUploadInput = document.getElementById('folder-upload');
-		
 		const loadSamplesFolderBtn = document.getElementById('load-samples-folder-btn');
 		const loadSamplesFilesBtn = document.getElementById('load-samples-files-btn');
-		const loadSamplesOnlineBtn = document.getElementById('load-samples-online-btn');
 		const samplesFolderUpload = document.getElementById('samples-folder-upload');
 		const samplesFilesUpload = document.getElementById('samples-files-upload');
 		const samplesStatus = document.getElementById('samples-status');
@@ -1030,9 +1062,6 @@
 		const ANGLE_OFFSET = 270;
 
 		// ===== SYNCHRONISATION AIGUILLE ↔ AUDIO =====
-		// L'aiguille et le surlignage des steps sont dérivés de audioContext.currentTime,
-		// ancré sur audioStartTime (instant exact du premier tick planifié).
-		// Plus aucune animation CSS needleRotate : la rotation est pilotée ici.
 		function syncPointsWithNeedle(rotationDuration, startTime) {
 			if (needleSyncRaf) cancelAnimationFrame(needleSyncRaf);
 			audioStartTime = startTime;
@@ -1043,7 +1072,6 @@
 				const rotationAngle = (elapsedAudio / rotationDuration) * 360;
 				const angleTrigo = (rotationAngle + ANGLE_OFFSET) % 360;
 
-				// Rotation visuelle de l'aiguille (remplace l'animation CSS)
 				const needle = concentricContainer.querySelector('.needle');
 				if (needle) {
 					needle.style.transform = `translate(-50%, -100%) rotate(${rotationAngle}deg)`;
@@ -1069,12 +1097,7 @@
 			initAudioContext(); 
 			if (audioContext.state === 'suspended') await audioContext.resume();
 			isPlaying = true; currentStep = 0;
-			// On programme le premier événement légèrement dans le futur pour éviter les glitches.
 			nextNoteTime = audioContext.currentTime + 0.05;
-			// Ancre exacte : instant du premier tick côté horloge audio.
-			// Compensation optionnelle de la latence de sortie (décommenter si micro-décalage résiduel) :
-			// const latencyComp = (audioContext.outputLatency || audioContext.baseLatency || 0);
-			// audioStartTime = nextNoteTime - latencyComp;
 			audioStartTime = nextNoteTime;
 			scheduler();
 			playPauseButton.dataset.title = 'arrêter (P)'; playPauseButton.classList.add('playing');
@@ -1101,7 +1124,6 @@
 			const maxSteps = getMaxSteps();
 			const rotationDuration = (60.0 / bpm / 4) * maxSteps;
 			if (isPlaying) {
-				// Plus d'animation CSS : la rotation est pilotée par syncPointsWithNeedle
 				needle.style.animation = 'none';
 				needle.classList.add('playing');
 				syncPointsWithNeedle(rotationDuration, audioStartTime);
@@ -1118,25 +1140,114 @@
 			loadedFileNameDisplay.textContent = displayName;
 		}
 
+		// ===== DESSIN DU CERCLE EXTÉRIEUR + CHIFFRES DE TEMPS =====
+		// Le SVG est dimensionné pour contenir le cercle + les chiffres avec une marge suffisante.
+		// Il est positionné de manière à ce que son centre coïncide avec le centre de l'animation.
+		function drawBeatRing(stage, stageW, stageH, centerX, centerY, maxRadius, outerExtent) {
+			if (!showBeatRing) return;
+			const maxSteps = getMaxSteps();
+			if (maxSteps < 2) return;
+
+			const stepsPerBeat = 4;
+			const totalBeats = Math.max(1, Math.ceil(maxSteps / stepsPerBeat));
+			// Rayon du cercle : juste au-delà du plus grand anneau
+			const ringRadius = maxRadius + Math.max(22, stageW * 0.06);
+			// Rayon des chiffres : plus loin encore
+			const numberRadius = ringRadius + Math.max(18, stageW * 0.05);
+
+			// Le SVG couvre tout l'espace disponible (outerExtent de chaque côté du centre)
+			const svgSize = 2 * (outerExtent + 4);
+			const svgNS = "http://www.w3.org/2000/svg";
+			const svg = document.createElementNS(svgNS, "svg");
+			svg.setAttribute("class", "beat-ring-svg");
+			svg.setAttribute("width", svgSize);
+			svg.setAttribute("height", svgSize);
+			svg.setAttribute("viewBox", `0 0 ${svgSize} ${svgSize}`);
+			svg.style.position = "absolute";
+			svg.style.left = `${centerX - svgSize / 2}px`;
+			svg.style.top = `${centerY - svgSize / 2}px`;
+			svg.style.overflow = "visible";
+			svg.style.pointerEvents = "none";
+
+			const cx = svgSize / 2;
+			const cy = svgSize / 2;
+
+			// Cercle extérieur
+			const circle = document.createElementNS(svgNS, "circle");
+			circle.setAttribute("cx", cx);
+			circle.setAttribute("cy", cy);
+			circle.setAttribute("r", ringRadius);
+			circle.setAttribute("class", "beat-ring-circle");
+			svg.appendChild(circle);
+
+			// Chiffres + petits traits pour chaque temps
+			for (let beat = 0; beat < totalBeats; beat++) {
+				const stepIdx = beat * stepsPerBeat;
+				const angle = (stepIdx / maxSteps) * 2 * Math.PI - Math.PI / 2;
+				const cos = Math.cos(angle);
+				const sin = Math.sin(angle);
+
+				// Petit trait radial
+				const tickInner = ringRadius - 6;
+				const tickOuter = ringRadius + 6;
+				const tick = document.createElementNS(svgNS, "line");
+				tick.setAttribute("x1", cx + cos * tickInner);
+				tick.setAttribute("y1", cy + sin * tickInner);
+				tick.setAttribute("x2", cx + cos * tickOuter);
+				tick.setAttribute("y2", cy + sin * tickOuter);
+				tick.setAttribute("class", "beat-tick");
+				svg.appendChild(tick);
+
+				// Chiffre
+				const tx = cx + cos * numberRadius;
+				const ty = cy + sin * numberRadius;
+				const text = document.createElementNS(svgNS, "text");
+				text.setAttribute("x", tx);
+				text.setAttribute("y", ty);
+				text.setAttribute("class", "beat-number");
+				text.textContent = (beat + 1).toString();
+				svg.appendChild(text);
+			}
+
+			stage.appendChild(svg);
+		}
+
 		function redrawConcentric() {
 			concentricContainer.innerHTML = '';
 			const n = sequencers.length;
 			if (n === 0) return;
+
 			const rect = concentricContainer.getBoundingClientRect();
 			const availW = rect.width || (window.innerWidth - 20);
 			const availH = rect.height || (window.innerHeight * 0.6);
 			const isDesktop = window.innerWidth > 600;
-			let target = isDesktop ? Math.min(460, availW, availH) : Math.min(availW, availH);
-			if (!target || target < 100) target = Math.min(availW, availH) || 300;
+
+			// Marge réservée au cercle extérieur et aux chiffres (proportionnelle à la taille)
+			// Sur mobile on réduit cette marge pour gagner de la place.
+			const ringSpaceRatio = isDesktop ? 0.20 : 0.16;
+			const numberSpaceRatio = isDesktop ? 0.10 : 0.09;
+
+			// Taille cible de la zone de dessin complète (cercle + chiffres)
+			let targetFull = isDesktop ? Math.min(460, availW, availH) : 310;
+			if (!targetFull || targetFull < 100) targetFull = Math.min(availW, availH) || 300;
+
+			// La zone interne (animation) est réduite pour laisser la place au cercle extérieur
+			const innerRatio = 1 - ringSpaceRatio - numberSpaceRatio;
+			const targetInner = targetFull * innerRatio;
+
 			let baseRadius = 50, radiusIncrement = 30;
-			const naturalSize = 2 * (baseRadius + radiusIncrement * (n - 1)) + 60;
-			const factor = target / naturalSize;
+			const naturalInner = 2 * (baseRadius + radiusIncrement * (n - 1)) + 40;
+			const factor = targetInner / naturalInner;
 			baseRadius *= factor; radiusIncrement *= factor;
-			const size = target;
+
+			// Taille finale du stage interne (sans la marge du cercle)
+			const stageSize = targetInner;
 			concentricContainer.style.width = ''; concentricContainer.style.height = '';
+
 			const stage = document.createElement('div');
 			stage.className = 'concentric-steps';
-			stage.style.width = `${size}px`; stage.style.height = `${size}px`;
+			stage.style.width = `${stageSize}px`;
+			stage.style.height = `${stageSize}px`;
 			stage.style.position = 'relative';
 
 			const linesSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -1146,12 +1257,12 @@
 			linesSvg.style.top = "0";
 			linesSvg.style.left = "0";
 			linesSvg.style.pointerEvents = "none";
-			linesSvg.style.zIndex = "1";
+			linesSvg.style.zIndex = "2";
+			linesSvg.style.overflow = "visible";
 			stage.appendChild(linesSvg);
 
-			const decalageY = 15;
-			const centerX = size / 2;
-			const centerY = (size / 2) + decalageY;
+			const centerX = stageSize / 2;
+			const centerY = stageSize / 2;
 			const inactiveBg = document.body.classList.contains('dark-theme') ? '#3d3d3d' : '#e0e0e0';
 			
 			sequencers.forEach((seq, ringIndex) => {
@@ -1200,6 +1311,10 @@
 				}
 
 				if (showPolygons && activePoints.length >= 2) {
+					// Les polygones sont dessinés dans un SVG séparé en overlay avec z-index élevé
+					// pour garantir que tous les traits restent visibles, entièrement, au-dessus
+					// des cercles de step (qui sinon peuvent masquer les traits quand il y a
+					// beaucoup de pistes et que les anneaux se chevauchent).
 					const polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
 					const closedPoints = [...activePoints, activePoints[0]].join(" ");
 					polyline.setAttribute("points", closedPoints);
@@ -1208,12 +1323,30 @@
 					polyline.setAttribute("stroke-width", "2");
 					polyline.setAttribute("stroke-linecap", "round");
 					polyline.setAttribute("stroke-linejoin", "round");
-					polyline.style.opacity = "0.6";
+					polyline.style.opacity = "0.75";
+					// Pas de pointer-events pour ne pas gêner les interactions
+					polyline.style.pointerEvents = "none";
 					linesSvg.appendChild(polyline);
 				}
 			});
 
+			// Créer un SVG overlay pour les polygones, au-dessus des steps
+			// (on déplace le linesSvg existant en overlay avec z-index 5)
+			linesSvg.style.zIndex = "5";
+
 			const maxRadius = baseRadius + radiusIncrement * (n - 1);
+
+			// ===== CERCLE EXTÉRIEUR AVEC CHIFFRES DE TEMPS =====
+			// Calcul de l'extension maximale nécessaire pour que rien ne soit coupé :
+			// - les chiffres sont au rayon numberRadius autour du centre
+			// - on ajoute une marge pour la taille du texte
+			const ringRadius = maxRadius + Math.max(22, stageSize * 0.06);
+			const numberRadius = ringRadius + Math.max(18, stageSize * 0.05);
+			const textMargin = 12;
+			const outerExtent = numberRadius + textMargin;
+			drawBeatRing(stage, stageSize, stageSize, centerX, centerY, maxRadius, outerExtent);
+
+			// Aiguille et base
 			const needle = document.createElement('div');
 			needle.className = 'needle';
 			needle.style.left = `${centerX}px`; needle.style.top = `${centerY}px`;
@@ -1224,6 +1357,7 @@
 			baseDisk.className = 'needle-base-disk';
 			baseDisk.style.left = `${centerX}px`; baseDisk.style.top = `${centerY}px`;
 			stage.appendChild(baseDisk);
+
 			concentricContainer.appendChild(stage);
 			
 			if (isPlaying) syncPointsWithNeedle((60.0 / bpm / 4) * getMaxSteps(), audioStartTime);
@@ -1254,8 +1388,11 @@
 					const sequencerElements = sequencersContainer.querySelectorAll('.sequencer');
 					let maxSequencerWidth = 0;
 					sequencerElements.forEach(el => { maxSequencerWidth = Math.max(maxSequencerWidth, el.offsetWidth); });
-					const neededWidth = maxSequencerWidth > 0 ? maxSequencerWidth + 20 : 280;
-					tracksDropdown.style.width = `${Math.min(neededWidth, viewportWidth * 0.95)}px`;
+					const neededWidth = maxSequencerWidth > 0 ? maxSequencerWidth + 30 : 270;
+					const finalWidth = Math.min(neededWidth, viewportWidth * 0.92);
+					tracksDropdown.style.width = `${finalWidth}px`;
+					tracksDropdown.style.left = '50%';
+					tracksDropdown.style.transform = 'translateX(-50%)';
 				}
 
 				tracksDropdown.style.height = `${finalHeight}px`;
@@ -1450,7 +1587,6 @@
 
 		let sequencerIdCounter = 0;
 
-		// ===== CRÉATION DU SÉQUENCEUR : p, s, o dans cet ordre =====
 		function createSequencer(baseInstrument = 'surdo', pulses = 5, steps = 16, pattern = null, isMuted = false, offset = 0) {
 			if (!knownInstruments.includes(baseInstrument)) knownInstruments.push(baseInstrument);
 
@@ -1546,7 +1682,6 @@
 				if (newS > MAX_STEPS) newS = MAX_STEPS;
 				if (newS === newSequencer.steps) return;
 				if (newS < newSequencer.pulses) newSequencer.pulses = newS;
-				// On borne l'offset à steps-1
 				if (newSequencer.offset > newS - 1) newSequencer.offset = newS - 1;
 				if (newSequencer.offset < 0) newSequencer.offset = 0;
 				newSequencer.steps = newS; updatePattern();
@@ -1554,10 +1689,9 @@
 
 			function changeOffset(delta) {
 				let newO = newSequencer.offset + delta;
-				// Bouclage infini (modulo mathématique positif)
 				newO = ((newO % newSequencer.steps) + newSequencer.steps) % newSequencer.steps;
 				
-				if (newO === newSequencer.offset) return; // Sécurité si steps = 1
+				if (newO === newSequencer.offset) return;
 				newSequencer.offset = newO;
 				updatePattern();
 			}
@@ -1775,7 +1909,6 @@
 
 		loadSamplesFolderBtn.addEventListener('click', () => samplesFolderUpload.click());
 		loadSamplesFilesBtn.addEventListener('click', () => samplesFilesUpload.click());
-		loadSamplesOnlineBtn.addEventListener('click', () => scanOnlineFolder(true));
 		samplesFolderUpload.addEventListener('change', async (e) => {
 			if (e.target.files && e.target.files.length > 0) { await loadAudioFiles(e.target.files); samplesFolderUpload.value = ''; }
 		});
@@ -2012,11 +2145,12 @@
 		document.getElementById('openAboutSub')?.addEventListener('click', () => openSubmenu('submenuAbout'));
 		document.getElementById('resetAppBtn')?.addEventListener('click', () => { localStorage.removeItem('appSettings'); location.reload(); });
 
-		function saveSettings() { localStorage.setItem('appSettings', JSON.stringify({ darkMode: document.body.classList.contains('dark-theme'), colorblindMode: document.body.classList.contains('colorblind-mode'), soundEnabled, showPolygons })); }
+		function saveSettings() { localStorage.setItem('appSettings', JSON.stringify({ darkMode: document.body.classList.contains('dark-theme'), colorblindMode: document.body.classList.contains('colorblind-mode'), soundEnabled, showPolygons, showBeatRing })); }
 		document.getElementById('darkModeToggle')?.addEventListener('change', e => { document.body.classList.toggle('dark-theme', e.target.checked); saveSettings(); redrawConcentric(); });
 		document.getElementById('colorblindToggle')?.addEventListener('change', e => { document.body.classList.toggle('colorblind-mode', e.target.checked); saveSettings(); redrawConcentric(); });
 		document.getElementById('polygonsToggle')?.addEventListener('change', e => { showPolygons = e.target.checked; saveSettings(); redrawConcentric(); });
 		document.getElementById('soundToggle')?.addEventListener('change', e => { soundEnabled = e.target.checked; saveSettings(); });
+		document.getElementById('beatRingToggle')?.addEventListener('change', e => { showBeatRing = e.target.checked; saveSettings(); redrawConcentric(); });
 		function loadSettings() {
 			const s = localStorage.getItem('appSettings');
 			if (s) {
@@ -2025,8 +2159,9 @@
 				if (d.colorblindMode) document.body.classList.add('colorblind-mode');
 				soundEnabled = d.soundEnabled !== undefined ? d.soundEnabled : true;
 				showPolygons = d.showPolygons !== undefined ? d.showPolygons : true;
-				const dt = document.getElementById('darkModeToggle'), cb = document.getElementById('colorblindToggle'), st = document.getElementById('soundToggle'), pt = document.getElementById('polygonsToggle');
-				if (dt) dt.checked = !!d.darkMode; if (cb) cb.checked = !!d.colorblindMode; if (st) st.checked = soundEnabled; if (pt) pt.checked = showPolygons;
+				showBeatRing = d.showBeatRing !== undefined ? d.showBeatRing : true;
+				const dt = document.getElementById('darkModeToggle'), cb = document.getElementById('colorblindToggle'), st = document.getElementById('soundToggle'), pt = document.getElementById('polygonsToggle'), bt = document.getElementById('beatRingToggle');
+				if (dt) dt.checked = !!d.darkMode; if (cb) cb.checked = !!d.colorblindMode; if (st) st.checked = soundEnabled; if (pt) pt.checked = showPolygons; if (bt) bt.checked = showBeatRing;
 			}
 		}
 
