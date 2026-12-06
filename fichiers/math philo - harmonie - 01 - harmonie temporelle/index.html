@@ -274,7 +274,7 @@
 	.remove-sequencer:hover { transform: scale(1.1); }
 	.remove-sequencer:active { transform: scale(0.92); }
 
-	#concentric-visualization { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; position: relative; width: 100%; overflow: visible; }
+	#concentric-visualization { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; position: relative; width: 100%; overflow: visible; cursor: pointer; }
 	.concentric-steps { position: relative; flex-shrink: 0; overflow: visible; top: 30px; }
 	.step { position: absolute; width: 14px; height: 14px; border-radius: 50%; box-shadow: 2px 2px 4px #bebebe, -2px -2px 4px #ffffff; transition: all 0.12s ease; transform: translate(-50%, -50%); z-index: 2; }
 	body.dark-theme .step { box-shadow: 2px 2px 4px rgba(0,0,0,0.5), -2px -2px 4px rgba(255,255,255,0.1); }
@@ -2029,7 +2029,10 @@
 		});
 
 		playPauseButton.addEventListener('click', () => { isPlaying ? stop() : play(); });
-		
+		concentricContainer.addEventListener('click', () => { 
+			isPlaying ? stop() : play(); 
+		});
+
 		if (homeButton) {
 			homeButton.addEventListener('click', () => {
 				window.open('https://pedagogie.ac-lille.fr/philosophie/boite-a-outil/', '_blank');
