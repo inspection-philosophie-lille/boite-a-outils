@@ -277,11 +277,9 @@
 	.step.active { box-shadow: inset 2px 2px 4px #bebebe, inset -2px -2px 4px #ffffff; }
 	.step.current { transform: translate(-50%, -50%) scale(1.4); box-shadow: 4px 4px 8px #bebebe, -4px -4px 8px #ffffff; z-index: 10; }
 	
-	.needle { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%) rotate(0deg); transform-origin: bottom center; z-index: 100; }
+	.needle { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%) rotate(0deg); transform-origin: bottom center; z-index: 100; will-change: transform; }
 	.needle-svg { fill: #000000; }
 	body.dark-theme .needle-svg { fill: #ffffff; }
-	.needle.playing { animation: needleRotate linear infinite; }
-	@keyframes needleRotate { from { transform: translate(-50%, -100%) rotate(0deg); } to { transform: translate(-50%, -100%) rotate(360deg); } }
 
 	.needle-base-disk {
 		position: absolute; width: 16px; height: 16px; background-color: #000000; border-radius: 50%;
@@ -395,11 +393,11 @@
 		.btn-menu .menu-icon line { stroke-width: 2; }
 		.bpm-control-inline { padding: 4px 5px; justify-content: center; height: 34px; }
 		.bpm-control-inline svg { width: 16px; height: 16px; }
-		.bpm-control-inline input { width: 45px; height: 24px; font-size: 0.78em; }
+		.bpm-control-inline input { width: 45px; height: 24px; font-size: 0.6em; }
 		.tracks-dropdown { position: fixed; left: 50%; transform: translateX(-50%); top: 62px; z-index: 999999; padding: 10px; }
 		.sequencer-controls { flex-wrap: nowrap; }
-		.instrument-select { min-width: 90px; max-width: 100px; font-size: 0.75em; }
-		.spin-group { min-width: 50px; }
+		.instrument-select { min-width: 75px; max-width: 100px; font-size: 0.6em; }
+		.spin-group { min-width: 50px; padding: 0px; }
 		.remove-sequencer { width: 28px; height: 28px; margin-top: 0; margin-left: auto; border-radius: 50%; }
 		#sequencers { align-items: center; }
 		.sequencer { width: fit-content; margin: 0 auto; }
@@ -410,6 +408,7 @@
 		body.dark-theme .step { box-shadow: 1px 1px 2px rgba(0,0,0,0.5), -1px -1px 2px rgba(255,255,255,0.1) !important; }
 		.step.current { box-shadow: 2px 2px 4px #bebebe, -2px -2px 4px #ffffff !important; }
 		#loaded-file-name { font-size: 0.78rem; padding: 30px 0 2px 0; min-height: 18px; }
+		.spin-value { min-width: 0; width: 18px; text-align: center; font-size: 0.6em; font-weight: 700; color: var(--font-color); padding: 0 0px; align-self: center; }
 	}
 	</style>
 </head>
@@ -558,7 +557,6 @@
 		<input type="file" id="samples-folder-upload" webkitdirectory directory multiple hidden>
 		<input type="file" id="samples-files-upload" multiple hidden>
 		<p id="samples-status" class="samples-status"></p>
-
 		<br><br>
 		<div class="toggle-container"><span class="toggle-label"><svg class="submenu-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>mode sombre</span><label class="theme-switch"><input type="checkbox" id="darkModeToggle"><span class="slider"></span></label></div>
 		<div class="toggle-container"><span class="toggle-label"><svg class="submenu-icon" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="0.5" fill="currentColor"/><circle cx="17.5" cy="10.5" r="0.5" fill="currentColor"/><circle cx="8.5" cy="7.5" r="0.5" fill="currentColor"/><circle cx="6.5" cy="12.5" r="0.5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>mode daltonien</span><label class="theme-switch"><input type="checkbox" id="colorblindToggle"><span class="slider"></span></label></div>
@@ -614,7 +612,7 @@
 						<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
 						<line x1="7" y1="7" x2="7.01" y2="7"/>
 					</svg>
-					<span class="about-text">2026 – version 2.5.2 (polygones rythmiques optionnels + disques inactifs réduits)</span>
+					<span class="about-text">2026 – version 2.5.3 (synchronisation aiguille/son + spin offset)</span>
 				</div>
 			</div>
 		</div>
@@ -713,7 +711,7 @@
 		let sequencers = [], soundEnabled = true;
 		let showPolygons = true;
 		let needleSyncRaf = null;
-		let syncStartTime = 0;
+		let audioStartTime = 0;
 		const lookahead = 25.0, scheduleAheadTime = 0.1;
 		
 		let configLoaded = false;
@@ -1030,14 +1028,27 @@
 		}
 
 		const ANGLE_OFFSET = 270;
-		function syncPointsWithNeedle(rotationDuration) {
+
+		// ===== SYNCHRONISATION AIGUILLE ↔ AUDIO =====
+		// L'aiguille et le surlignage des steps sont dérivés de audioContext.currentTime,
+		// ancré sur audioStartTime (instant exact du premier tick planifié).
+		// Plus aucune animation CSS needleRotate : la rotation est pilotée ici.
+		function syncPointsWithNeedle(rotationDuration, startTime) {
 			if (needleSyncRaf) cancelAnimationFrame(needleSyncRaf);
-			syncStartTime = performance.now();
+			audioStartTime = startTime;
+
 			function tick() {
 				if (!isPlaying) return;
-				const elapsed = (performance.now() - syncStartTime) / 1000;
-				const rotationAngle = (elapsed / rotationDuration) * 360;
+				const elapsedAudio = Math.max(0, audioContext.currentTime - audioStartTime);
+				const rotationAngle = (elapsedAudio / rotationDuration) * 360;
 				const angleTrigo = (rotationAngle + ANGLE_OFFSET) % 360;
+
+				// Rotation visuelle de l'aiguille (remplace l'animation CSS)
+				const needle = concentricContainer.querySelector('.needle');
+				if (needle) {
+					needle.style.transform = `translate(-50%, -100%) rotate(${rotationAngle}deg)`;
+				}
+
 				sequencers.forEach(seq => {
 					if (seq.steps > 0) {
 						const angleForThisSeq = (angleTrigo / 360) * seq.steps;
@@ -1057,7 +1068,14 @@
 			if (sequencers.length === 0) { showToaster('Ajoutez au moins une piste avant de jouer.', 2500); return; }
 			initAudioContext(); 
 			if (audioContext.state === 'suspended') await audioContext.resume();
-			isPlaying = true; currentStep = 0; nextNoteTime = audioContext.currentTime;
+			isPlaying = true; currentStep = 0;
+			// On programme le premier événement légèrement dans le futur pour éviter les glitches.
+			nextNoteTime = audioContext.currentTime + 0.05;
+			// Ancre exacte : instant du premier tick côté horloge audio.
+			// Compensation optionnelle de la latence de sortie (décommenter si micro-décalage résiduel) :
+			// const latencyComp = (audioContext.outputLatency || audioContext.baseLatency || 0);
+			// audioStartTime = nextNoteTime - latencyComp;
+			audioStartTime = nextNoteTime;
 			scheduler();
 			playPauseButton.dataset.title = 'arrêter (P)'; playPauseButton.classList.add('playing');
 			updateNeedleAnimation();
@@ -1083,11 +1101,14 @@
 			const maxSteps = getMaxSteps();
 			const rotationDuration = (60.0 / bpm / 4) * maxSteps;
 			if (isPlaying) {
-				needle.style.animation = `needleRotate ${rotationDuration}s linear infinite`;
+				// Plus d'animation CSS : la rotation est pilotée par syncPointsWithNeedle
+				needle.style.animation = 'none';
 				needle.classList.add('playing');
-				syncPointsWithNeedle(rotationDuration);
+				syncPointsWithNeedle(rotationDuration, audioStartTime);
 			} else {
-				needle.classList.remove('playing'); needle.style.animation = 'none'; needle.style.transform = 'translate(-50%, -100%) rotate(0deg)';
+				needle.classList.remove('playing');
+				needle.style.animation = 'none';
+				needle.style.transform = 'translate(-50%, -100%) rotate(0deg)';
 			}
 		}
 
@@ -1205,7 +1226,7 @@
 			stage.appendChild(baseDisk);
 			concentricContainer.appendChild(stage);
 			
-			if (isPlaying) syncPointsWithNeedle((60.0 / bpm / 4) * getMaxSteps());
+			if (isPlaying) syncPointsWithNeedle((60.0 / bpm / 4) * getMaxSteps(), audioStartTime);
 		}
 
 		function updateTracksMeta() {
@@ -1228,7 +1249,7 @@
 				const finalHeight = Math.min(contentHeight, maxAvailableSpace);
 
 				if (isDesktop) {
-					tracksDropdown.style.width = '340px';
+					tracksDropdown.style.width = '395px';
 				} else {
 					const sequencerElements = sequencersContainer.querySelectorAll('.sequencer');
 					let maxSequencerWidth = 0;
@@ -1429,6 +1450,7 @@
 
 		let sequencerIdCounter = 0;
 
+		// ===== CRÉATION DU SÉQUENCEUR : p, s, o dans cet ordre =====
 		function createSequencer(baseInstrument = 'surdo', pulses = 5, steps = 16, pattern = null, isMuted = false, offset = 0) {
 			if (!knownInstruments.includes(baseInstrument)) knownInstruments.push(baseInstrument);
 
@@ -1454,6 +1476,11 @@
 					<span class="spin-value">0</span>
 					<button class="spin-btn spin-dec" data-title="diminuer les steps"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
 				</div>
+				<div class="spin-group" data-type="offset">
+					<button class="spin-btn spin-inc" data-title="augmenter l'offset"><svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg></button>
+					<span class="spin-value">0</span>
+					<button class="spin-btn spin-dec" data-title="diminuer l'offset"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+				</div>
 				<button class="mute-sequencer" data-title="couper / rétablir le son">
 					<svg class="icon-unmute" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
 					<svg class="icon-mute" viewBox="0 0 24 24" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
@@ -1470,12 +1497,16 @@
 			const iconMute = muteButton.querySelector('.icon-mute');
 			const pulsesGroup = seqContainer.querySelector('[data-type="pulses"]');
 			const stepsGroup = seqContainer.querySelector('[data-type="steps"]');
+			const offsetGroup = seqContainer.querySelector('[data-type="offset"]');
 			const pulsesValue = pulsesGroup.querySelector('.spin-value');
 			const stepsValue = stepsGroup.querySelector('.spin-value');
+			const offsetValue = offsetGroup.querySelector('.spin-value');
 			const pulsesDec = pulsesGroup.querySelector('.spin-dec');
 			const pulsesInc = pulsesGroup.querySelector('.spin-inc');
 			const stepsDec = stepsGroup.querySelector('.spin-dec');
 			const stepsInc = stepsGroup.querySelector('.spin-inc');
+			const offsetDec = offsetGroup.querySelector('.spin-dec');
+			const offsetInc = offsetGroup.querySelector('.spin-inc');
 			
 			instrumentSelect.value = baseInstrument;
 			
@@ -1487,10 +1518,13 @@
 			function updateSpinUI() {
 				pulsesValue.textContent = newSequencer.pulses;
 				stepsValue.textContent = newSequencer.steps;
+				offsetValue.textContent = newSequencer.offset;
 				pulsesDec.disabled = newSequencer.pulses <= 1;
 				stepsDec.disabled = newSequencer.steps <= 1;
 				stepsInc.disabled = newSequencer.steps >= MAX_STEPS;
 				pulsesInc.disabled = newSequencer.pulses >= newSequencer.steps;
+				offsetDec.disabled = newSequencer.offset <= 0;
+				offsetInc.disabled = newSequencer.offset >= newSequencer.steps - 1;
 			}
 			
 			function updatePattern() { 
@@ -1514,7 +1548,19 @@
 				if (newS > MAX_STEPS) newS = MAX_STEPS;
 				if (newS === newSequencer.steps) return;
 				if (newS < newSequencer.pulses) newSequencer.pulses = newS;
+				// On borne l'offset à steps-1
+				if (newSequencer.offset > newS - 1) newSequencer.offset = newS - 1;
+				if (newSequencer.offset < 0) newSequencer.offset = 0;
 				newSequencer.steps = newS; updatePattern();
+			}
+
+			function changeOffset(delta) {
+				let newO = newSequencer.offset + delta;
+				if (newO < 0) newO = 0;
+				if (newO > newSequencer.steps - 1) newO = newSequencer.steps - 1;
+				if (newO === newSequencer.offset) return;
+				newSequencer.offset = newO;
+				updatePattern();
 			}
 
 			function updateMuteUI() {
@@ -1531,6 +1577,8 @@
 			pulsesInc.addEventListener('click', (e) => { e.stopPropagation(); changePulses(1); });
 			stepsDec.addEventListener('click', (e) => { e.stopPropagation(); changeSteps(-1); });
 			stepsInc.addEventListener('click', (e) => { e.stopPropagation(); changeSteps(1); });
+			offsetDec.addEventListener('click', (e) => { e.stopPropagation(); changeOffset(-1); });
+			offsetInc.addEventListener('click', (e) => { e.stopPropagation(); changeOffset(1); });
 			
 			instrumentSelect.addEventListener('change', e => { 
 				newSequencer.baseInstrument = e.target.value; 
