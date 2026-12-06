@@ -1523,8 +1523,6 @@
 				stepsDec.disabled = newSequencer.steps <= 1;
 				stepsInc.disabled = newSequencer.steps >= MAX_STEPS;
 				pulsesInc.disabled = newSequencer.pulses >= newSequencer.steps;
-				offsetDec.disabled = newSequencer.offset <= 0;
-				offsetInc.disabled = newSequencer.offset >= newSequencer.steps - 1;
 			}
 			
 			function updatePattern() { 
@@ -1556,9 +1554,10 @@
 
 			function changeOffset(delta) {
 				let newO = newSequencer.offset + delta;
-				if (newO < 0) newO = 0;
-				if (newO > newSequencer.steps - 1) newO = newSequencer.steps - 1;
-				if (newO === newSequencer.offset) return;
+				// Bouclage infini (modulo mathématique positif)
+				newO = ((newO % newSequencer.steps) + newSequencer.steps) % newSequencer.steps;
+				
+				if (newO === newSequencer.offset) return; // Sécurité si steps = 1
 				newSequencer.offset = newO;
 				updatePattern();
 			}
