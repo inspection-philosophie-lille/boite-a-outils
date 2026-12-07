@@ -125,24 +125,12 @@
 	.btn-fullscreen:not(.fullscreen-active):hover .fullscreen-icon { transform: scale(1.3); }
 	.btn-fullscreen.fullscreen-active:hover .fullscreen-exit-icon { transform: scale(0.7); }
 
-	/* ===== STYLES POUR LE BOUTON HOME ===== */
 	.btn-home .icon-wrapper {
-		width: 48px;
-		height: 48px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		transform-style: preserve-3d;
-		flex-shrink: 0;
+		width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+		transform-style: preserve-3d; flex-shrink: 0;
 	}
-	.btn-home:hover .icon-wrapper {
-		animation: spin360 2s infinite linear;
-	}
-	@keyframes spin360 {
-		0% { transform: rotateY(0deg); }
-		100% { transform: rotateY(360deg); }
-	}
-	/* ===================================== */
+	.btn-home:hover .icon-wrapper { animation: spin360 2s infinite linear; }
+	@keyframes spin360 { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(360deg); } }
 
 	.bpm-control-inline {
 		display: flex; align-items: center; gap: 6px; background: var(--btn); padding: 6px 10px;
@@ -169,7 +157,7 @@
 		padding: 0px 8px 10px 8px; font-weight: bold; color: var(--primary-color);
 		font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px;
 		display: flex; justify-content: space-between; align-items: center; gap: 8px;
-		border-bottom: 1px solid rgba(0,0,0,0.1); margin-bottom: 10px;
+		margin-bottom: 10px;
 	}
 	body.dark-theme .dropdown-header { border-bottom-color: rgba(255,255,255,0.08); }
 	
@@ -192,7 +180,7 @@
 	.js-file-list-container { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
 	.js-file-item {
 		display: flex; align-items: center; justify-content: space-between;
-		padding: 10px 12px; background: var(--btn); border-radius: 8px;
+		padding: 4px 12px; background: var(--btn); border-radius: 8px;
 		box-shadow: var(--shadow-out); cursor: pointer; transition: all 0.2s ease;
 	}
 	.js-file-item:hover { box-shadow: var(--shadow-in); transform: translateX(4px); }
@@ -215,7 +203,7 @@
 
 	#sequencers { display: flex; flex-direction: column; gap: 0px; }
 
-	.sequencer { padding: 6px 0px; border-radius: 10px; background: var(--btn); margin-bottom: 4px; }
+	.sequencer { padding: 2px 0px; border-radius: 10px; background: var(--btn); margin-bottom: 4px; }
 	.sequencer-controls { display: flex; flex-direction: row; align-items: center; gap: 6px; flex-wrap: nowrap; }
 	
 	.instrument-select {
@@ -274,7 +262,12 @@
 	.remove-sequencer:hover { transform: scale(1.1); }
 	.remove-sequencer:active { transform: scale(0.92); }
 
-	#concentric-visualization { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; position: relative; width: 100%; overflow: visible; cursor: pointer; }
+	#concentric-visualization { 
+		flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; position: relative; width: 100%; overflow: visible; 
+		cursor: pointer;
+		transition: opacity 0.2s ease;
+	}
+	#concentric-visualization:hover { opacity: 0.95; }
 	.concentric-steps { position: relative; flex-shrink: 0; overflow: visible; top: 30px; }
 	.step { position: absolute; width: 14px; height: 14px; border-radius: 50%; box-shadow: 2px 2px 4px #bebebe, -2px -2px 4px #ffffff; transition: all 0.12s ease; transform: translate(-50%, -50%); z-index: 2; }
 	body.dark-theme .step { box-shadow: 2px 2px 4px rgba(0,0,0,0.5), -2px -2px 4px rgba(255,255,255,0.1); }
@@ -293,8 +286,12 @@
 		background-color: #000000; box-shadow: 0 0 0 1px rgba(255,255,255,0.15), 0 2px 6px rgba(0,0,0,0.6);
 	}
 
-	/* ===== CERCLE EXTÉRIEUR + CHIFFRES DE TEMPS ===== */
-	.beat-ring-svg { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 1; overflow: visible; }
+	.beat-ring-svg { 
+		position: absolute; top: 0; left: 0; 
+		pointer-events: none; 
+		z-index: 6;
+		overflow: visible; 
+	}
 	.beat-ring-circle {
 		fill: none;
 		stroke: var(--beat-ring-color);
@@ -303,8 +300,14 @@
 	}
 	.beat-tick {
 		stroke: var(--beat-ring-color);
+		stroke-width: 2;
+		opacity: 0.85;
+		transition: stroke 0.4s ease;
+	}
+	.beat-tick-minor {
+		stroke: var(--beat-ring-color);
 		stroke-width: 1.5;
-		opacity: 0.5;
+		opacity: 0.55;
 		transition: stroke 0.4s ease;
 	}
 	.beat-number {
@@ -319,23 +322,12 @@
 	body.dark-theme .beat-number { font-weight: 600; }
 
 	#loaded-file-name {
-		text-align: center;
-		font-size: 0.9rem;
-		font-weight: 600;
-		color: var(--font-color);
-		opacity: 0.7;
-		padding-top: 186px;
-		transition: opacity 0.3s ease;
-		min-height: 24px;
-		flex-shrink: 0;
-		letter-spacing: 0.5px;
+		text-align: center; font-size: 0.9rem; font-weight: 600; color: var(--font-color);
+		opacity: 0.7; padding-top: 186px; transition: opacity 0.3s ease;
+		min-height: 24px; flex-shrink: 0; letter-spacing: 0.5px;
 	}
-	#loaded-file-name:hover {
-		opacity: 1;
-	}
-	body.dark-theme #loaded-file-name {
-		opacity: 0.55;
-	}
+	#loaded-file-name:hover { opacity: 1; }
+	body.dark-theme #loaded-file-name { opacity: 0.55; }
 
 	.drop-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 99998; display: none; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
 	.drop-overlay.active { display: flex; }
@@ -404,7 +396,6 @@
 	.samples-btn svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 	.samples-status { font-size: 0.75rem; color: var(--font-color); opacity: 0.7; margin-top: 6px; font-style: italic; text-align: center; width: 100%; }
 
-	/* ===== CORRECTION MOBILE : dropdown "pistes" ===== */
 	@media (max-width: 600px) {
 		body { padding: 5px; }
 		.container { padding: 8px; }
@@ -443,7 +434,6 @@
 		.step.current { box-shadow: 2px 2px 4px #bebebe, -2px -2px 4px #ffffff !important; }
 		#loaded-file-name { font-size: 0.78rem; padding: 130px 0 2px 0; min-height: 18px; }
 		.beat-number { font-size: 12px; }
-		/* Mobile : on rapproche le cercle de l'animation et on réduit la marge externe */
 		#concentric-visualization { padding: 4px; }
 	}
 	</style>
@@ -654,7 +644,6 @@
 	</div>
 
 	<div class="tracks-dropdown" id="tracks-dropdown">
-		
 		<div id="tracks-config-choice" style="display: none;">
 			<div class="dropdown-header" style="justify-content: center; border: none;">
 				<span>choix de la configuration</span>
@@ -735,7 +724,6 @@
 			<div id="sequencers"></div>
 			<div class="dropdown-empty" id="tracksEmpty" style="display: none;">aucune piste — cliquez sur +</div>
 		</div>
-
 	</div>
 
 	<input type="file" id="folder-upload" webkitdirectory directory multiple hidden>
@@ -1063,7 +1051,6 @@
 
 		const ANGLE_OFFSET = 270;
 
-		// ===== SYNCHRONISATION AIGUILLE ↔ AUDIO =====
 		function syncPointsWithNeedle(rotationDuration, startTime) {
 			if (needleSyncRaf) cancelAnimationFrame(needleSyncRaf);
 			audioStartTime = startTime;
@@ -1142,22 +1129,15 @@
 			loadedFileNameDisplay.textContent = displayName;
 		}
 
-		// ===== DESSIN DU CERCLE EXTÉRIEUR + CHIFFRES DE TEMPS =====
-		// Le SVG est dimensionné pour contenir le cercle + les chiffres avec une marge suffisante.
-		// Il est positionné de manière à ce que son centre coïncide avec le centre de l'animation.
 		function drawBeatRing(stage, stageW, stageH, centerX, centerY, maxRadius, outerExtent) {
 			if (!showBeatRing) return;
 			const maxSteps = getMaxSteps();
 			if (maxSteps < 2) return;
 
 			const stepsPerBeat = 4;
-			const totalBeats = Math.max(1, Math.ceil(maxSteps / stepsPerBeat));
-			// Rayon du cercle : juste au-delà du plus grand anneau
-			const ringRadius = maxRadius + Math.max(22, stageW * 0.06);
-			// Rayon des chiffres : plus loin encore
-			const numberRadius = ringRadius + Math.max(18, stageW * 0.05);
+			const ringRadius = maxRadius + Math.max(14, stageW * 0.04);
+			const numberRadius = ringRadius + Math.max(22, stageW * 0.06);
 
-			// Le SVG couvre tout l'espace disponible (outerExtent de chaque côté du centre)
 			const svgSize = 2 * (outerExtent + 4);
 			const svgNS = "http://www.w3.org/2000/svg";
 			const svg = document.createElementNS(svgNS, "svg");
@@ -1174,7 +1154,6 @@
 			const cx = svgSize / 2;
 			const cy = svgSize / 2;
 
-			// Cercle extérieur
 			const circle = document.createElementNS(svgNS, "circle");
 			circle.setAttribute("cx", cx);
 			circle.setAttribute("cy", cy);
@@ -1182,33 +1161,34 @@
 			circle.setAttribute("class", "beat-ring-circle");
 			svg.appendChild(circle);
 
-			// Chiffres + petits traits pour chaque temps
-			for (let beat = 0; beat < totalBeats; beat++) {
-				const stepIdx = beat * stepsPerBeat;
-				const angle = (stepIdx / maxSteps) * 2 * Math.PI - Math.PI / 2;
+			for (let i = 0; i < maxSteps; i++) {
+				const isMajor = (i % stepsPerBeat === 0);
+				const angle = (i / maxSteps) * 2 * Math.PI - Math.PI / 2;
 				const cos = Math.cos(angle);
 				const sin = Math.sin(angle);
 
-				// Petit trait radial
-				const tickInner = ringRadius - 6;
-				const tickOuter = ringRadius + 6;
+				const tickLength = isMajor ? 10 : 5;
+				const tickInner = ringRadius;
+				const tickOuter = ringRadius + tickLength;
+				
 				const tick = document.createElementNS(svgNS, "line");
 				tick.setAttribute("x1", cx + cos * tickInner);
 				tick.setAttribute("y1", cy + sin * tickInner);
 				tick.setAttribute("x2", cx + cos * tickOuter);
 				tick.setAttribute("y2", cy + sin * tickOuter);
-				tick.setAttribute("class", "beat-tick");
+				tick.setAttribute("class", isMajor ? "beat-tick" : "beat-tick-minor");
 				svg.appendChild(tick);
 
-				// Chiffre
-				const tx = cx + cos * numberRadius;
-				const ty = cy + sin * numberRadius;
-				const text = document.createElementNS(svgNS, "text");
-				text.setAttribute("x", tx);
-				text.setAttribute("y", ty);
-				text.setAttribute("class", "beat-number");
-				text.textContent = (beat + 1).toString();
-				svg.appendChild(text);
+				if (isMajor) {
+					const tx = cx + cos * numberRadius;
+					const ty = cy + sin * numberRadius;
+					const text = document.createElementNS(svgNS, "text");
+					text.setAttribute("x", tx);
+					text.setAttribute("y", ty);
+					text.setAttribute("class", "beat-number");
+					text.textContent = (i / stepsPerBeat + 1).toString();
+					svg.appendChild(text);
+				}
 			}
 
 			stage.appendChild(svg);
@@ -1224,16 +1204,12 @@
 			const availH = rect.height || (window.innerHeight * 0.6);
 			const isDesktop = window.innerWidth > 600;
 
-			// Marge réservée au cercle extérieur et aux chiffres (proportionnelle à la taille)
-			// Sur mobile on réduit cette marge pour gagner de la place.
 			const ringSpaceRatio = isDesktop ? 0.20 : 0.16;
 			const numberSpaceRatio = isDesktop ? 0.10 : 0.09;
 
-			// Taille cible de la zone de dessin complète (cercle + chiffres)
 			let targetFull = isDesktop ? Math.min(460, availW, availH) : 310;
 			if (!targetFull || targetFull < 100) targetFull = Math.min(availW, availH) || 300;
 
-			// La zone interne (animation) est réduite pour laisser la place au cercle extérieur
 			const innerRatio = 1 - ringSpaceRatio - numberSpaceRatio;
 			const targetInner = targetFull * innerRatio;
 
@@ -1242,7 +1218,6 @@
 			const factor = targetInner / naturalInner;
 			baseRadius *= factor; radiusIncrement *= factor;
 
-			// Taille finale du stage interne (sans la marge du cercle)
 			const stageSize = targetInner;
 			concentricContainer.style.width = ''; concentricContainer.style.height = '';
 
@@ -1313,10 +1288,6 @@
 				}
 
 				if (showPolygons && activePoints.length >= 2) {
-					// Les polygones sont dessinés dans un SVG séparé en overlay avec z-index élevé
-					// pour garantir que tous les traits restent visibles, entièrement, au-dessus
-					// des cercles de step (qui sinon peuvent masquer les traits quand il y a
-					// beaucoup de pistes et que les anneaux se chevauchent).
 					const polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
 					const closedPoints = [...activePoints, activePoints[0]].join(" ");
 					polyline.setAttribute("points", closedPoints);
@@ -1326,29 +1297,21 @@
 					polyline.setAttribute("stroke-linecap", "round");
 					polyline.setAttribute("stroke-linejoin", "round");
 					polyline.style.opacity = "0.75";
-					// Pas de pointer-events pour ne pas gêner les interactions
 					polyline.style.pointerEvents = "none";
 					linesSvg.appendChild(polyline);
 				}
 			});
 
-			// Créer un SVG overlay pour les polygones, au-dessus des steps
-			// (on déplace le linesSvg existant en overlay avec z-index 5)
 			linesSvg.style.zIndex = "5";
 
 			const maxRadius = baseRadius + radiusIncrement * (n - 1);
 
-			// ===== CERCLE EXTÉRIEUR AVEC CHIFFRES DE TEMPS =====
-			// Calcul de l'extension maximale nécessaire pour que rien ne soit coupé :
-			// - les chiffres sont au rayon numberRadius autour du centre
-			// - on ajoute une marge pour la taille du texte
-			const ringRadius = maxRadius + Math.max(22, stageSize * 0.06);
-			const numberRadius = ringRadius + Math.max(18, stageSize * 0.05);
-			const textMargin = 12;
-			const outerExtent = numberRadius + textMargin;
+			const ringRadiusCalc = maxRadius + Math.max(14, stageSize * 0.04);
+			const numberRadiusCalc = ringRadiusCalc + Math.max(22, stageSize * 0.06);
+			const textMargin = 14;
+			const outerExtent = numberRadiusCalc + textMargin;
 			drawBeatRing(stage, stageSize, stageSize, centerX, centerY, maxRadius, outerExtent);
 
-			// Aiguille et base
 			const needle = document.createElement('div');
 			needle.className = 'needle';
 			needle.style.left = `${centerX}px`; needle.style.top = `${centerY}px`;
@@ -1372,17 +1335,12 @@
 		function fitTracksDropdownHeight() {
 			if (!tracksDropdown.classList.contains('open')) return;
 			
-			const btnRect = tracksBtn.getBoundingClientRect();
 			const viewportWidth = window.innerWidth;
-			const viewportHeight = window.innerHeight;
-			const spaceBelow = viewportHeight - btnRect.bottom - 10;
-			const spaceAbove = btnRect.top - 10;
 			const isDesktop = viewportWidth > 600;
 
 			requestAnimationFrame(() => {
 				const contentHeight = tracksDropdown.scrollHeight;
 				
-				// --- CONSERVEZ LA LOGIQUE DE LARGEUR (Desktop / Mobile) ---
 				if (isDesktop) {
 					tracksDropdown.style.width = '395px';
 				} else {
@@ -1400,7 +1358,6 @@
 				tracksDropdown.style.top = '70px';
 				tracksDropdown.style.bottom = 'auto';
 				
-				// Ajuste le scroll uniquement si le contenu dépasse les 550px fixés
 				tracksDropdown.style.overflowY = contentHeight > 550 ? 'auto' : 'hidden';
 				tracksDropdown.style.overflowX = 'hidden';
 			});
@@ -1798,7 +1755,7 @@
 					names = names.map(String).filter(n => n && !n.includes('..'));
 					if (names.length) return [...new Set(names)];
 				}
-			} catch (e) { /* pas de manifest : on tente la liste du serveur */ }
+			} catch (e) { }
 
 			try {
 				const res = await fetch('samples/', { cache: 'no-store' });
@@ -1822,7 +1779,7 @@
 					names = names.filter(n => n && (isAudioFile(n) || n.toLowerCase().endsWith('.js')));
 					if (names.length) return [...new Set(names)];
 				}
-			} catch (e) { /* liste indisponible : on tente les noms connus */ }
+			} catch (e) { }
 
 			const core = ['surdo', 'surdo1', 'surdo2', 'surdo3', 'caixa', 'tamborim', 'cincerro', 'agogo', 'chocalho', 'apito', 'claves', 'cuica'];
 			const candidates = [];
@@ -1847,7 +1804,7 @@
 					const key = normalizeInstrumentName(extractBaseName(name));
 					audioBuffers[key] = await ctx.decodeAudioData(ab.slice(0));
 					loaded++;
-				} catch (e) { /* fichier ignoré, la synthèse prend le relais */ }
+				} catch (e) { }
 			}
 			return loaded;
 		}
@@ -2029,9 +1986,7 @@
 		});
 
 		playPauseButton.addEventListener('click', () => { isPlaying ? stop() : play(); });
-		concentricContainer.addEventListener('click', () => { 
-			isPlaying ? stop() : play(); 
-		});
+		concentricContainer.addEventListener('click', () => { isPlaying ? stop() : play(); });
 
 		if (homeButton) {
 			homeButton.addEventListener('click', () => {
