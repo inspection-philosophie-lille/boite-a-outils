@@ -365,7 +365,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 4px;
-		font-size: 0.72rem;
+		font-size: 0.75rem;
 		font-weight: 600;
 		padding: 3px 8px;
 		border-radius: 6px;
@@ -382,6 +382,8 @@
 	.auto-detect-badge.show {
 		opacity: 1;
 		transform: translateY(0);
+		padding: 4px 8px;
+		margin: 5px;
 	}
 
 	.auto-detect-badge svg {
@@ -908,6 +910,21 @@
 	.contrast-warn { color: var(--warning); }
 	.contrast-bad { color: var(--danger); }
 
+	/* NOUVEAU : Conteneur pour aligner le label et le badge sur la même ligne */
+	.contrast-row {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-top: 4px;
+	}
+
+	.contrast-row label {
+		margin: 0 !important;
+		font-weight: 600;
+		color: var(--font-color);
+		font-size: 0.88em;
+	}
+
 	.file-input-wrapper {
 		position: relative;
 		overflow: hidden;
@@ -1139,7 +1156,7 @@
 
 		.color-and-ec {
 			display: grid;
-			grid-template-columns: 1fr 1fr;
+			grid-template-columns: 1fr 3.0fr;
 			grid-template-rows: auto auto auto;
 			column-gap: 8px;
 			row-gap: 4px;
@@ -1177,25 +1194,38 @@
 			height: 34px;
 		}
 
-		.color-and-ec > .input-group:last-child > select {
-			grid-column: 2;
-			grid-row: 2;
-			height: 34px;
-			padding: 0 8px;
-			font-size: 0.85rem;
-			border-radius: 8px;
-			box-sizing: border-box;
-			width: 100%;
+.color-and-ec > .input-group:last-child > select {
+    grid-column: 2;
+    grid-row: 2;
+    height: 34px;
+    padding: 0 4px;
+    font-size: 0.8rem;
+    border-radius: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+}
+
+		/* MODIFIÉ : Le conteneur s'étend maintenant sur les 2 colonnes pour avoir assez de largeur */
+		.color-and-ec > .input-group:first-child > .contrast-row {
+			grid-column: 1 / -1; /* Prend toute la largeur disponible (colonne 1 à 3) */
+			grid-row: 3;
+			margin-top: 12px;
+			white-space: nowrap; /* Force le contenu à rester sur une seule ligne */
 		}
 
-		.color-and-ec > .input-group:first-child > .contrast-badge {
-			grid-column: 1;
-			grid-row: 3;
-			font-size: 0.68rem;
-			padding: 2px 6px;
-			margin-top: 15px;
-			justify-self: start;
+		.color-and-ec > .input-group:first-child > .contrast-row .contrast-badge {
+			font-size: 0.75rem; /* Légèrement agrandi pour la lisibilité */
+			padding: 4px 8px;
+			margin-top: 0;
 			line-height: 1.2;
+		}
+
+		.color-and-ec > .input-group:first-child > .contrast-row label {
+			font-size: 0.75rem;
+			line-height: 1.2;
+			white-space: nowrap;
+			margin: 0;
 		}
 
 		.color-and-ec .color-item {
@@ -1435,7 +1465,7 @@
 								<span id="autoDetectLabel">Lien</span>
 							</span>
 						</label>
-						<input type="text" id="smartInput" placeholder="Collez ou tapez : URL, Wi-Fi, vCard, email..." value="https://example.com">
+						<input type="text" id="smartInput" placeholder="Collez ou tapez : URL, Wi-Fi, vCard, email..." value="https://exemple.com">
 					</div>
 
 					<div class="template-section active" id="tab-url"></div>
@@ -1508,16 +1538,20 @@
 									<span>Fond</span>
 								</div>
 							</div>
-							<div id="contrastStatus" class="contrast-badge contrast-ok">✓ Optimal</div>
+							
+							<div class="contrast-row">
+								<label>Ratio de contraste :</label>
+								<div id="contrastStatus" class="contrast-badge contrast-ok">✓ Optimal</div>
+							</div>
 						</div>
 
 						<div class="input-group" style="flex: 1; min-width: 120px;">
-							<label for="ecLevel">Correction :</label>
+							<label for="ecLevel">Robustesse :</label>
 							<select id="ecLevel">
-								<option value="L">Faible (7%)</option>
-								<option value="M" selected>Moyen (15%)</option>
-								<option value="Q">Quart (25%)</option>
-								<option value="H">Élevé (30%)</option>
+								<option value="L">Basique (lien simple, sans logo)</option>
+								<option value="M" selected>Équilibrée (recommandé)</option>
+								<option value="Q">Renforcée (usage en extérieur)</option>
+								<option value="H">Maximale (qr code avec un logo)</option>
 							</select>
 						</div>
 					</div>
@@ -2023,7 +2057,7 @@
 					}
 					case 'url':
 					default:
-						return document.getElementById('smartInput').value.trim() || 'https://example.com';
+						return document.getElementById('smartInput').value.trim() || 'https://exemple.com';
 				}
 			}
 
