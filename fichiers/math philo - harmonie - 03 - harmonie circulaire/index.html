@@ -1481,7 +1481,9 @@
 			await contexteAudio.resume();
 		}
 
-		const indexChromatique = ((midiNote - BASE_MIDI_NOTE) % 12 + 12) % 12;
+		// CORRECTION : On garde le nombre de demi-tons absolu pour le synthétiseur (ex: 12 pour l'octave)
+		// afin qu'il joue la bonne hauteur et non la même que la tonique de base.
+		const indexChromatique = midiNote - BASE_MIDI_NOTE;
 		const url = CHEMIN_AUDIO + midiNote + ".mp3";
 		const dureeUtilisee = duree !== undefined ? duree : obtenirDureeNote();
 		
@@ -1522,7 +1524,6 @@
 				const gain = contexteAudio.createGain();
 				const volumeCible = PEDALE_DOUCE.actif ? PEDALE_DOUCE.volume : 1.0;
 				
-				// Enveloppe simple
 				gain.gain.setValueAtTime(0.001, maintenant);
 				gain.gain.linearRampToValueAtTime(volumeCible, maintenant + 0.02);
 				gain.gain.setValueAtTime(volumeCible, maintenant + dureeFinale - 0.1);
@@ -1824,9 +1825,7 @@
 		const dureeNote = obtenirDureeNote();
 		
 		voletsObjets.forEach(function(v) {
-			// CORRECTION BUG : on exclut le voletOctave (qui n'a pas d'élément visuel)
-			// de la lecture automatique pour éviter la note fantôme
-			if (v.ouvert && v.element) {
+			if (v.ouvert && (v.element || v.degre === 13)) {
 				const delai = modeAccord ? 0 : compteur * 0.12;
 				const midiNote = BASE_MIDI_NOTE + indexTonique + v.decalage;
 				jouerNote(midiNote, delai, dureeNote);
@@ -1856,12 +1855,15 @@
 		if (typeFiltre === "quinte") degresAOuvrir = [1, 8];
 		if (typeFiltre === "maj7") degresAOuvrir = [1, 5, 8, 12];
 		if (typeFiltre === "dom7") degresAOuvrir = [1, 5, 8, 11];
+		if (typeFiltre === "gamme") degresAOuvrir = [1, 3, 5, 6, 8, 10, 12, 13];
 		
 		voletsObjets.forEach(function(v) {
-			if (v.element) {
+			if (v.element || v.degre === 13) {
 				v.ouvert = degresAOuvrir.includes(v.degre);
-				v.element.setAttribute("fill-opacity", v.ouvert ? "0" : "1");
-				if (v.mettreAJourArcs) v.mettreAJourArcs();
+				if (v.element) {
+					v.element.setAttribute("fill-opacity", v.ouvert ? "0" : "1");
+					if (v.mettreAJourArcs) v.mettreAJourArcs();
+				}
 			}
 		});
 		mettreAJourInterface(); 
@@ -1906,7 +1908,7 @@
 		const indexTonique = obtenirIndexTonique();
 		const degresOuverts = [];
 		voletsObjets.forEach(function(v) {
-			if (v.ouvert && v.element) degresOuverts.push(v.degre);
+			if (v.ouvert) degresOuverts.push(v.degre);
 		});
 		const estMajeur = degresOuverts.length === 3 && degresOuverts.includes(1) && degresOuverts.includes(5) && degresOuverts.includes(8);
 		document.getElementById("calque-accord").classList.toggle("visible", estMajeur);
