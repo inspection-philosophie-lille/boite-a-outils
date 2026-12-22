@@ -31,6 +31,7 @@
 		--accent-cyan: #00e5ff;
 		--accent-gold: #ffd700;
 		--accent-green: #4ade80;
+		--accent-violet: #a78bfa;
 		--shadow-light: #3c414b;
 		--shadow-dark: #1a1c22;
 		--bg-body: #2d3038;
@@ -860,6 +861,7 @@
 	button:active { box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); transform: translateY(1px); }
 	button.actif { box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); color: var(--accent-cyan); border: 1px solid rgba(0,229,255,0.2); }
 	button.btn-fibo.actif { color: var(--accent-cyan); text-shadow: 0 0 8px rgba(0,229,255,0.4); }
+	button.btn-pedale.actif { color: var(--accent-violet); border: 1px solid rgba(167,139,250,0.3); text-shadow: 0 0 8px rgba(167,139,250,0.4); }
 	button.btn-son { color: var(--accent-green); }
 	button.btn-son:hover { color: #86efac; }
 	button.btn-mode.actif { color: var(--accent-gold); border: 1px solid rgba(255,215,0,0.3); }
@@ -948,6 +950,10 @@
 		
 		.controles .ligne-2 {
 			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.controles .groupe-pedale-fibo {
+			grid-template-columns: repeat(2, 1fr) !important;
 		}
 
 		.controles > #btn-fibo {
@@ -1179,7 +1185,10 @@
 					<button type="button" id="btn-mode" class="btn-mode" onclick="basculerModeJeu()">arpège</button>
 				</div>
 
-				<button type="button" id="btn-fibo" class="btn-fibo" onclick="basculerFibonacci()">fibonacci</button>
+				<div class="groupe-boutons groupe-pedale-fibo">
+					<button type="button" id="btn-pedale" class="btn-pedale actif" onclick="basculerPedale()">pédale douce</button>
+					<button type="button" id="btn-fibo" class="btn-fibo" onclick="basculerFibonacci()">fibonacci</button>
+				</div>
 
 				<div class="groupe-boutons ligne-3">
 					<button type="button" onclick="appliquerFiltreVolets('majeur')">majeur</button>
@@ -1404,21 +1413,25 @@
 	const calqueFibo = document.getElementById("calque-fibo");
 
 	// --- CONFIGURATION AUDIO ---
-	// Chemin relatif vers le dossier contenant les MP3 (dossier sibling)
-	const CHEMIN_AUDIO = "../math philo - harmonie - 02 - harmonie lineaire/piano/";
-	
-	// NOTE : Selon votre demande, le premier fichier est 36.mp3. 
-	// En norme MIDI standard, 36 = Do2, tandis que le Do central (clé de sol) est 60.
-	// Si vos fichiers sont nommés 36.mp3, 37.mp3... mais contiennent bien le Do central, laissez 36.
-	// Sinon, si vos fichiers suivent strictement la norme MIDI (Do central = 60.mp3), changez cette valeur à 60.
+	const CHEMIN_AUDIO_BRUT = "../math philo - harmonie - 02 - harmonie linéaire/piano/";
 	const BASE_MIDI_NOTE = 36; 
 	
-	const memoireAudio = {}; // Cache pour les buffers audio chargés
+	const memoireAudio = {};
 	let contexteAudio = null;
 	let modeAccord = false;
 	const R_EXT = 254;
 	const R_INT = 170;
 	const R_FIBO = 152;
+
+	// --- CONFIGURATION PÉDALE DOUCE (activée par défaut) ---
+	const PEDALE_DOUCE = {
+		actif: true,
+		volume: 0.55,
+		attack: 0.08,
+		release: 0.6,
+		filtreFrequence: 2800,
+		filtreQ: 0.7
+	};
 
 	const notesFixes = [
 		{ nom: "do", altNom: null, alteration: false },
@@ -1449,7 +1462,6 @@
 		return 261.63 * Math.pow(2, indexChromatique / 12);
 	}
 
-	// Nouvelle fonction de lecture audio avec fallback
 	async function jouerNote(midiNote, delai, duree) {
 		if (!contexteAudio) {
 			const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1460,13 +1472,12 @@
 		}
 
 		const indexChromatique = ((midiNote - BASE_MIDI_NOTE) % 12 + 12) % 12;
-		const url = `${CHEMIN_AUDIO}${midiNote}.mp3`;
+		const url = encodeURI(CHEMIN_AUDIO_BRUT + midiNote + ".mp3");
 		
 		try {
-			// Tenter de charger le fichier MP3 s'il n'est pas déjà en cache
 			if (!memoireAudio.hasOwnProperty(url)) {
 				const response = await fetch(url);
-				if (!response.ok) throw new Error("Fichier non trouvé");
+				if (!response.ok) throw new Error("Fichier non trouvé (HTTP " + response.status + ")");
 				const arrayBuffer = await response.arrayBuffer();
 				memoireAudio[url] = await contexteAudio.decodeAudioData(arrayBuffer);
 			}
@@ -1477,28 +1488,41 @@
 				const source = contexteAudio.createBufferSource();
 				source.buffer = buffer;
 				
-				const gain = contexteAudio.createGain();
 				const dureeReelle = Math.min(duree || 1.3, buffer.duration);
 				
-				// Enveloppe pour éviter les clics et respecter la durée
-				gain.gain.setValueAtTime(0.001, maintenant);
-				gain.gain.linearRampToValueAtTime(1.0, maintenant + 0.02);
-				if (dureeReelle > 0.1) {
-					gain.gain.setValueAtTime(1.0, maintenant + dureeReelle - 0.05);
-					gain.gain.exponentialRampToValueAtTime(0.001, maintenant + dureeReelle);
+				let noeudSortie = source;
+				
+				if (PEDALE_DOUCE.actif) {
+					const filtre = contexteAudio.createBiquadFilter();
+					filtre.type = "lowpass";
+					filtre.frequency.setValueAtTime(PEDALE_DOUCE.filtreFrequence, maintenant);
+					filtre.Q.setValueAtTime(PEDALE_DOUCE.filtreQ, maintenant);
+					source.connect(filtre);
+					noeudSortie = filtre;
 				}
+				
+				const gain = contexteAudio.createGain();
+				const volumeCible = PEDALE_DOUCE.actif ? PEDALE_DOUCE.volume : 1.0;
+				const attack = PEDALE_DOUCE.actif ? PEDALE_DOUCE.attack : 0.02;
+				const release = PEDALE_DOUCE.actif ? PEDALE_DOUCE.release : 0.05;
+				
+				gain.gain.setValueAtTime(0.001, maintenant);
+				gain.gain.exponentialRampToValueAtTime(volumeCible, maintenant + attack);
+				
+				const debutRelease = maintenant + Math.max(0.1, dureeReelle - release);
+				gain.gain.setValueAtTime(volumeCible, debutRelease);
+				gain.gain.exponentialRampToValueAtTime(0.001, maintenant + dureeReelle);
 
-				source.connect(gain);
+				noeudSortie.connect(gain);
 				gain.connect(contexteAudio.destination);
 				source.start(maintenant);
-				return; // Succès, on sort de la fonction
+				return;
 			}
 		} catch (e) {
-			console.warn(`Lecture MP3 échouée pour ${url}, utilisation du synthétiseur de secours.`, e);
-			memoireAudio[url] = null; // Marquer comme échec pour ne pas réessayer inutilement
+			console.warn(`Échec lecture MP3 pour : ${url}. Bascule sur synthétiseur.`, e);
+			memoireAudio[url] = null;
 		}
 
-		// FALLBACK : Synthétiseur original (si le MP3 est introuvable ou en erreur)
 		const maintenant = contexteAudio.currentTime + (delai || 0);
 		const frequence = obtenirFrequenceIndex(indexChromatique);
 		const osc1 = contexteAudio.createOscillator();
@@ -1510,10 +1534,31 @@
 		const gainHarmonique = contexteAudio.createGain();
 		gainHarmonique.gain.setValueAtTime(0.18, maintenant);
 		const volumeMax = modeAccord ? 0.14 : 0.22;
+		
+		const volumeFinal = PEDALE_DOUCE.actif ? volumeMax * PEDALE_DOUCE.volume : volumeMax;
+		const attack = PEDALE_DOUCE.actif ? PEDALE_DOUCE.attack : 0.03;
+		
 		gain.gain.setValueAtTime(0.001, maintenant);
-		gain.gain.exponentialRampToValueAtTime(volumeMax, maintenant + 0.03);
+		gain.gain.exponentialRampToValueAtTime(volumeFinal, maintenant + attack);
 		gain.gain.exponentialRampToValueAtTime(0.0001, maintenant + (duree || 1.3));
-		osc1.connect(gain); osc2.connect(gainHarmonique); gainHarmonique.connect(gain); gain.connect(contexteAudio.destination);
+		
+		if (PEDALE_DOUCE.actif) {
+			const filtre = contexteAudio.createBiquadFilter();
+			filtre.type = "lowpass";
+			filtre.frequency.setValueAtTime(PEDALE_DOUCE.filtreFrequence, maintenant);
+			filtre.Q.setValueAtTime(PEDALE_DOUCE.filtreQ, maintenant);
+			osc1.connect(gain); 
+			osc2.connect(gainHarmonique); 
+			gainHarmonique.connect(gain); 
+			gain.connect(filtre);
+			filtre.connect(contexteAudio.destination);
+		} else {
+			osc1.connect(gain); 
+			osc2.connect(gainHarmonique); 
+			gainHarmonique.connect(gain); 
+			gain.connect(contexteAudio.destination);
+		}
+		
 		osc1.start(maintenant); osc2.start(maintenant);
 		osc1.stop(maintenant + (duree || 1.3)); osc2.stop(maintenant + (duree || 1.3));
 	}
@@ -1768,6 +1813,12 @@
 		const btnMode = document.getElementById("btn-mode");
 		btnMode.classList.toggle("actif", modeAccord);
 		btnMode.textContent = modeAccord ? "accord" : "arpège";
+	}
+
+	function basculerPedale() {
+		PEDALE_DOUCE.actif = !PEDALE_DOUCE.actif;
+		const btnPedale = document.getElementById("btn-pedale");
+		btnPedale.classList.toggle("actif", PEDALE_DOUCE.actif);
 	}
 
 	function appliquerFiltreVolets(typeFiltre) {
