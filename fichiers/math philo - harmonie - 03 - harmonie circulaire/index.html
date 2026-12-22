@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+<title>harmonie circulaire</title>
+<link rel="icon" href="../../src/favicon.ico" />
+<style>
+	:root {
+		--page-bg: #2d3038;
+		--chassis-bg: #24262d;
+		--panel-bg: #32363f;
+		--border-color: #3c414b;
+		--text-primary: #e0e5ec;
+		--text-muted: #8b92a5;
+		--accent-blue: #00e5ff;
+		--red-felt: #ffd700;
+		--input-bg: #272b33;
+
+		--bg: var(--page-bg);
+		--btn: #32363f;
+		--font-color: var(--text-primary);
+		--shadow-out: 6px 6px 12px #1a1c22, -6px -6px 12px #3c414b;
+		--shadow-in: inset 4px 4px 8px #1a1c22, inset -4px -4px 8px #3c414b;
+		--tooltip-bg: #32363f;
+		--tooltip-color: #e0e5ec;
+		--title-color: #ff4444;
+		--badge-bg: #ff4444;
+		--badge-color: #ffffff;
+		
+		--accent-cyan: #00e5ff;
+		--accent-gold: #ffd700;
+		--accent-green: #4ade80;
+		--accent-violet: #a78bfa;
+		--shadow-light: #3c414b;
+		--shadow-dark: #1a1c22;
+		--bg-body: #2d3038;
+		--bg-surface: #32363f;
+		--bg-recessed: #24262d;
+		
+		--disk-bg: #2d3038;
+		--disk-case: #32363f;
+		--disk-recessed: #24262d;
+		--disk-border: #3c414b;
+		--disk-text-primary: #e0e5ec;
+		--disk-text-secondary: #8b92a5;
+		--disk-shadow-dark: rgba(26,28,34,0.8);
+		--disk-shadow-light: rgba(60,65,75,0.6);
+	}
+
+	body.light-mode {
+		--page-bg: #e5e7eb;
+		--chassis-bg: #f8fafc;
+		--panel-bg: #f1f5f9;
+		--border-color: #cbd5e1;
+		--text-primary: #1a1a1a;
+		--text-muted: #64748b;
+		--accent-blue: #0284c7;
+		--red-felt: #b91c1c;
+		--input-bg: #ffffff;
+
+		--bg: var(--page-bg);
+		--btn: #e2e8f0;
+		--font-color: var(--text-primary);
+		--shadow-out: 0.3rem 0.3rem 0.6rem rgba(0, 0, 0, 0.12), -0.3rem -0.3rem 0.6rem rgba(255, 255, 255, 0.9);
+		--shadow-in: inset 0.2rem 0.2rem 0.4rem rgba(0, 0, 0, 0.12), inset -0.2rem -0.2rem 0.4rem rgba(255, 255, 255, 0.9);
+		--tooltip-bg: #ffffff;
+		--tooltip-color: #1a1a1a;
+		--title-color: #ff4444;
+		--badge-bg: #ff4444;
+		--badge-color: #ffffff;
+		
+		--bg-body: #e5e7eb;
+		--bg-surface: #f1f5f9;
+		--bg-recessed: #cbd5e1;
+		--shadow-light: #ffffff;
+		--shadow-dark: #cbd5e1;
+		
+		--disk-bg: #d1d5db;
+		--disk-case: #cbd5e1;
+		--disk-recessed: #b8c0cc;
+		--disk-border: #9ca3af;
+		--disk-text-primary: #1a1a1a;
+		--disk-text-secondary: #4b5563;
+		--disk-shadow-dark: rgba(0,0,0,0.25);
+		--disk-shadow-light: rgba(255,255,255,0.9);
+	}
+
+	body.colorblind-mode {
+		--red-felt: #f97316;
+		--accent-gold: #f97316;
+		--accent-cyan: #ff4444 !important;
+		--accent-green: #f97316 !important;
+		--title-color: #ff4444;
+		--badge-bg: #ff4444;
+	}
+
+	body.colorblind-mode .txt-degre.fibo-actif {
+		fill: #ff4444 !important;
+		text-shadow: 0 0 8px rgba(255, 68, 68, 0.4) !important;
+	}
+	body.colorblind-mode #chemin-fibo {
+		filter: drop-shadow(0 0 5px rgba(255, 68, 68, 0.6)) !important;
+		stroke: #ff4444 !important;
+	}
+	body.colorblind-mode #calque-fibo circle {
+		fill: #ff4444 !important;
+	}
+	body.colorblind-mode button.btn-son {
+		color: #f97316 !important;
+	}
+	body.colorblind-mode button.btn-son:hover {
+		color: #fb923c !important;
+	}
+
+	* {
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+		font-family: 'Segoe UI', Georgia, 'Times New Roman', serif;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	body {
+		background: var(--bg-body);
+		color: var(--text-primary);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		min-height: 100vh;
+		transition: background-color 0.25s, color 0.25s;
+	}
+
+	body:not(.light-mode) {
+		background: radial-gradient(circle at 50% 0%, #3c414b, var(--bg-body) 60%);
+	}
+
+	body.menu-open > *:not(.slide-menu):not(.submenu):not(.menu-overlay):not(.toaster):not(.save-indicator),
+	body.submenu-open > *:not(.slide-menu):not(.submenu):not(.menu-overlay):not(.toaster):not(.save-indicator) {
+		filter: blur(4px);
+		pointer-events: none;
+		transition: filter 0.3s ease;
+		user-select: none;
+	}
+
+	body.menu-open .slide-menu,
+	body.menu-open .submenu,
+	body.menu-open .menu-overlay,
+	body.submenu-open .slide-menu,
+	body.submenu-open .submenu,
+	body.submenu-open .menu-overlay {
+		filter: none !important;
+		pointer-events: auto !important;
+	}
+
+	body.no-animations,
+	body.no-animations *,
+	body.no-animations *::before,
+	body.no-animations *::after {
+		transition: none !important;
+		animation: none !important;
+	}
+
+	.toolbar-wrapper {
+		position: fixed;
+		top: 10px;
+		left: 0;
+		right: 0;
+		width: 100vw;
+		max-width: none;
+		z-index: 10;
+		margin-bottom: 0;
+		padding: 0 10px;
+		pointer-events: none;
+	}
+
+	.toolbar-wrapper > * {
+		pointer-events: auto;
+	}
+
+	.toolbar {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 8px 15px;
+		background: transparent;
+		height: 76px;
+		border-radius: 12px 12px 0 0;
+		position: relative;
+		gap: 16px;
+	}
+
+	.toolbar-left, .toolbar-right {
+		display: flex;
+		align-items: center;
+		gap: 18px;
+		flex: none;
+	}
+
+	.toolbar-left { justify-content: flex-start; }
+	.toolbar-right { justify-content: flex-end; }
+
+	.toolbar-center {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		flex: 1 1 auto;
+		min-width: 0;
+		margin: 0 24px;
+		pointer-events: none;
+		text-align: center;
+	}
+
+	.toolbar-title {
+		color: var(--title-color);
+		font-size: clamp(1.4rem, 4vw, 1.8rem);
+		font-weight: bold;
+		white-space: nowrap;
+		line-height: 1.2;
+		text-transform: lowercase;
+		margin: 0;
+		max-width: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.toolbar-subtitle {
+		color: var(--text-muted);
+		font-size: clamp(0.8rem, 2vw, 1rem);
+		line-height: 1.2;
+		padding-top: 4px;
+	}
+
+	.toolbar-mobile {
+		display: none;
+		flex-direction: column;
+		align-items: center;
+		width: 100%;
+		padding: 4px 12px 2px;
+		background: transparent;
+		border-radius: 12px 12px 0 0;
+	}
+
+	.mobile-buttons {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: 100%;
+		gap: 6px;
+		padding: 0 4px;
+	}
+
+	.mobile-title-wrapper {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 100%;
+		margin-top: 4px;
+	}
+
+	.mobile-title {
+		color: var(--title-color);
+		font-size: clamp(1rem, 3.5vw, 1.3rem);
+		font-weight: bold;
+		text-align: center;
+		line-height: 1.2;
+		margin-top: 2px;
+		text-transform: lowercase;
+	}
+
+	.btn {
+		width: 52px;
+		height: 52px;
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		position: relative;
+		background: var(--btn);
+		color: var(--font-color);
+		box-shadow: var(--shadow-out);
+		transition: all 0.2s ease;
+		border: 1px solid var(--border-color);
+		cursor: pointer;
+	}
+
+	.btn:hover {
+		box-shadow: var(--shadow-in);
+		transform: translateY(-2px);
+		color: var(--text-primary);
+	}
+
+	.btn:active {
+		transform: scale(0.95);
+	}
+
+	.btn svg {
+		width: 24px;
+		height: 24px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		flex-shrink: 0;
+		transition: transform 0.3s ease;
+	}
+
+	.btn::after {
+		content: attr(data-title);
+		position: absolute;
+		top: 100%;
+		left: 50%;
+		transform: translateX(-50%);
+		margin-top: 0.5rem;
+		background-color: var(--tooltip-bg);
+		color: var(--tooltip-color);
+		padding: 0.3rem 0.6rem;
+		border-radius: 5px;
+		font-size: 0.8rem;
+		white-space: nowrap;
+		opacity: 0;
+		pointer-events: none;
+		z-index: 10;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+		border: 1px solid var(--border-color);
+	}
+
+	.btn:hover::after {
+		opacity: 1;
+	}
+
+	.btn-home .icon-wrapper {
+		width: 52px;
+		height: 52px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transform-style: preserve-3d;
+	}
+
+	.btn-home:hover .icon-wrapper {
+		animation: spin360 2s infinite linear;
+	}
+
+	.btn-reload:hover svg {
+		animation: rotate 1s linear;
+	}
+
+	.btn-fullscreen .fullscreen-icon {
+		transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+	}
+
+	.btn-fullscreen:not(.fullscreen-active):hover .fullscreen-icon {
+		transform: scale(1.3);
+	}
+
+	.btn-fullscreen.fullscreen-active .fullscreen-exit-icon {
+		transform-origin: center;
+		transition: transform 0.3s ease;
+	}
+
+	.btn-fullscreen.fullscreen-active:hover .fullscreen-exit-icon {
+		transform: scale(0.7);
+	}
+
+	.btn-menu .menu-icon {
+		width: 22px;
+		height: 18px;
+		transition: transform 0.3s ease;
+		stroke: currentColor;
+	}
+
+	.btn-menu:hover .menu-icon {
+		transform: rotate(90deg);
+	}
+
+	@keyframes rotate {
+		from { transform: rotate(0deg); }
+		to { transform: rotate(360deg); }
+	}
+
+	@keyframes spin360 {
+		0% { transform: rotateY(0deg); }
+		100% { transform: rotateY(360deg); }
+	}
+
+	.menu-overlay {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background: rgba(0, 0, 0, 0.5);
+		z-index: 1000;
+		opacity: 0;
+		visibility: hidden;
+		transition: all 0.3s ease;
+	}
+
+	.menu-overlay.open {
+		opacity: 1;
+		visibility: visible;
+	}
+
+	.slide-menu {
+		position: fixed;
+		top: 0;
+		right: -300px;
+		width: 280px;
+		height: 100vh;
+		background-color: var(--page-bg);
+		z-index: 1001;
+		padding: 20px;
+		display: flex;
+		flex-direction: column;
+		border-radius: 20px 0 0 20px;
+		box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+		transition: right 0.3s ease;
+		overflow-y: auto;
+		border-left: 1px solid var(--border-color);
+	}
+
+	.slide-menu.open { right: 0; }
+
+	.menu-header {
+		display: flex;
+		justify-content: flex-end;
+		margin-bottom: 1rem;
+	}
+
+	.menu-close, .submenu-close {
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--btn);
+		box-shadow: var(--shadow-out);
+		border: 1px solid var(--border-color);
+		color: var(--font-color);
+		cursor: pointer;
+		transition: all 0.2s ease;
+	}
+
+	.menu-close:hover, .submenu-close:hover {
+		box-shadow: var(--shadow-in);
+		transform: translateY(-2px);
+	}
+
+	.menu-close svg, .submenu-close svg {
+		width: 18px;
+		height: 18px;
+		stroke: currentColor;
+		transition: transform 0.3s ease;
+	}
+
+	.menu-close:hover svg, .submenu-close:hover svg {
+		animation: rotate 1s linear;
+	}
+
+	.menu-item {
+		display: flex;
+		align-items: center;
+		padding: 0px 20px;
+		font-size: 14px;
+		border-radius: 8px;
+		margin-bottom: 17px;
+		width: 100%;
+		min-height: 42px;
+		border: 1px solid var(--border-color);
+		background: var(--btn);
+		color: var(--font-color);
+		box-shadow: var(--shadow-out);
+		cursor: pointer;
+		transition: all 0.2s ease;
+	}
+
+	.menu-item:hover {
+		background: rgba(128, 128, 128, 0.1);
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-in);
+	}
+
+	.menu-item svg {
+		width: 24px;
+		height: 24px;
+		margin-right: 16px;
+		stroke: currentColor;
+		stroke-width: 2;
+		fill: none;
+		flex-shrink: 0;
+		transition: transform 0.3s ease;
+	}
+
+	.menu-item:hover svg {
+		animation: rotate 1s linear;
+	}
+
+	.menu-item .item-label {
+		flex: 1;
+		text-align: left;
+		display: flex;
+		align-items: center;
+		height: 100%;
+	}
+
+	.submenu {
+		position: fixed;
+		top: 0;
+		right: -340px;
+		width: 280px;
+		height: 100%;
+		background: var(--page-bg);
+		z-index: 10010;
+		box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+		border-radius: 20px 0 0 20px;
+		padding: 2rem 1.5rem;
+		overflow-y: auto;
+		transition: right 0.5s ease;
+		border-left: 1px solid var(--border-color);
+	}
+
+	.submenu.active { right: 0; }
+
+	.submenu-title {
+		font-size: 1.4rem;
+		font-weight: bold;
+		color: var(--title-color);
+		margin: 0.5rem 0 1.5rem 0;
+		text-align: center;
+		text-transform: lowercase;
+	}
+
+	.settings-compact {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		background: rgba(128, 128, 128, 0.05);
+		padding: 0.75rem;
+		border-radius: 12px;
+		margin-bottom: 0.75rem;
+		border: 1px solid var(--border-color);
+	}
+
+	.settings-compact p {
+		margin: 0;
+		line-height: 1.5;
+		font-size: 13px;
+	}
+
+	.submenu-icon {
+		width: 24px;
+		height: 24px;
+		flex-shrink: 0;
+		color: var(--font-color);
+		stroke: currentColor;
+		stroke-width: 2;
+		fill: none;
+		transition: transform 0.3s ease;
+		display: inline-block;
+		vertical-align: middle;
+		margin-right: 8px;
+	}
+
+	.submenu-icon:hover {
+		animation: rotate 1s linear;
+	}
+
+	.about-item {
+		display: flex;
+		align-items: flex-start;
+		gap: 12px;
+		padding: 2px 0;
+		margin-left: 0px;
+		width: 100%;
+		box-sizing: border-box;
+	}
+
+	.about-icon {
+		width: 22px;
+		height: 22px;
+		flex-shrink: 0;
+		color: var(--font-color);
+		stroke: currentColor;
+		stroke-width: 2;
+		fill: none;
+		transition: transform 0.3s ease;
+		margin-top: 1px;
+	}
+
+	.about-item:hover .about-icon {
+		animation: rotate 1s linear;
+	}
+
+	.about-text {
+		flex: 1;
+		min-width: 0;
+		text-align: left;
+		color: var(--font-color);
+		font-size: 13px;
+		line-height: 1.4;
+		word-break: break-word;
+	}
+
+	.about-text a {
+		color: var(--font-color);
+		text-decoration: none;
+	}
+
+	.about-text a:hover {
+		text-decoration: underline;
+	}
+
+	.toggle-container {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		min-height: 28px;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0 8px;
+	}
+
+	.toggle-label {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-size: 0.9rem;
+		white-space: nowrap;
+		cursor: pointer;
+		color: var(--font-color);
+	}
+
+	.theme-switch {
+		position: relative;
+		display: inline-block;
+		width: 40px;
+		height: 20px;
+		flex-shrink: 0;
+	}
+
+	.theme-switch input { opacity: 0; width: 0; height: 0; }
+
+	.theme-switch .slider {
+		position: absolute;
+		cursor: pointer;
+		inset: 0;
+		background: #4b5563;
+		border-radius: 20px;
+		transition: .3s;
+	}
+
+	.theme-switch .slider:before {
+		content: "";
+		position: absolute;
+		width: 16px;
+		height: 16px;
+		left: 2px;
+		top: 2px;
+		background: #fff;
+		border-radius: 50%;
+		transition: .3s;
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+	}
+
+	.theme-switch input:checked + .slider { background: var(--accent-blue); }
+	.theme-switch input:checked + .slider:before { transform: translateX(20px); }
+
+	.shortcuts-table {
+		width: 100%;
+		border-collapse: separate;
+		border-spacing: 0.2rem 0.2rem;
+		font-size: 0.85rem;
+	}
+
+	.shortcuts-table td {
+		padding: 3px 3px;
+	}
+
+	.shortcuts-table .key-combo {
+		white-space: nowrap;
+	}
+
+	kbd {
+		display: inline-block;
+		padding: 4px 8px;
+		font-family: monospace;
+		font-size: 0.9em;
+		font-weight: bold;
+		background-color: var(--btn);
+		color: var(--font-color);
+		border-radius: 6px;
+		border: 1px solid var(--border-color);
+		box-shadow: var(--shadow-out);
+		min-width: 20px;
+		text-align: center;
+	}
+
+	.toaster {
+		position: fixed;
+		top: 20px;
+		left: 50%;
+		transform: translateX(-50%) translateY(-100px);
+		background: var(--panel-bg);
+		color: var(--text-primary);
+		padding: 16px 28px;
+		border-radius: 12px;
+		font-size: 1rem;
+		font-weight: bold;
+		z-index: 99999;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+		transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+		opacity: 0;
+		pointer-events: none;
+		text-align: center;
+		max-width: 90%;
+		min-width: 200px;
+		border: 1px solid var(--border-color);
+	}
+
+	.toaster.show {
+		transform: translateX(-50%) translateY(0);
+		opacity: 1;
+	}
+
+	.toaster.info { background: var(--accent-blue); color: #111317; }
+	.toaster.error { background: var(--red-felt); color: white; }
+
+	.save-indicator {
+		position: fixed;
+		bottom: 20px;
+		right: 20px;
+		background: var(--accent-blue);
+		color: #111317;
+		padding: 8px 16px;
+		border-radius: 20px;
+		font-size: 0.85rem;
+		font-weight: bold;
+		opacity: 0;
+		transform: translateY(20px);
+		pointer-events: none;
+		z-index: 10001;
+		box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+		transition: opacity 0.3s, transform 0.3s;
+	}
+
+	.save-indicator.show {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	.main-content {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		height: 100vh;
+		padding-top: 80px;
+		margin-top: -40px;
+		box-sizing: border-box;
+		gap: 24px;
+	}
+
+	@media (min-width: 900px) {
+		.main-content {
+			flex-direction: row;
+			justify-content: center;
+			align-items: center;
+			gap: 40px;
+			padding: 30px;
+			height: 100vh;
+			padding-top: 90px;
+			margin-top: -45px;
+		}
+		.colonne-controles { order: 1; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+		.boite-disque { order: 2; }
+		.controles {
+			margin-top: 0 !important; flex-direction: column; max-width: 240px !important; width: 240px;
+			padding: 0 !important; gap: 10px !important; background: transparent !important; box-shadow: none !important;
+		}
+		.controles button { width: 100%; text-align: left; padding: 11px 14px !important; font-size: 12.5px !important; }
+		.groupe-boutons { width: 100% !important; }
+		.groupe-boutons button { flex: 1; text-align: center !important; padding: 10px 0 !important; }
+	}
+
+	@media (max-width: 899px) {
+		.colonne-controles { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+	}
+
+	.boite-disque {
+		width: 92vw;
+		max-width: 520px;
+		aspect-ratio: 1 / 1;
+		background: transparent;
+		box-shadow: none;
+		border-radius: 30px;
+		padding: 30px;
+		box-sizing: border-box;
+		transform: translateY(30px);
+	}
+
+	svg { width: 100%; height: 100%; display: block; touch-action: none; border-radius: 24px; overflow: visible; }
+
+	.disk-bg { fill: var(--disk-bg); }
+	.disk-case { fill: var(--disk-case); stroke: var(--disk-border); stroke-width: 1; }
+	.disk-recessed { fill: var(--disk-recessed); }
+	.disk-border { stroke: var(--disk-border); }
+	.disk-text-secondary { fill: var(--disk-text-secondary); }
+	.disk-diagonal { stroke: var(--disk-text-secondary); stroke-width: 1.5; opacity: 0.7; }
+
+	.txt-note {
+		font-family: 'Segoe UI', Georgia, serif;
+		font-size: 26px; font-weight: 600; fill: var(--disk-text-primary);
+		text-anchor: middle; dominant-baseline: central; pointer-events: none; transition: fill 0.3s ease;
+	}
+	.txt-note.alteration { font-size: 22px; font-weight: 700; fill: var(--disk-text-secondary); }
+	.txt-degre {
+		font-family: 'Segoe UI', Georgia, serif;
+		font-size: 18px; fill: var(--disk-text-secondary);
+		text-anchor: middle; dominant-baseline: central; pointer-events: none; transition: all 0.3s ease;
+	}
+	.txt-degre.fibo-actif { fill: var(--accent-cyan); font-weight: bold; font-size: 21px; text-shadow: 0 0 8px rgba(0,229,255,0.4); }
+	.txt-degre.accord-actif { fill: var(--accent-gold); font-weight: bold; font-size: 21px; text-shadow: 0 0 8px rgba(255,215,0,0.4); }
+	.txt-couronne { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 500; fill: var(--disk-text-secondary); dominant-baseline: central; letter-spacing: 1px; }
+
+	.volet-fenetre { cursor: pointer; transition: fill-opacity 0.3s ease; }
+
+	#calque-accord { opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+	#calque-accord.visible { opacity: 1; }
+	#triangle-accord { filter: drop-shadow(0 0 6px rgba(255,215,0,0.3)); }
+
+	#calque-fibo { opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
+	#calque-fibo.visible { opacity: 1; }
+	#chemin-fibo { filter: drop-shadow(0 0 5px rgba(0,229,255,0.6)); }
+
+	.controles {
+		margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+		max-width: 700px; padding: 10px; 
+		background: transparent;
+		box-shadow: none;
+	}
+	.groupe-boutons {
+		display: inline-flex; gap: 0; background: var(--bg-body); border-radius: 12px; padding: 4px;
+	}
+	.groupe-boutons button { margin: 0; border-radius: 0; box-shadow: 3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light); }
+	.groupe-boutons button:first-child { border-radius: 9px 0 0 9px; }
+	.groupe-boutons button:last-child { border-radius: 0 9px 9px 0; }
+
+	button {
+		padding: 10px 16px; font-size: 12.5px; font-weight: 600; font-family: 'Segoe UI', Arial, sans-serif;
+		background: var(--bg-body); color: var(--text-primary); border: 1px solid rgba(255,255,255,0.05);
+		border-radius: 12px; cursor: pointer; transition: all 0.2s ease; letter-spacing: 0.4px;
+		box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+		display: flex; align-items: center; justify-content: center;
+	}
+	button:hover { color: var(--text-primary); box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light); transform: translateY(-1px); }
+	button:active { box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); transform: translateY(1px); }
+	button.actif { box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); color: var(--accent-cyan); border: 1px solid rgba(0,229,255,0.2); }
+	button.btn-fibo.actif { color: var(--accent-cyan); text-shadow: 0 0 8px rgba(0,229,255,0.4); }
+	button.btn-pedale.actif { color: var(--accent-violet); border: 1px solid rgba(167,139,250,0.3); text-shadow: 0 0 8px rgba(167,139,250,0.4); }
+	button.btn-son { color: var(--accent-green); }
+	button.btn-son:hover { color: #86efac; }
+	button.btn-mode.actif { color: var(--accent-gold); border: 1px solid rgba(255,215,0,0.3); }
+
+	.btn-icon { height: 38px; }
+	.btn-icon svg { width: 22px; height: 22px; }
+
+	#cache-rotatif { filter: drop-shadow(8px 8px 16px var(--disk-shadow-dark)) drop-shadow(-8px -8px 16px var(--disk-shadow-light)); }
+	#cache-rotatif:active { cursor: grabbing; filter: drop-shadow(4px 4px 8px var(--disk-shadow-dark)) drop-shadow(-4px -4px 8px var(--disk-shadow-light)); }
+
+	@media (max-width: 768px) {
+		.toolbar { display: none !important; }
+		.toolbar-mobile { display: flex !important; }
+		
+		.toolbar-mobile .btn { width: 38px; height: 38px; }
+		.toolbar-mobile .btn svg { width: 18px; height: 18px; }
+		.btn-home .icon-wrapper { width: 38px; height: 38px; }
+
+		.main-content {
+			height: 100vh;
+			height: 100dvh;
+			padding-top: 80px;
+			margin-top: 0;
+			gap: 2px;
+			justify-content: flex-start;
+			overflow: hidden;
+		}
+
+		.boite-disque {
+			width: 85vw;
+			max-width: 420px;
+			aspect-ratio: 1 / 1;
+			background: transparent;
+			box-shadow: none;
+			border-radius: 20px;
+			padding: 5px;
+			box-sizing: border-box;
+			transform: translateY(0);
+			flex-shrink: 1;
+		}
+
+		.colonne-controles {
+			width: 100%;
+			padding: 0 8px 8px 8px;
+			gap: 4px;
+		}
+
+		.controles {
+			display: flex;
+			flex-direction: column;
+			gap: 4px;
+			width: 100%;
+			max-width: 400px;
+			margin-top: 0;
+			padding: 0;
+		}
+
+		.controles .groupe-boutons {
+			display: grid !important;
+			gap: 4px !important;
+			background: transparent !important;
+			box-shadow: none !important;
+			padding: 0 !important;
+			width: 100%;
+		}
+
+		.controles .groupe-boutons button {
+			margin: 0;
+			border-radius: 8px;
+			height: 32px;
+			font-size: 10px;
+			padding: 0 4px;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
+		.controles .ligne-4 {
+			grid-template-columns: repeat(4, 1fr);
+			margin-top: 10px;
+		}
+		
+		.controles .ligne-3 {
+			grid-template-columns: repeat(3, 1fr);
+		}
+		
+		.controles .ligne-2 {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.controles .groupe-pedale-fibo {
+			grid-template-columns: repeat(2, 1fr) !important;
+		}
+
+		.controles > #btn-fibo {
+			height: 32px !important;
+			width: 100%;
+			font-size: 10px !important;
+			box-shadow: 2px 2px 4px var(--shadow-dark), -2px -2px 4px var(--shadow-light);
+		}
+
+		.controles .ligne-4 .btn-icon {
+			height: 32px !important;
+			width: 100%;
+			padding: 0 !important;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+		.controles .ligne-4 .btn-icon svg {
+			width: 16px;
+			height: 16px;
+		}
+
+		.toaster {
+			top: 60px;
+		}
+	}
+
+	@media (max-width: 400px) {
+		.toolbar-mobile .btn { width: 34px; height: 34px; }
+		.toolbar-mobile .btn svg { width: 16px; height: 16px; }
+		.btn-home .icon-wrapper { width: 34px; height: 34px; }
+		.mobile-title { font-size: 0.85rem; }
+		
+		.boite-disque {
+			width: 90vw;
+			max-width: 360px;
+		}
+		
+		.controles .groupe-boutons button,
+		.controles > #btn-fibo {
+			height: 30px !important;
+			font-size: 9px !important;
+		}
+		.controles .ligne-4 .btn-icon svg {
+			width: 14px;
+			height: 14px;
+		}
+	}
+</style>
+</head>
+<body class="light-mode">
+
+	<div id="toaster" class="toaster"></div>
+	<div id="saveIndicator" class="save-indicator">✓ paramètre sauvegardé</div>
+
+	<div class="toolbar-wrapper">
+		<div class="toolbar toolbar-desktop" id="toolbarDesktop">
+			<div class="toolbar-left">
+				<button class="btn btn-home" id="homeBtnDesktop" data-title="accueil (H)">
+					<div class="icon-wrapper">
+						<svg viewBox="0 0 24 24">
+							<polyline points="19,10 12,5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+							<polyline points="8,8 5,10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+							<polyline points="19,11 19,19 5,19 5,11" stroke="currentColor" stroke-width="2" stroke-join="round" stroke-linecap="round"/>
+						</svg>
+					</div>
+				</button>
+				<button class="btn btn-reload" id="reloadButton" data-title="réinitialiser (R)">
+					<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<polyline points="23 4 23 10 17 10"/>
+						<polyline points="1 20 1 14 7 14"/>
+						<path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+					</svg>
+				</button>
+			</div>
+			<div class="toolbar-center">
+				<div class="toolbar-title" id="desktopTitle">harmonie circulaire</div>
+				<div class="toolbar-subtitle" id="desktopSubtitle">de pythagore à fibonacci</div>
+			</div>
+			<div class="toolbar-right">
+				<button class="btn btn-fullscreen" id="fullscreenButton" data-title="plein écran (P)">
+					<svg class="fullscreen-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt">
+						<line x1="4" y1="5" x2="10" y2="5"/>
+						<line x1="5" y1="6" x2="5" y2="10"/>
+						<line x1="14" y1="5" x2="20" y2="5"/>
+						<line x1="19" y1="6" x2="19" y2="10"/>
+						<line x1="5" y1="14" x2="5" y2="20"/>
+						<line x1="6" y1="19" x2="10" y2="19"/>
+						<line x1="14" y1="19" x2="20" y2="19"/>
+						<line x1="19" y1="14" x2="19" y2="18"/>
+					</svg>
+				</button>
+				<button class="btn btn-menu" id="menuButton" data-title="menu (M)">
+					<svg class="menu-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+						<line x1="1" y1="4" x2="19" y2="4"/>
+						<line x1="1" y1="10" x2="19" y2="10"/>
+						<line x1="1" y1="16" x2="19" y2="16"/>
+					</svg>
+				</button>
+			</div>
+		</div>
+
+		<div class="toolbar-mobile" id="toolbarMobile">
+			<div class="mobile-buttons">
+				<button class="btn btn-home" id="homeBtnMobile" data-title="accueil">
+					<div class="icon-wrapper">
+						<svg viewBox="0 0 24 24">
+							<polyline points="19,10 12,5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+							<polyline points="8,8 5,10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+							<polyline points="19,11 19,19 5,19 5,11" stroke="currentColor" stroke-width="2" stroke-join="round" stroke-linecap="round"/>
+						</svg>
+					</div>
+				</button>
+				<button class="btn btn-reload" id="reloadButtonMobile" data-title="réinitialiser">
+					<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<polyline points="23 4 23 10 17 10"/>
+						<polyline points="1 20 1 14 7 14"/>
+						<path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+					</svg>
+				</button>
+				<button class="btn btn-fullscreen" id="fullscreenButtonMobile" data-title="plein écran">
+					<svg class="fullscreen-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt">
+						<line x1="4" y1="5" x2="10" y2="5"/>
+						<line x1="5" y1="6" x2="5" y2="10"/>
+						<line x1="14" y1="5" x2="20" y2="5"/>
+						<line x1="19" y1="6" x2="19" y2="10"/>
+						<line x1="5" y1="14" x2="5" y2="20"/>
+						<line x1="6" y1="19" x2="10" y2="19"/>
+						<line x1="14" y1="19" x2="20" y2="19"/>
+						<line x1="19" y1="14" x2="19" y2="18"/>
+					</svg>
+				</button>
+				<button class="btn btn-menu" id="menuButtonMobile" data-title="menu">
+					<svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+						<line x1="3" y1="6" x2="21" y2="6"/>
+						<line x1="3" y1="12" x2="21" y2="12"/>
+						<line x1="3" y1="18" x2="21" y2="18"/>
+					</svg>
+				</button>
+			</div>
+			<div class="mobile-title-wrapper">
+				<div class="mobile-title" id="mobileTitle">harmonie circulaire</div>
+			</div>
+		</div>
+	</div>
+
+	<main id="content" class="main-content" role="main">
+		<div class="boite-disque">
+			<svg viewBox="0 0 600 600" id="mon-svg">
+			<defs>
+				<path id="arc-haut" d="M 300,28.5 A 271.5,271.5 0 1,1 299.9,28.5" />
+				<path id="arc-bas" d="M 28.5,300 A 271.5,271.5 0 0,0 571.5,300" />
+				<g id="fenetre-ergots">
+				<path d="M 234.3,54.7 A 254,254 0 0,1 365.7,54.7 L 344.0,135.8 A 170,170 0 0,0 256.0,135.8 Z" />
+				</g>
+				<mask id="masque-fenetres">
+					<rect x="0" y="0" width="600" height="600" fill="white" />
+					<use href="#fenetre-ergots" fill="black" transform="rotate(0 300 300)" />
+					<use href="#fenetre-ergots" fill="black" transform="rotate(30 300 300)" />
+					<use href="#fenetre-ergots" fill="black" transform="rotate(60 300 300)" />
+					<use href="#fenetre-ergots" fill="black" transform="rotate(90 300 300)" />
+					<use href="#fenetre-ergots" fill="black" transform="rotate(120 300 300)" />
+					<use href="#fenetre-ergots" fill="black" transform="rotate(150 300 300)" />
+					<use href="#fenetre-ergots" fill="black" transform="rotate(180 300 300)" />
+					<use href="#fenetre-ergots" fill="black" transform="rotate(210 300 300)" />
+					<use href="#fenetre-ergots" fill="black" transform="rotate(240 300 300)" />
+					<use href="#fenetre-ergots" fill="black" transform="rotate(270 300 300)" />
+					<use href="#fenetre-ergots" fill="black" transform="rotate(300 300 300)" />
+					<use href="#fenetre-ergots" fill="black" transform="rotate(330 300 300)" />
+				</mask>
+			</defs>
+
+			<g id="disque-notes-fixes"></g>
+
+			<g id="cache-rotatif" style="cursor: grab;">
+				<circle cx="300" cy="300" r="295" class="disk-bg" mask="url(#masque-fenetres)" />
+				<g id="groupe-volets"></g>
+
+				<g pointer-events="none">
+				<g transform="rotate(-15 300 300)">
+					<text class="txt-couronne"><textPath href="#arc-haut" startOffset="4.17%" text-anchor="middle">tonique</textPath></text>
+					<text class="txt-couronne"><textPath href="#arc-haut" startOffset="20.83%" text-anchor="middle">seconde</textPath></text>
+					<text class="txt-couronne"><textPath href="#arc-haut" startOffset="37.5%" text-anchor="middle">tierce</textPath></text>
+					<text class="txt-couronne"><textPath href="#arc-haut" startOffset="45.83%" text-anchor="middle">quarte</textPath></text>
+					<text class="txt-couronne"><textPath href="#arc-haut" startOffset="62.5%" text-anchor="middle">quinte</textPath></text>
+					<text class="txt-couronne"><textPath href="#arc-haut" startOffset="79.17%" text-anchor="middle">sixte</textPath></text>
+					<text class="txt-couronne"><textPath href="#arc-haut" startOffset="95.83%" text-anchor="middle">septième</textPath></text>
+				</g>
+				</g>
+
+				<circle cx="300" cy="300" r="170" class="disk-bg" />
+				<circle cx="300" cy="300" r="134" class="disk-bg" />
+				<g id="groupe-degres" pointer-events="none"></g>
+				<g id="calque-fibo"></g>
+
+				<g id="calque-accord">
+				<polygon id="triangle-accord" points="300,187 398,356 244,398" fill="rgba(255,215,0,0.05)" stroke="#ffd700" stroke-width="2" stroke-dasharray="5,3" />
+				<circle cx="300" cy="187" r="15" fill="none" stroke="#ffd700" stroke-width="2" />
+				<circle id="cercle-tierce" cx="398" cy="356" r="15" fill="none" stroke="#ffd700" stroke-width="2" />
+				<circle cx="244" cy="398" r="15" fill="none" stroke="#ffd700" stroke-width="2" />
+				</g>
+			</g>
+
+			<g pointer-events="none">
+				<circle cx="300" cy="300" r="92" class="disk-case" />
+				<circle cx="300" cy="300" r="85" class="disk-recessed" />
+				<circle cx="300" cy="300" r="46" class="disk-case" />
+				<text id="texte-phi" x="300" y="300" text-anchor="middle" dominant-baseline="central" class="disk-text-secondary" font-family="'Segoe UI', Georgia, serif" font-size="12" font-weight="bold" opacity="0">Φ = 1,618</text>
+			</g>
+			</svg>
+		</div>
+
+		<div class="colonne-controles">
+			<div class="controles">
+				<div class="groupe-boutons ligne-4">
+					<button type="button" class="btn-icon" onclick="deplacer(-30)" aria-label="Moins un demi-ton">
+						<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+							<path d="M 54 20 L 50 20 A 30 30 0 0 0 50 80 L 65 80" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+							<polyline points="54,70 65,80 54,90" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+						</svg>
+					</button>
+					<button type="button" class="btn-icon" onclick="deplacer(30)" aria-label="Plus un demi-ton">
+						<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+							<path d="M 46 20 L 50 20 A 30 30 0 0 1 50 80 L 35 80" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+							<polyline points="46,70 35,80 46,90" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+						</svg>
+					</button>
+					<button type="button" class="btn-son" onclick="jouerNotesVisibles()">écouter</button>
+					<button type="button" id="btn-mode" class="btn-mode" onclick="basculerModeJeu()">arpège</button>
+				</div>
+
+				<div class="groupe-boutons groupe-pedale-fibo">
+					<button type="button" id="btn-pedale" class="btn-pedale actif" onclick="basculerPedale()">pédale douce</button>
+					<button type="button" id="btn-fibo" class="btn-fibo" onclick="basculerFibonacci()">fibonacci</button>
+				</div>
+
+				<div class="groupe-boutons ligne-3">
+					<button type="button" onclick="appliquerFiltreVolets('majeur')">majeur</button>
+					<button type="button" onclick="appliquerFiltreVolets('mineur')">mineur</button>
+					<button type="button" onclick="appliquerFiltreVolets('dim')">diminué</button>
+				</div>
+
+				<div class="groupe-boutons ligne-3">
+					<button type="button" onclick="appliquerFiltreVolets('quinte')">quinte</button>
+					<button type="button" onclick="appliquerFiltreVolets('maj7')">7e maj</button>
+					<button type="button" onclick="appliquerFiltreVolets('dom7')">7e dom.</button>
+				</div>
+
+				<div class="groupe-boutons ligne-2">
+					<button type="button" onclick="appliquerFiltreVolets('gamme')">gamme</button>
+					<button type="button" onclick="remettreAZero()">do</button>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<div class="menu-overlay" id="menuOverlay"></div>
+	
+	<div class="slide-menu" id="slideMenu">
+		<div class="menu-header">
+			<button class="menu-close" id="menuClose">
+				<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+			</button>
+		</div>
+		<div class="menu-content">
+			<button class="menu-item" id="openInstructionsSub">
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<circle cx="12" cy="12" r="10"></circle>
+					<line x1="12" y1="16" x2="12" y2="12"></line>
+					<line x1="12" y1="8" x2="12.01" y2="8"></line>
+				</svg>
+				<span class="item-label">présentation</span>
+			</button>
+			<button class="menu-item" id="openSettingsSub">
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<circle cx="12" cy="12" r="3"></circle>
+					<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+				</svg>
+				<span class="item-label">paramètres</span>
+			</button>
+			<button class="menu-item" id="openShortcutsSub">
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<rect x="2" y="4" width="20" height="16" rx="2"></rect>
+					<line x1="6" y1="8" x2="10" y2="8"></line>
+					<line x1="14" y1="8" x2="18" y2="8"></line>
+					<line x1="6" y1="12" x2="10" y2="12"></line>
+					<line x1="14" y1="12" x2="18" y2="12"></line>
+					<line x1="6" y1="16" x2="10" y2="16"></line>
+					<line x1="14" y1="16" x2="18" y2="16"></line>
+				</svg>
+				<span class="item-label">raccourcis</span>
+			</button>
+			<button class="menu-item" id="resetButton">
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<polyline points="23 4 23 10 17 10"/>
+					<polyline points="1 20 1 14 7 14"/>
+					<path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+				</svg>
+				<span class="item-label">réinitialiser</span>
+			</button>
+			<button class="menu-item" id="openAboutSub">
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<circle cx="12" cy="12" r="10"></circle>
+					<path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+					<line x1="12" y1="17" x2="12.01" y2="17"></line>
+				</svg>
+				<span class="item-label">à propos</span>
+			</button>
+		</div>
+	</div>
+
+	<div class="submenu" id="submenuInstructions">
+		<div class="menu-header">
+			<button class="submenu-close" data-submenu="presentation">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+			</button>
+		</div>
+		<div class="submenu-title">présentation</div>
+		<div class="settings-compact">
+			<p>
+				<svg class="submenu-icon" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:40px;height:24px;">
+					<line x1="1" y1="12" x2="12" y2="12"/>
+					<polyline points="8,9 12,12 8,15"/>
+					<circle cx="28" cy="12" r="10"/>
+					<circle cx="28" cy="12" r="6"/>
+					<circle cx="28" cy="12" r="2"/>
+				</svg>
+				<strong>objectif : </strong>explorer les relations harmoniques et les cycles à travers une représentation circulaire interactive
+			</p>
+			<p style="margin-top: 1rem;">
+				Cette approche visuelle met en lumière les cycles pythagoriciens et la présence de la suite de Fibonacci dans l'harmonie musicale
+			</p>
+			<p style="margin-top: 1rem;">
+				Pour approfondir cette connexion, nous vous invitons à découvrir les travaux de <strong>Sylvain Lalonde</strong> qui explore notamment le nombre d'or et son décryptage dans l'harmonie musicale :<br>
+				<a href="https://harmoniedesspheres.com/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: underline;">harmoniedesspheres.com</a>
+			</p>
+		</div>
+	</div>
+
+	<div class="submenu" id="submenuSettings">
+		<div class="menu-header">
+			<button class="submenu-close" data-submenu="settings">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+			</button>
+		</div>
+		<div class="submenu-title">paramètres</div>
+		<div class="settings-compact">
+			<div class="toggle-container">
+				<span class="toggle-label">
+					<svg class="submenu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+					</svg>
+					mode clair
+				</span>
+				<label class="theme-switch"><input type="checkbox" id="themeToggleMenu"><span class="slider"></span></label>
+			</div>
+			<div class="toggle-container">
+				<span class="toggle-label">
+					<svg class="submenu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<circle cx="13.5" cy="6.5" r="0.5" fill="currentColor"/>
+						<circle cx="17.5" cy="10.5" r="0.5" fill="currentColor"/>
+						<circle cx="8.5" cy="7.5" r="0.5" fill="currentColor"/>
+						<circle cx="6.5" cy="12.5" r="0.5" fill="currentColor"/>
+						<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+					</svg>
+					mode daltonien
+				</span>
+				<label class="theme-switch"><input type="checkbox" id="colorblind-toggle"><span class="slider"></span></label>
+			</div>
+			<div class="toggle-container">
+				<span class="toggle-label">
+					<svg class="submenu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<polygon points="5 3 19 12 5 21 5 3"></polygon>
+					</svg>
+					animations
+				</span>
+				<label class="theme-switch"><input type="checkbox" id="animationsToggle" checked><span class="slider"></span></label>
+			</div>
+		</div>
+	</div>
+
+	<div class="submenu" id="submenuShortcuts">
+		<div class="menu-header">
+			<button class="submenu-close" data-submenu="shortcuts">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+			</button>
+		</div>
+		<div class="submenu-title">raccourcis</div>
+		<div class="settings-compact">
+			<table class="shortcuts-table">
+				<tr><td class="key-combo"><kbd>←</kbd> <kbd>→</kbd></td><td>tourner le disque (gauche / droite)</td></tr>
+				<tr><td class="key-combo"><kbd>M</kbd></td><td>ouvrir / fermer le menu</td></tr>
+				<tr><td class="key-combo"><kbd>P</kbd></td><td>plein écran</td></tr>
+				<tr><td class="key-combo"><kbd>H</kbd></td><td>accueil</td></tr>
+				<tr><td class="key-combo"><kbd>R</kbd></td><td>réinitialiser (en do)</td></tr>
+				<tr><td class="key-combo"><kbd>Espace</kbd></td><td>écouter</td></tr>
+				<tr><td class="key-combo"><kbd>Échap</kbd></td><td>fermer (menus, sous-menus...)</td></tr>
+			</table>
+		</div>
+	</div>
+
+	<div class="submenu" id="submenuAbout">
+		<div class="menu-header">
+			<button class="submenu-close" data-submenu="about">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+			</button>
+		</div>
+		<div class="submenu-title">à propos</div>
+		<div class="settings-compact">
+			<div class="about-item">
+				<svg class="submenu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+					<circle cx="12" cy="7" r="4"/>
+				</svg>
+				<div class="about-text">
+					<p>application développée<br>par Daniel Boulagnon</p>
+				</div>
+			</div>
+			<div class="about-item">
+				<svg class="submenu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+					<polyline points="22,6 12,13 2,6"/>
+				</svg>
+				<div class="about-text">
+					<p><a href="mailto:daniel.boulagnon@ac-lille.fr?subject=Question%20sur%20la%20boîte%20à%20outils">daniel.boulagnon@ac-lille.fr</a></p>
+				</div>
+			</div>
+			<div class="about-item">
+				<svg class="submenu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<circle cx="12" cy="12" r="10" />
+					<path d="M14.5 9a3.5 3.5 0 1 0 0 6" />
+				</svg>
+				<div class="about-text">
+					<p>exploitation pédagogique</p>
+					<p>et non commerciale</p>
+				</div>
+			</div>
+			<div class="about-item">
+				<svg class="submenu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+					<line x1="7" y1="7" x2="7.01" y2="7"/>
+				</svg>
+				<div class="about-text">
+					<p>version 2026</p>
+				</div>
+			</div>	
+		</div>
+	</div>
+
+<script>
+	const svg = document.getElementById("mon-svg");
+	const ns = svg.namespaceURI;
+	const disqueNotesFixes = document.getElementById("disque-notes-fixes");
+	const cacheRotatif = document.getElementById("cache-rotatif");
+	const groupeVolets = document.getElementById("groupe-volets");
+	const groupeDegres = document.getElementById("groupe-degres");
+	const calqueFibo = document.getElementById("calque-fibo");
+
+	// --- CONFIGURATION AUDIO ---
+	const CHEMIN_AUDIO = "../math philo - harmonie - 02 - harmonie lineaire/piano/";
+	const BASE_MIDI_NOTE = 36; 
+	
+	const memoireAudio = {};
+	let contexteAudio = null;
+	let modeAccord = false;
+	const R_EXT = 254;
+	const R_INT = 170;
+	const R_FIBO = 152;
+
+	// --- CONFIGURATION PÉDALE DOUCE ---
+	const PEDALE_DOUCE = {
+		actif: true,
+		volume: 0.5,
+		attack: 0.05,
+		release: 0.3,
+		filtreFrequence: 2200,
+		filtreQ: 0.8,
+		highpassFrequence: 80,
+		highpassQ: 0.7
+	};
+
+	// Durées selon l'état de la pédale
+	const DUREE_PEDALE_DOUCE = 0.6;
+	const DUREE_SANS_PEDALE = 1.0;
+
+	function obtenirDureeNote() {
+		return PEDALE_DOUCE.actif ? DUREE_PEDALE_DOUCE : DUREE_SANS_PEDALE;
+	}
+
+	const notesFixes = [
+		{ nom: "do", altNom: null, alteration: false },
+		{ nom: "do", altNom: "ré", dièse: true, bémol: true, alteration: true },
+		{ nom: "ré", altNom: null, alteration: false },
+		{ nom: "ré", altNom: "mi", dièse: true, bémol: true, alteration: true },
+		{ nom: "mi", altNom: null, alteration: false },
+		{ nom: "fa", altNom: null, alteration: false },
+		{ nom: "fa", altNom: "sol", dièse: true, bémol: true, alteration: true },
+		{ nom: "sol", altNom: null, alteration: false },
+		{ nom: "sol", altNom: "la", dièse: true, bémol: true, alteration: true },
+		{ nom: "la", altNom: null, alteration: false },
+		{ nom: "la", altNom: "si", dièse: true, bémol: true, alteration: true },
+		{ nom: "si", altNom: null, alteration: false }
+	];
+
+	const degresGamme = [1, 3, 5, 6, 8, 10, 12, 13];
+	const suiteFibonacci = [1, 2, 3, 5, 8];
+	const elementsDegres = [];
+	const voletsObjets = [];
+
+	function coordonneesPolaire(rayon, angleDeg) {
+		const rad = angleDeg * Math.PI / 180;
+		return { x: 300 + rayon * Math.sin(rad), y: 300 - rayon * Math.cos(rad) };
+	}
+
+	function obtenirFrequenceIndex(indexChromatique) {
+		return 261.63 * Math.pow(2, indexChromatique / 12);
+	}
+
+	async function jouerNote(midiNote, delai, duree) {
+		if (!contexteAudio) {
+			const AudioCtx = window.AudioContext || window.webkitAudioContext;
+			contexteAudio = new AudioCtx();
+		}
+		if (contexteAudio.state === "suspended") {
+			await contexteAudio.resume();
+		}
+
+		const indexChromatique = ((midiNote - BASE_MIDI_NOTE) % 12 + 12) % 12;
+		const url = CHEMIN_AUDIO + midiNote + ".mp3";
+		const dureeUtilisee = duree !== undefined ? duree : obtenirDureeNote();
+		
+		try {
+			if (!memoireAudio.hasOwnProperty(url)) {
+				const response = await fetch(url);
+				if (!response.ok) throw new Error("Fichier non trouvé");
+				const arrayBuffer = await response.arrayBuffer();
+				memoireAudio[url] = await contexteAudio.decodeAudioData(arrayBuffer);
+			}
+
+			const buffer = memoireAudio[url];
+			if (buffer) {
+				const maintenant = contexteAudio.currentTime + (delai || 0);
+				const source = contexteAudio.createBufferSource();
+				source.buffer = buffer;
+				
+				const dureeFinale = Math.min(dureeUtilisee, buffer.duration);
+				
+				let noeudSortie = source;
+				
+				if (PEDALE_DOUCE.actif) {
+					const highpass = contexteAudio.createBiquadFilter();
+					highpass.type = "highpass";
+					highpass.frequency.setValueAtTime(PEDALE_DOUCE.highpassFrequence, maintenant);
+					highpass.Q.setValueAtTime(PEDALE_DOUCE.highpassQ, maintenant);
+					source.connect(highpass);
+					
+					const lowpass = contexteAudio.createBiquadFilter();
+					lowpass.type = "lowpass";
+					lowpass.frequency.setValueAtTime(PEDALE_DOUCE.filtreFrequence, maintenant);
+					lowpass.Q.setValueAtTime(PEDALE_DOUCE.filtreQ, maintenant);
+					highpass.connect(lowpass);
+					
+					noeudSortie = lowpass;
+				}
+				
+				const gain = contexteAudio.createGain();
+				const volumeCible = PEDALE_DOUCE.actif ? PEDALE_DOUCE.volume : 1.0;
+				
+				// Enveloppe simple
+				gain.gain.setValueAtTime(0.001, maintenant);
+				gain.gain.linearRampToValueAtTime(volumeCible, maintenant + 0.02);
+				gain.gain.setValueAtTime(volumeCible, maintenant + dureeFinale - 0.1);
+				gain.gain.linearRampToValueAtTime(0.001, maintenant + dureeFinale);
+
+				noeudSortie.connect(gain);
+				gain.connect(contexteAudio.destination);
+				source.start(maintenant, 0, dureeFinale);
+				return;
+			}
+		} catch (e) {
+			console.warn(`Échec lecture MP3 : ${url}`, e);
+			memoireAudio[url] = null;
+		}
+
+		// FALLBACK SYNTHÉTISEUR
+		const maintenant = contexteAudio.currentTime + (delai || 0);
+		const frequence = obtenirFrequenceIndex(indexChromatique);
+		const osc1 = contexteAudio.createOscillator();
+		const osc2 = contexteAudio.createOscillator();
+		const gain = contexteAudio.createGain();
+		osc1.type = "triangle"; osc2.type = "sine";
+		osc1.frequency.setValueAtTime(frequence, maintenant);
+		osc2.frequency.setValueAtTime(frequence * 2, maintenant);
+		const gainHarmonique = contexteAudio.createGain();
+		gainHarmonique.gain.setValueAtTime(0.18, maintenant);
+		const volumeMax = modeAccord ? 0.14 : 0.22;
+		
+		const volumeFinal = PEDALE_DOUCE.actif ? volumeMax * PEDALE_DOUCE.volume : volumeMax;
+		
+		gain.gain.setValueAtTime(0.001, maintenant);
+		gain.gain.exponentialRampToValueAtTime(volumeFinal, maintenant + 0.03);
+		gain.gain.exponentialRampToValueAtTime(0.0001, maintenant + dureeUtilisee);
+		
+		if (PEDALE_DOUCE.actif) {
+			const highpass = contexteAudio.createBiquadFilter();
+			highpass.type = "highpass";
+			highpass.frequency.setValueAtTime(PEDALE_DOUCE.highpassFrequence, maintenant);
+			highpass.Q.setValueAtTime(PEDALE_DOUCE.highpassQ, maintenant);
+			
+			const lowpass = contexteAudio.createBiquadFilter();
+			lowpass.type = "lowpass";
+			lowpass.frequency.setValueAtTime(PEDALE_DOUCE.filtreFrequence, maintenant);
+			lowpass.Q.setValueAtTime(PEDALE_DOUCE.filtreQ, maintenant);
+			
+			osc1.connect(gain); 
+			osc2.connect(gainHarmonique); 
+			gainHarmonique.connect(gain); 
+			gain.connect(highpass);
+			highpass.connect(lowpass);
+			lowpass.connect(contexteAudio.destination);
+		} else {
+			osc1.connect(gain); 
+			osc2.connect(gainHarmonique); 
+			gainHarmonique.connect(gain); 
+			gain.connect(contexteAudio.destination);
+		}
+		
+		osc1.start(maintenant); osc2.start(maintenant);
+		osc1.stop(maintenant + dureeUtilisee); osc2.stop(maintenant + dureeUtilisee);
+	}
+
+	for (let i = 0; i < 12; i++) {
+		const angle = i * 30;
+		const noteData = notesFixes.at(i);
+		const secteurFixe = document.createElementNS(ns, "g");
+		secteurFixe.setAttribute("transform", "rotate(" + angle + " 300 300)");
+
+		const fondCase = document.createElementNS(ns, "path");
+		fondCase.setAttribute("d", "M 234.2,54.7 A 254,254 0 0,1 365.8,54.7 L 344.0,135.8 A 170,170 0 0,0 256.0,135.8 Z");
+		fondCase.setAttribute("class", "disk-case");
+		secteurFixe.appendChild(fondCase);
+
+		if (noteData.alteration) {
+			const texteGauche = document.createElementNS(ns, "text");
+			texteGauche.setAttribute("x", "272"); texteGauche.setAttribute("y", "87");
+			texteGauche.setAttribute("class", "txt-note alteration"); texteGauche.textContent = noteData.nom;
+			secteurFixe.appendChild(texteGauche);
+
+			const texteDroite = document.createElementNS(ns, "text");
+			texteDroite.setAttribute("x", "328"); texteDroite.setAttribute("y", "87");
+			texteDroite.setAttribute("class", "txt-note alteration"); texteDroite.textContent = noteData.altNom;
+			secteurFixe.appendChild(texteDroite);
+
+			const texteDièse = document.createElementNS(ns, "text");
+			texteDièse.setAttribute("x", "300"); texteDièse.setAttribute("y", "70");
+			texteDièse.setAttribute("class", "txt-note alteration"); texteDièse.setAttribute("font-size", "20"); texteDièse.textContent = "♯";
+			secteurFixe.appendChild(texteDièse);
+
+			const texteBémol = document.createElementNS(ns, "text");
+			texteBémol.setAttribute("x", "300"); texteBémol.setAttribute("y", "104");
+			texteBémol.setAttribute("class", "txt-note alteration"); texteBémol.setAttribute("font-size", "20"); texteBémol.textContent = "♭";
+			secteurFixe.appendChild(texteBémol);
+
+			const traitDiagonal = document.createElementNS(ns, "line");
+			traitDiagonal.setAttribute("x1", "282"); traitDiagonal.setAttribute("y1", "102");
+			traitDiagonal.setAttribute("x2", "318"); traitDiagonal.setAttribute("y2", "72");
+			traitDiagonal.setAttribute("class", "disk-diagonal");
+			secteurFixe.appendChild(traitDiagonal);
+		} else {
+			const texteNote = document.createElementNS(ns, "text");
+			texteNote.setAttribute("x", "300"); texteNote.setAttribute("y", "87");
+			texteNote.setAttribute("class", "txt-note"); texteNote.textContent = noteData.nom;
+			secteurFixe.appendChild(texteNote);
+		}
+		disqueNotesFixes.appendChild(secteurFixe);
+
+		const blocDegre = document.createElementNS(ns, "g");
+		blocDegre.setAttribute("transform", "rotate(" + angle + " 300 300)");
+		const chiffre = document.createElementNS(ns, "text");
+		chiffre.setAttribute("x", "300"); chiffre.setAttribute("y", "187");
+		chiffre.setAttribute("class", "txt-degre"); chiffre.setAttribute("data-num", i + 1);
+		chiffre.textContent = (i + 1).toString();
+		blocDegre.appendChild(chiffre);
+		groupeDegres.appendChild(blocDegre);
+		elementsDegres.push(chiffre);
+	}
+
+	for (let i = 0; i < 12; i++) {
+		const degre = i + 1;
+		const decalageDemiTons = i;
+		const angleVolet = decalageDemiTons * 30;
+		const groupeVolet = document.createElementNS(ns, "g");
+		groupeVolet.setAttribute("class", "groupe-volet");
+
+		const angleGauche = angleVolet - 15;
+		const angleDroit = angleVolet + 15;
+		const extGauche = coordonneesPolaire(R_EXT, angleGauche);
+		const extDroit = coordonneesPolaire(R_EXT, angleDroit);
+		const intDroit = coordonneesPolaire(R_INT, angleDroit);
+		const intGauche = coordonneesPolaire(R_INT, angleGauche);
+
+		const pathComplet = document.createElementNS(ns, "path");
+		pathComplet.setAttribute("d", `M ${extGauche.x.toFixed(1)},${extGauche.y.toFixed(1)} A ${R_EXT},${R_EXT} 0 0,1 ${extDroit.x.toFixed(1)},${extDroit.y.toFixed(1)} L ${intDroit.x.toFixed(1)},${intDroit.y.toFixed(1)} A ${R_INT},${R_INT} 0 0,0 ${intGauche.x.toFixed(1)},${intGauche.y.toFixed(1)} Z`);
+		pathComplet.setAttribute("class", "volet-fenetre disk-bg");
+		
+		const estOuvertParDefaut = degresGamme.includes(degre);
+		pathComplet.setAttribute("fill-opacity", estOuvertParDefaut ? "0" : "1");
+		pathComplet.setAttribute("stroke", "var(--disk-bg)");
+		pathComplet.setAttribute("stroke-width", "0.5");
+
+		const arcExterieur = document.createElementNS(ns, "path");
+		arcExterieur.setAttribute("d", `M ${extGauche.x.toFixed(1)},${extGauche.y.toFixed(1)} A ${R_EXT},${R_EXT} 0 0,1 ${extDroit.x.toFixed(1)},${extDroit.y.toFixed(1)}`);
+		arcExterieur.setAttribute("fill", "none");
+		arcExterieur.setAttribute("stroke", "none");
+
+		const arcInterieur = document.createElementNS(ns, "path");
+		arcInterieur.setAttribute("d", `M ${intDroit.x.toFixed(1)},${intDroit.y.toFixed(1)} A ${R_INT},${R_INT} 0 0,0 ${intGauche.x.toFixed(1)},${intGauche.y.toFixed(1)}`);
+		arcInterieur.setAttribute("fill", "none");
+		arcInterieur.setAttribute("stroke", "none");
+
+		groupeVolet.appendChild(pathComplet);
+		groupeVolet.appendChild(arcExterieur);
+		groupeVolet.appendChild(arcInterieur);
+
+		const etatVolet = { 
+			degre: degre, 
+			decalage: decalageDemiTons, 
+			ouvert: estOuvertParDefaut, 
+			element: pathComplet, 
+			groupe: groupeVolet, 
+			arcExt: arcExterieur, 
+			arcInt: arcInterieur 
+		};
+
+		etatVolet.mettreAJourArcs = function() {
+			if (etatVolet.ouvert) {
+				pathComplet.setAttribute("stroke", "none");
+				arcExterieur.setAttribute("stroke", "var(--disk-border)");
+				arcExterieur.setAttribute("stroke-width", "1.5");
+				arcInterieur.setAttribute("stroke", "var(--disk-border)");
+				arcInterieur.setAttribute("stroke-width", "1.5");
+			} else {
+				pathComplet.setAttribute("stroke", "var(--disk-bg)");
+				pathComplet.setAttribute("stroke-width", "0.5");
+				arcExterieur.setAttribute("stroke", "none");
+				arcInterieur.setAttribute("stroke", "none");
+			}
+		};
+		etatVolet.mettreAJourArcs();
+
+		voletsObjets.push(etatVolet);
+
+		pathComplet.addEventListener("click", function(e) {
+			if (deplacementEnCours) return;
+			e.stopPropagation();
+			etatVolet.ouvert = !etatVolet.ouvert;
+			pathComplet.setAttribute("fill-opacity", etatVolet.ouvert ? "0" : "1");
+			etatVolet.mettreAJourArcs();
+			if (etatVolet.ouvert) {
+				const indexNote = (obtenirIndexTonique() + etatVolet.decalage) % 12;
+				const midiNote = BASE_MIDI_NOTE + indexNote;
+				jouerNote(midiNote, 0, obtenirDureeNote());
+			}
+			mettreAJourInterface();
+		});
+
+		groupeVolet.addEventListener("mouseenter", function() {
+			if (etatVolet.ouvert) {
+				arcExterieur.setAttribute("stroke", "var(--accent-cyan)");
+				arcExterieur.setAttribute("stroke-width", "2");
+				arcInterieur.setAttribute("stroke", "var(--accent-cyan)");
+				arcInterieur.setAttribute("stroke-width", "2");
+			}
+		});
+		groupeVolet.addEventListener("mouseleave", function() {
+			etatVolet.mettreAJourArcs();
+		});
+
+		groupeVolets.appendChild(groupeVolet);
+	}
+
+	const voletOctave = { 
+		degre: 13, 
+		decalage: 12, 
+		ouvert: true, 
+		element: null, 
+		groupe: null, 
+		arcExt: null, 
+		arcInt: null,
+		mettreAJourArcs: function() {}
+	};
+	voletsObjets.push(voletOctave);
+
+	let angleCache = 0;
+	let glissement = false;
+	let deplacementEnCours = false;
+	let angleInitialSouris = 0;
+	let angleInitialCache = 0;
+	let animationId = null;
+	let modeFibo = false;
+
+	function calculerAngle(e) {
+		const rect = svg.getBoundingClientRect();
+		const cx = rect.left + rect.width / 2;
+		const cy = rect.top + rect.height / 2;
+		const x = e.touches ? e.touches.item(0).clientX : e.clientX;
+		const y = e.touches ? e.touches.item(0).clientY : e.clientY;
+		return Math.atan2(y - cy, x - cx) * (180 / Math.PI);
+	}
+
+	cacheRotatif.addEventListener("mousedown", demarrerGlissement);
+	cacheRotatif.addEventListener("touchstart", demarrerGlissement, { passive: false });
+
+	function demarrerGlissement(e) {
+		if (animationId) cancelAnimationFrame(animationId);
+		glissement = true; deplacementEnCours = false;
+		angleInitialSouris = calculerAngle(e); angleInitialCache = angleCache;
+		cacheRotatif.style.cursor = "grabbing";
+	}
+
+	window.addEventListener("mousemove", bougerGlissement);
+	window.addEventListener("touchmove", bougerGlissement, { passive: false });
+
+	function bougerGlissement(e) {
+		if (!glissement) return;
+		if (e.cancelable) e.preventDefault();
+		const delta = calculerAngle(e) - angleInitialSouris;
+		if (Math.abs(delta) > 4) deplacementEnCours = true;
+		angleCache = angleInitialCache + delta;
+		cacheRotatif.setAttribute("transform", "rotate(" + angleCache + " 300 300)");
+	}
+
+	window.addEventListener("mouseup", arreterGlissement);
+	window.addEventListener("touchend", arreterGlissement);
+
+	function arreterGlissement() {
+		if (!glissement) return;
+		glissement = false; cacheRotatif.style.cursor = "grab";
+		const angleAimante = Math.round(angleCache / 30) * 30;
+		lancerAnimation(angleAimante);
+		setTimeout(function() { deplacementEnCours = false; }, 60);
+	}
+
+	function animerVers(cible) {
+		const diff = ((cible - angleCache + 540) % 360) - 180;
+		lancerAnimation(angleCache + diff);
+	}
+
+	function lancerAnimation(destination) {
+		if (animationId) cancelAnimationFrame(animationId);
+		const depart = angleCache; const distance = destination - depart; const duree = 260; const debut = performance.now();
+		function etape(maintenant) {
+			const progression = Math.min((maintenant - debut) / duree, 1);
+			const courbe = 1 - Math.pow(1 - progression, 3);
+			angleCache = depart + distance * courbe;
+			cacheRotatif.setAttribute("transform", "rotate(" + angleCache + " 300 300)");
+			if (progression < 1) { animationId = requestAnimationFrame(etape); }
+			else { angleCache = destination; mettreAJourInterface(); }
+		}
+		animationId = requestAnimationFrame(etape);
+	}
+
+	function obtenirIndexTonique() { return ((Math.round(angleCache / 30)) % 12 + 12) % 12; }
+
+	function jouerNotesVisibles() {
+		const indexTonique = obtenirIndexTonique(); 
+		let compteur = 0;
+		const dureeNote = obtenirDureeNote();
+		
+		voletsObjets.forEach(function(v) {
+			// CORRECTION BUG : on exclut le voletOctave (qui n'a pas d'élément visuel)
+			// de la lecture automatique pour éviter la note fantôme
+			if (v.ouvert && v.element) {
+				const delai = modeAccord ? 0 : compteur * 0.12;
+				const midiNote = BASE_MIDI_NOTE + indexTonique + v.decalage;
+				jouerNote(midiNote, delai, dureeNote);
+				compteur++;
+			}
+		});
+	}
+
+	function basculerModeJeu() {
+		modeAccord = !modeAccord;
+		const btnMode = document.getElementById("btn-mode");
+		btnMode.classList.toggle("actif", modeAccord);
+		btnMode.textContent = modeAccord ? "accord" : "arpège";
+	}
+
+	function basculerPedale() {
+		PEDALE_DOUCE.actif = !PEDALE_DOUCE.actif;
+		const btnPedale = document.getElementById("btn-pedale");
+		btnPedale.classList.toggle("actif", PEDALE_DOUCE.actif);
+	}
+
+	function appliquerFiltreVolets(typeFiltre) {
+		let degresAOuvrir = [1, 3, 5, 6, 8, 10, 12, 13];
+		if (typeFiltre === "majeur") degresAOuvrir = [1, 5, 8];
+		if (typeFiltre === "mineur") degresAOuvrir = [1, 4, 8];
+		if (typeFiltre === "dim") degresAOuvrir = [1, 4, 7];
+		if (typeFiltre === "quinte") degresAOuvrir = [1, 8];
+		if (typeFiltre === "maj7") degresAOuvrir = [1, 5, 8, 12];
+		if (typeFiltre === "dom7") degresAOuvrir = [1, 5, 8, 11];
+		
+		voletsObjets.forEach(function(v) {
+			if (v.element) {
+				v.ouvert = degresAOuvrir.includes(v.degre);
+				v.element.setAttribute("fill-opacity", v.ouvert ? "0" : "1");
+				if (v.mettreAJourArcs) v.mettreAJourArcs();
+			}
+		});
+		mettreAJourInterface(); 
+		jouerNotesVisibles();
+	}
+
+	function dessinerSpiraleFibo() {
+		while (calqueFibo.firstChild) calqueFibo.removeChild(calqueFibo.firstChild);
+		if (!modeFibo) {
+			calqueFibo.classList.remove("visible");
+			return;
+		}
+		calqueFibo.classList.add("visible");
+		const suite = [1, 2, 3, 5, 8, 1];
+		const points = [];
+		suite.forEach(function(degre) {
+			const angle = (degre - 1) * 30;
+			const p = coordonneesPolaire(R_FIBO, angle);
+			points.push(p);
+			const pt = document.createElementNS(ns, "circle");
+			pt.setAttribute("cx", p.x.toFixed(1));
+			pt.setAttribute("cy", p.y.toFixed(1));
+			pt.setAttribute("r", "4");
+			pt.setAttribute("fill", "var(--accent-cyan)");
+			pt.setAttribute("opacity", "0.9");
+			calqueFibo.appendChild(pt);
+		});
+		const pathD = points.map(function(p, i) {
+			return (i === 0 ? "M " : "L ") + p.x.toFixed(1) + "," + p.y.toFixed(1);
+		}).join(" ") + " Z";
+		const chemin = document.createElementNS(ns, "path");
+		chemin.setAttribute("id", "chemin-fibo");
+		chemin.setAttribute("d", pathD);
+		chemin.setAttribute("fill", "rgba(0,229,255,0.06)");
+		chemin.setAttribute("stroke", "var(--accent-cyan)");
+		chemin.setAttribute("stroke-width", "2");
+		chemin.setAttribute("stroke-linejoin", "round");
+		calqueFibo.appendChild(chemin);
+	}
+
+	function mettreAJourInterface() {
+		const indexTonique = obtenirIndexTonique();
+		const degresOuverts = [];
+		voletsObjets.forEach(function(v) {
+			if (v.ouvert && v.element) degresOuverts.push(v.degre);
+		});
+		const estMajeur = degresOuverts.length === 3 && degresOuverts.includes(1) && degresOuverts.includes(5) && degresOuverts.includes(8);
+		document.getElementById("calque-accord").classList.toggle("visible", estMajeur);
+		
+		elementsDegres.forEach(function(el) {
+			const numero = parseInt(el.getAttribute("data-num"), 10);
+			const estActif = degresOuverts.includes(numero);
+			const estFibo = modeFibo && suiteFibonacci.includes(numero);
+			
+			el.classList.toggle("accord-actif", estActif && !modeFibo);
+			el.classList.toggle("fibo-actif", estFibo);
+			el.style.opacity = "1";
+		});
+		
+		dessinerSpiraleFibo();
+	}
+
+	function deplacer(pas) {
+		const angleArrondi = Math.round(angleCache / 30) * 30;
+		lancerAnimation(angleArrondi + pas);
+	}
+
+	function remettreAZero() { animerVers(0); appliquerFiltreVolets("gamme"); }
+	function basculerFibonacci() {
+		modeFibo = !modeFibo;
+		document.getElementById("btn-fibo").classList.toggle("actif", modeFibo);
+		document.getElementById("texte-phi").setAttribute("opacity", modeFibo ? "1" : "0");
+		mettreAJourInterface();
+	}
+
+	mettreAJourInterface();
+
+	const menuOverlay = document.getElementById('menuOverlay');
+	const slideMenu = document.getElementById('slideMenu');
+	const submenus = document.querySelectorAll('.submenu');
+
+	function closeAllSubmenus() {
+		submenus.forEach(s => s.classList.remove('active'));
+		document.body.classList.remove('submenu-open');
+	}
+
+	function openSubmenu(id) {
+		closeAllSubmenus();
+		document.getElementById(id).classList.add('active');
+		document.body.classList.add('submenu-open');
+	}
+
+	function closeMenu() {
+		slideMenu.classList.remove('open');
+		menuOverlay.classList.remove('open');
+		document.body.classList.remove('menu-open');
+		closeAllSubmenus();
+	}
+
+	function toggleMenu() {
+		if (slideMenu.classList.contains('open')) {
+			closeMenu();
+		} else {
+			menuOverlay.classList.add('open');
+			slideMenu.classList.add('open');
+			document.body.classList.add('menu-open');
+			closeAllSubmenus();
+		}
+	}
+
+	document.querySelectorAll('#menuButton, #menuButtonMobile').forEach(b => b.addEventListener('click', toggleMenu));
+	document.getElementById('menuClose').addEventListener('click', closeMenu);
+	menuOverlay.addEventListener('click', closeMenu);
+	
+	document.querySelectorAll('.submenu-close').forEach(b => {
+		b.addEventListener('click', () => {
+			closeAllSubmenus();
+			if (!slideMenu.classList.contains('open')) {
+				document.body.classList.remove('menu-open');
+			}
+		});
+	});
+
+	document.getElementById('openInstructionsSub').addEventListener('click', () => openSubmenu('submenuInstructions'));
+	document.getElementById('openSettingsSub').addEventListener('click', () => openSubmenu('submenuSettings'));
+	document.getElementById('openShortcutsSub').addEventListener('click', () => openSubmenu('submenuShortcuts'));
+	document.getElementById('openAboutSub').addEventListener('click', () => openSubmenu('submenuAbout'));
+
+	document.getElementById('resetButton').addEventListener('click', () => {
+		remettreAZero();
+		closeMenu();
+		showToaster("tonique réinitialisée sur do", "info", 1500);
+	});
+
+	const themeToggleMenu = document.getElementById('themeToggleMenu');
+	if (themeToggleMenu) {
+		themeToggleMenu.addEventListener('change', (e) => {
+			if (e.target.checked) {
+				document.body.classList.add('light-mode');
+				localStorage.setItem('harmonieCirculaireTheme', 'light');
+			} else {
+				document.body.classList.remove('light-mode');
+				localStorage.setItem('harmonieCirculaireTheme', 'dark');
+			}
+			showSaveIndicator();
+		});
+		
+		if (localStorage.getItem('harmonieCirculaireTheme') !== 'dark') {
+			themeToggleMenu.checked = true;
+			document.body.classList.add('light-mode');
+		} else {
+			themeToggleMenu.checked = false;
+			document.body.classList.remove('light-mode');
+		}
+	}
+
+	const colorblindToggle = document.getElementById('colorblind-toggle');
+	if (colorblindToggle) {
+		const isColorblind = localStorage.getItem('harmonieCirculaireColorblind') === 'true';
+		colorblindToggle.checked = isColorblind;
+		
+		if (isColorblind) {
+			document.body.classList.add('colorblind-mode');
+		} else {
+			document.body.classList.remove('colorblind-mode');
+		}
+
+		colorblindToggle.addEventListener('change', (e) => {
+			document.body.classList.toggle('colorblind-mode', e.target.checked);
+			localStorage.setItem('harmonieCirculaireColorblind', e.target.checked);
+			showSaveIndicator();
+		});
+	}
+
+	const animationsToggle = document.getElementById('animationsToggle');
+	if (animationsToggle) {
+		animationsToggle.addEventListener('change', (e) => {
+			if (e.target.checked) {
+				document.body.classList.remove('no-animations');
+			} else {
+				document.body.classList.add('no-animations');
+			}
+			localStorage.setItem('harmonieCirculaireAnimations', e.target.checked);
+			showSaveIndicator();
+		});
+		if (localStorage.getItem('harmonieCirculaireAnimations') === 'false') {
+			animationsToggle.checked = false;
+			document.body.classList.add('no-animations');
+		}
+	}
+
+	function toggleFullscreen() {
+		const btns = document.querySelectorAll('.btn-fullscreen');
+		if (!document.fullscreenElement) {
+			document.documentElement.requestFullscreen().catch(err => console.log(err));
+			btns.forEach(btn => {
+				btn.classList.add('fullscreen-active');
+				btn.setAttribute('data-title', 'quitter plein écran (P)');
+				const svgEl = btn.querySelector('svg');
+				if (svgEl) {
+					svgEl.innerHTML = `
+						<line x1="9" y1="9" x2="9" y2="3"/>
+						<line x1="3" y1="9" x2="9" y2="9"/>
+						<line x1="15" y1="9" x2="21" y2="9"/>
+						<line x1="15" y1="3" x2="15" y2="9"/>
+						<line x1="9" y1="15" x2="9" y2="21"/>
+						<line x1="3" y1="15" x2="9" y2="15"/>
+						<line x1="21" y1="15" x2="15" y2="15"/>
+						<line x1="15" y1="15" x2="15" y2="21"/>
+					`;
+					svgEl.classList.remove('fullscreen-icon');
+					svgEl.classList.add('fullscreen-exit-icon');
+				}
+			});
+		} else {
+			document.exitFullscreen();
+			btns.forEach(btn => {
+				btn.classList.remove('fullscreen-active');
+				btn.setAttribute('data-title', 'plein écran (P)');
+				const svgEl = btn.querySelector('svg');
+				if (svgEl) {
+					svgEl.innerHTML = `
+						<line x1="4" y1="5" x2="10" y2="5"/>
+						<line x1="5" y1="6" x2="5" y2="10"/>
+						<line x1="14" y1="5" x2="20" y2="5"/>
+						<line x1="19" y1="6" x2="19" y2="10"/>
+						<line x1="5" y1="14" x2="5" y2="20"/>
+						<line x1="6" y1="19" x2="10" y2="19"/>
+						<line x1="14" y1="19" x2="20" y2="19"/>
+						<line x1="19" y1="14" x2="19" y2="18"/>
+					`;
+					svgEl.classList.remove('fullscreen-exit-icon');
+					svgEl.classList.add('fullscreen-icon');
+				}
+			});
+		}
+	}
+
+	document.querySelectorAll('#fullscreenButton, #fullscreenButtonMobile').forEach(b => {
+		b.addEventListener('click', toggleFullscreen);
+	});
+
+	document.addEventListener('fullscreenchange', () => {
+		const isFullscreen = !!document.fullscreenElement;
+		const btns = document.querySelectorAll('.btn-fullscreen');
+		btns.forEach(btn => {
+			if (isFullscreen) {
+				btn.classList.add('fullscreen-active');
+				btn.setAttribute('data-title', 'quitter plein écran (P)');
+			} else {
+				btn.classList.remove('fullscreen-active');
+				btn.setAttribute('data-title', 'plein écran (P)');
+			}
+		});
+	});
+
+	document.querySelectorAll('#reloadButton, #reloadButtonMobile').forEach(b => {
+		b.addEventListener('click', () => {
+			remettreAZero();
+			showToaster("🔄 Tonique réinitialisée sur Do", "info", 1500);
+		});
+	});
+
+	document.querySelectorAll('#homeBtnDesktop, #homeBtnMobile').forEach(b => {
+		b.addEventListener('click', (e) => {
+			e.preventDefault();
+			window.location.href = 'https://pedagogie.ac-lille.fr/philosophie/boite-a-outil/';
+		});
+	});
+
+	let toasterTimeout = null;
+	function showToaster(message, type = 'info', duration = 2500) {
+		const toaster = document.getElementById('toaster');
+		toaster.innerHTML = message;
+		toaster.className = 'toaster ' + type;
+		toaster.classList.add('show');
+		clearTimeout(toasterTimeout);
+		toasterTimeout = setTimeout(() => {
+			toaster.classList.remove('show');
+		}, duration);
+	}
+
+	function showSaveIndicator(message = "✓ paramètre sauvegardé") {
+		const indicator = document.getElementById('saveIndicator');
+		indicator.textContent = message;
+		indicator.classList.add('show');
+		setTimeout(() => {
+			indicator.classList.remove('show');
+		}, 1800);
+	}
+
+	document.addEventListener('keydown', e => {
+		if (e.target.matches('input, textarea, select')) return;
+		const key = e.key.toLowerCase();
+		if (e.key === 'Escape') {
+			if (document.querySelector('.submenu.active')) {
+				closeAllSubmenus();
+			} else if (slideMenu.classList.contains('open')) {
+				closeMenu();
+			} else if (document.fullscreenElement) {
+				document.exitFullscreen();
+			}
+			e.preventDefault();
+			return;
+		}
+		
+		if (e.key === 'ArrowLeft') {
+			e.preventDefault();
+			deplacer(-30);
+			return;
+		}
+		if (e.key === 'ArrowRight') {
+			e.preventDefault();
+			deplacer(30);
+			return;
+		}
+
+		switch (key) {
+			case 'm': e.preventDefault(); toggleMenu(); break;
+			case 'p': e.preventDefault(); toggleFullscreen(); break;
+			case 'h': e.preventDefault(); window.location.href = 'https://pedagogie.ac-lille.fr/philosophie/boite-a-outil/'; break;
+			case 'r': e.preventDefault(); remettreAZero(); showToaster("🔄 tonique réinitialisée sur do", "info", 1500); break;
+			case ' ': e.preventDefault(); jouerNotesVisibles(); break;
+		}
+	});
+</script>
+</body>
+</html>
