@@ -1413,7 +1413,7 @@
 	const calqueFibo = document.getElementById("calque-fibo");
 
 	// --- CONFIGURATION AUDIO ---
-	const CHEMIN_AUDIO_BRUT = "../math philo - harmonie - 02 - harmonie lineaire/piano/";
+	const CHEMIN_AUDIO_BRUT = "../math philo - harmonie - 02 - harmonie linéaire/piano/";
 	const BASE_MIDI_NOTE = 36; 
 	
 	const memoireAudio = {};
@@ -1423,14 +1423,16 @@
 	const R_INT = 170;
 	const R_FIBO = 152;
 
-	// --- CONFIGURATION PÉDALE DOUCE (activée par défaut) ---
+	// --- CONFIGURATION PÉDALE DOUCE AMÉLIORÉE (plus réaliste, moins de résonances) ---
 	const PEDALE_DOUCE = {
 		actif: true,
-		volume: 0.55,
-		attack: 0.08,
-		release: 0.6,
-		filtreFrequence: 2800,
-		filtreQ: 0.7
+		volume: 0.42,              // Volume plus bas pour un son plus intime
+		attack: 0.15,              // Attack plus long pour adoucir l'attaque
+		release: 0.25,             // Release plus court pour réduire les résonances qui traînent
+		filtreFrequence: 2000,     // Fréquence de coupure plus basse pour un son plus mat
+		filtreQ: 0.9,              // Q légèrement augmenté pour un effet plus naturel
+		highpassFrequence: 80,     // Nouveau: filtre passe-haut pour couper les basses boueuses
+		highpassQ: 0.7
 	};
 
 	const notesFixes = [
@@ -1493,22 +1495,34 @@
 				let noeudSortie = source;
 				
 				if (PEDALE_DOUCE.actif) {
-					const filtre = contexteAudio.createBiquadFilter();
-					filtre.type = "lowpass";
-					filtre.frequency.setValueAtTime(PEDALE_DOUCE.filtreFrequence, maintenant);
-					filtre.Q.setValueAtTime(PEDALE_DOUCE.filtreQ, maintenant);
-					source.connect(filtre);
-					noeudSortie = filtre;
+					// 1. Filtre passe-haut : coupe les basses fréquences boueuses
+					const highpass = contexteAudio.createBiquadFilter();
+					highpass.type = "highpass";
+					highpass.frequency.setValueAtTime(PEDALE_DOUCE.highpassFrequence, maintenant);
+					highpass.Q.setValueAtTime(PEDALE_DOUCE.highpassQ, maintenant);
+					source.connect(highpass);
+					
+					// 2. Filtre passe-bas : adoucit les aigus (effet "étouffé")
+					const lowpass = contexteAudio.createBiquadFilter();
+					lowpass.type = "lowpass";
+					lowpass.frequency.setValueAtTime(PEDALE_DOUCE.filtreFrequence, maintenant);
+					lowpass.Q.setValueAtTime(PEDALE_DOUCE.filtreQ, maintenant);
+					highpass.connect(lowpass);
+					
+					noeudSortie = lowpass;
 				}
 				
+				// 3. Enveloppe de volume (ADSR simplifié)
 				const gain = contexteAudio.createGain();
 				const volumeCible = PEDALE_DOUCE.actif ? PEDALE_DOUCE.volume : 1.0;
 				const attack = PEDALE_DOUCE.actif ? PEDALE_DOUCE.attack : 0.02;
 				const release = PEDALE_DOUCE.actif ? PEDALE_DOUCE.release : 0.05;
 				
+				// Attack : montée progressive du son
 				gain.gain.setValueAtTime(0.001, maintenant);
 				gain.gain.exponentialRampToValueAtTime(volumeCible, maintenant + attack);
 				
+				// Release : fondu progressif pour éviter les résonances qui traînent
 				const debutRelease = maintenant + Math.max(0.1, dureeReelle - release);
 				gain.gain.setValueAtTime(volumeCible, debutRelease);
 				gain.gain.exponentialRampToValueAtTime(0.001, maintenant + dureeReelle);
@@ -1523,6 +1537,7 @@
 			memoireAudio[url] = null;
 		}
 
+		// FALLBACK : Synthétiseur original (avec pédale douce appliquée aussi)
 		const maintenant = contexteAudio.currentTime + (delai || 0);
 		const frequence = obtenirFrequenceIndex(indexChromatique);
 		const osc1 = contexteAudio.createOscillator();
@@ -1543,15 +1558,22 @@
 		gain.gain.exponentialRampToValueAtTime(0.0001, maintenant + (duree || 1.3));
 		
 		if (PEDALE_DOUCE.actif) {
-			const filtre = contexteAudio.createBiquadFilter();
-			filtre.type = "lowpass";
-			filtre.frequency.setValueAtTime(PEDALE_DOUCE.filtreFrequence, maintenant);
-			filtre.Q.setValueAtTime(PEDALE_DOUCE.filtreQ, maintenant);
+			const highpass = contexteAudio.createBiquadFilter();
+			highpass.type = "highpass";
+			highpass.frequency.setValueAtTime(PEDALE_DOUCE.highpassFrequence, maintenant);
+			highpass.Q.setValueAtTime(PEDALE_DOUCE.highpassQ, maintenant);
+			
+			const lowpass = contexteAudio.createBiquadFilter();
+			lowpass.type = "lowpass";
+			lowpass.frequency.setValueAtTime(PEDALE_DOUCE.filtreFrequence, maintenant);
+			lowpass.Q.setValueAtTime(PEDALE_DOUCE.filtreQ, maintenant);
+			
 			osc1.connect(gain); 
 			osc2.connect(gainHarmonique); 
 			gainHarmonique.connect(gain); 
-			gain.connect(filtre);
-			filtre.connect(contexteAudio.destination);
+			gain.connect(highpass);
+			highpass.connect(lowpass);
+			lowpass.connect(contexteAudio.destination);
 		} else {
 			osc1.connect(gain); 
 			osc2.connect(gainHarmonique); 
