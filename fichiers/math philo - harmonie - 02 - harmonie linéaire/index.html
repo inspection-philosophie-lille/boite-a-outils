@@ -435,11 +435,6 @@
 		background: linear-gradient(180deg, #3b4b66 0%, #4c638a 94%, #2b384d 100%);
 		border-bottom-width: 2px; transform: translateY(3px);
 	}
-	/* Indicateur visuel pour les touches verrouillées */
-	.key-white.locked {
-		outline: 2px solid var(--accent-blue);
-		outline-offset: -3px;
-	}
 	body.light-mode .key-white {
 		background: linear-gradient(180deg, var(--white-key-top) 0%, var(--white-key-bottom) 92%, #e2e8f0 100%);
 		border-bottom: 6px solid #94a3b8;
@@ -461,11 +456,6 @@
 	.key-black.active {
 		background: linear-gradient(180deg, #2b3545 0%, #1a222e 100%);
 		transform: translateY(2px);
-	}
-	/* Indicateur visuel pour les touches noires verrouillées */
-	.key-black.locked {
-		outline: 2px solid var(--accent-blue);
-		outline-offset: -3px;
 	}
 	.key-black[data-pos="1"] { left: 8.15%; }
 	.key-black[data-pos="2"] { left: 22.10%; }
@@ -700,6 +690,7 @@
 					<div class="status-item status-toggle">
 						<span>pédale forte</span>
 						<label class="switch">
+							<!-- MODIFICATION ICI : attribut "checked" supprimé pour être OFF par défaut -->
 							<input type="checkbox" id="sustain-toggle">
 							<span class="slider-switch"><span class="slider-button"></span></span>
 						</label>
@@ -851,7 +842,6 @@
 				<tr><td class="key-combo"><kbd>R</kbd></td><td>réinitialiser</td></tr>
 				<tr><td class="key-combo"><kbd>M</kbd></td><td>ouvrir / fermer le menu</td></tr>
 				<tr><td class="key-combo"><kbd>Échap</kbd></td><td>fermer (sous-menus, popups, menu)</td></tr>
-				<tr><td class="key-combo">🖱️ clic sur touche</td><td>verrouiller / déverrouiller</td></tr>
 			</table>
 		</div>
 	</div>
@@ -910,7 +900,10 @@
 	analyser.fftSize = 1024;
 	analyser.connect(audioCtx.destination);
 
-	// Réveil de l'AudioContext au premier geste utilisateur
+	// ==========================================
+	// NOUVEAU : Réveil de l'AudioContext au premier geste utilisateur
+	// Cela élimine l'avertissement de la console et garantit que le son est prêt.
+	// ==========================================
 	function wakeUpAudio() {
 		if (audioCtx.state === 'suspended') {
 			audioCtx.resume();
@@ -919,6 +912,7 @@
 	document.addEventListener('click', wakeUpAudio, { once: true });
 	document.addEventListener('touchstart', wakeUpAudio, { once: true });
 	document.addEventListener('keydown', wakeUpAudio, { once: true });
+	// ==========================================
 
 	const keys = document.querySelectorAll('[data-semi]');
 	const activeFreqEl = document.getElementById('active-freq');
@@ -940,11 +934,6 @@
 	const activeVoices = new Map();
 	// Cache pour les notes de clavier (partagé entre les pressions successives de la MÊME note)
 	const audioCache = {};
-
-	// === MODE VERROUILLAGE (anti-ghosting) ===
-	// Permet de verrouiller une note via un clic souris pour contourner
-	// les limitations matérielles des claviers (ghosting / key rollover).
-	const lockedKeys = new Set(); // Stocke les 'semi' verrouillés (ex: '0', '7', '11')
 
 	const stringState = {
 		amplitude: 0,
@@ -1080,10 +1069,7 @@
 		}
 		
 		if (voice.keyEl) {
-			// Ne retire 'active' que si la touche n'est pas verrouillée
-			if (!lockedKeys.has(voice.semi.toString())) {
-				voice.keyEl.classList.remove('active');
-			}
+			voice.keyEl.classList.remove('active');
 		}
 		
 		activeVoices.delete(voiceId);
@@ -1094,9 +1080,6 @@
 	function stopAllVoices() {
 		const voiceIds = Array.from(activeVoices.keys());
 		voiceIds.forEach(id => stopVoice(id));
-		// Nettoie aussi les verrouillages et les classes visuelles
-		lockedKeys.clear();
-		keys.forEach(k => k.classList.remove('locked'));
 		activeFreqEl.textContent = '—';
 		activeRatioEl.textContent = '—';
 	}
@@ -1128,7 +1111,8 @@
 		}
 	}
 
-	// === Démarrage d'une note (touche du clavier physique ou virtuel) ===
+	// === Démarrage d'une note (touche du clavier) ===
+	// PRIORITÉ : arrête tous les glissandos en cours avant de jouer la note
 	function startNote(keyEl) {
 		if (!keyEl) return;
 		const semi = parseInt(keyEl.dataset.semi, 10);
@@ -1140,7 +1124,7 @@
 
 		if (audioCtx.state === 'suspended') audioCtx.resume();
 
-		// PRIORITÉ : arrêt de tous les glissandos avant de jouer la note
+		// === PRIORITÉ : arrêt de tous les glissandos avant de jouer la note ===
 		stopAllGlissandos();
 
 		if (timbre === 'piano') {
@@ -1233,7 +1217,6 @@
 		stopVoice('k_' + midiNote);
 	}
 
-	// === Gestion tactile/souris sur les touches (multitouch) ===
 	const pointerOnKey = new Map();
 
 	keys.forEach(key => {
@@ -1262,68 +1245,6 @@
 			}
 		});
 	});
-
-	// === MODE VERROUILLAGE (anti-ghosting) ===
-	// Un clic simple sur une touche du clavier virtuel (sans glisser)
-	// permet de verrouiller/déverrouiller la note.
-	// Cela contourne les limitations matérielles des claviers physiques.
-	let pointerDownOnKeyInfo = null; // { keyEl, startTime, startX, startY }
-
-	document.addEventListener('pointerdown', (e) => {
-		const keyEl = e.target.closest('[data-semi]');
-		if (!keyEl) return;
-		// On enregistre le début du clic pour détecter un "vrai" clic (sans mouvement)
-		pointerDownOnKeyInfo = {
-			keyEl: keyEl,
-			startTime: Date.now(),
-			startX: e.clientX,
-			startY: e.clientY,
-			pointerId: e.pointerId
-		};
-	}, true);
-
-	document.addEventListener('pointerup', (e) => {
-		if (!pointerDownOnKeyInfo || pointerDownOnKeyInfo.pointerId !== e.pointerId) {
-			pointerDownOnKeyInfo = null;
-			return;
-		}
-		const info = pointerDownOnKeyInfo;
-		pointerDownOnKeyInfo = null;
-
-		const elapsed = Date.now() - info.startTime;
-		const dx = Math.abs(e.clientX - info.startX);
-		const dy = Math.abs(e.clientY - info.startY);
-		const isQuickClick = elapsed < 250 && dx < 8 && dy < 8;
-
-		if (!isQuickClick) return; // Ce n'était pas un clic rapide → on ignore
-
-		const keyEl = info.keyEl;
-		const semi = keyEl.dataset.semi;
-		const midiNote = (baseOctave + 1) * 12 + parseInt(semi);
-
-		// Si la touche est déjà jouée physiquement, on ne verrouille pas (sinon conflit)
-		if (activeVoices.has('k_' + midiNote) && !lockedKeys.has(semi)) {
-			// L'utilisateur vient juste d'appuyer physiquement : on verrouille
-			lockedKeys.add(semi);
-			keyEl.classList.add('locked');
-			showToaster("🔒 note verrouillée", "info", 1200);
-			return;
-		}
-
-		if (lockedKeys.has(semi)) {
-			// Déverrouiller
-			lockedKeys.delete(semi);
-			keyEl.classList.remove('locked');
-			stopNoteByKey(keyEl);
-			showToaster("🔓 note déverrouillée", "info", 1200);
-		} else {
-			// Verrouiller : on démarre la note et on la marque comme verrouillée
-			lockedKeys.add(semi);
-			keyEl.classList.add('locked');
-			startNote(keyEl);
-			showToaster("🔒 note verrouillée", "info", 1200);
-		}
-	}, true);
 
 	const keyMap = {
 		'q': '0', 'z': '1', 's': '2', 'e': '3', 'd': '4',
@@ -1502,7 +1423,7 @@
 	});
 
 	function resetMonocorde() {
-		stopAllVoices(); // nettoie aussi lockedKeys
+		stopAllVoices();
 		stringState.amplitude = 0;
 		stringState.hasFinger = false;
 		showToaster("🔄 monocorde réinitialisé", "info", 1500);
@@ -1546,8 +1467,6 @@
 		const semi = keyMap[e.key.toLowerCase()];
 		if (semi !== undefined) {
 			if (e.repeat) return;
-			// Si la note est déjà verrouillée, on ignore le keydown (évite les conflits)
-			if (lockedKeys.has(semi)) return;
 			const keyEl = document.querySelector(`[data-semi="${semi}"]`);
 			startNote(keyEl);
 		}
@@ -1578,8 +1497,6 @@
 	window.addEventListener('keyup', (e) => {
 		const semi = keyMap[e.key.toLowerCase()];
 		if (semi !== undefined) {
-			// Si la note est verrouillée, on ne l'arrête PAS au relâchement de la touche
-			if (lockedKeys.has(semi)) return;
 			const keyEl = document.querySelector(`[data-semi="${semi}"]`);
 			stopNoteByKey(keyEl);
 		}
@@ -1635,6 +1552,7 @@
 
 		if (timbre === 'piano') {
 			const baseMidi = 60;
+			// NOUVELLE instance Audio dédiée au glissando (évite les conflits avec le cache des notes)
 			const audio = new Audio(`piano/${baseMidi}.mp3`);
 			audio.preload = 'auto';
 			audio.addEventListener('error', () => {
