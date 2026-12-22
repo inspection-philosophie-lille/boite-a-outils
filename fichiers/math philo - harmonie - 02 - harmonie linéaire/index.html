@@ -441,7 +441,7 @@
 		box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.8);
 	}
 	body.light-mode .key-white.active {
-		background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 94%, #93c5fd 100%);
+		background: linear-gradient(180deg, #cbd5e1 0%, #e2e8f0 94%, #94a3b8 100%);
 		border-bottom-width: 2px;
 	}
 	.key-black {
@@ -456,6 +456,9 @@
 	.key-black.active {
 		background: linear-gradient(180deg, #2b3545 0%, #1a222e 100%);
 		transform: translateY(2px);
+	}
+	body.light-mode .key-black.active {
+		background: linear-gradient(180deg, #4b5563 0%, #6b7280 94%, #374151 100%);
 	}
 	.key-black[data-pos="1"] { left: 8.15%; }
 	.key-black[data-pos="2"] { left: 22.10%; }
@@ -639,20 +642,20 @@
 				<div class="felt-strip"></div>
 
 				<div class="keyboard" id="keyboard">
-					<div class="key-white" data-semi="0" data-name="Do"><span class="note-label">do</span></div>
-					<div class="key-white" data-semi="2" data-name="Ré"><span class="note-label">ré</span></div>
-					<div class="key-white" data-semi="4" data-name="Mi"><span class="note-label">mi</span></div>
-					<div class="key-white" data-semi="5" data-name="Fa"><span class="note-label">fa</span></div>
-					<div class="key-white" data-semi="7" data-name="Sol"><span class="note-label">sol</span></div>
-					<div class="key-white" data-semi="9" data-name="La"><span class="note-label">la</span></div>
-					<div class="key-white" data-semi="11" data-name="Si"><span class="note-label">si</span></div>
-					<div class="key-white" data-semi="12" data-name="Do"><span class="note-label">do</span></div>
+					<div class="key-white" data-semi="0" data-name="do"><span class="note-label">do</span></div>
+					<div class="key-white" data-semi="2" data-name="ré"><span class="note-label">ré</span></div>
+					<div class="key-white" data-semi="4" data-name="mi"><span class="note-label">mi</span></div>
+					<div class="key-white" data-semi="5" data-name="fa"><span class="note-label">fa</span></div>
+					<div class="key-white" data-semi="7" data-name="sol"><span class="note-label">sol</span></div>
+					<div class="key-white" data-semi="9" data-name="la"><span class="note-label">la</span></div>
+					<div class="key-white" data-semi="11" data-name="si"><span class="note-label">si</span></div>
+					<div class="key-white" data-semi="12" data-name="do"><span class="note-label">do</span></div>
 
-					<div class="key-black" data-pos="1" data-semi="1" data-name="Do#"><span class="shortcut">do#</span></div>
-					<div class="key-black" data-pos="2" data-semi="3" data-name="Ré#"><span class="shortcut">ré#</span></div>
-					<div class="key-black" data-pos="3" data-semi="6" data-name="Fa#"><span class="shortcut">fa#</span></div>
-					<div class="key-black" data-pos="4" data-semi="8" data-name="Sol#"><span class="shortcut">sol#</span></div>
-					<div class="key-black" data-pos="5" data-semi="10" data-name="La#"><span class="shortcut">la#</span></div>
+					<div class="key-black" data-pos="1" data-semi="1" data-name="do#"><span class="shortcut">do#</span></div>
+					<div class="key-black" data-pos="2" data-semi="3" data-name="ré#"><span class="shortcut">ré#</span></div>
+					<div class="key-black" data-pos="3" data-semi="6" data-name="fa#"><span class="shortcut">fa#</span></div>
+					<div class="key-black" data-pos="4" data-semi="8" data-name="sol#"><span class="shortcut">sol#</span></div>
+					<div class="key-black" data-pos="5" data-semi="10" data-name="la#"><span class="shortcut">la#</span></div>
 				</div>
 			</div>
 
@@ -680,7 +683,7 @@
 
 				<div class="status-bar">
 					<div class="status-item">
-						<span>écart</span>
+						<span id="freq-label">note</span>
 						<strong id="active-freq">—</strong>
 					</div>
 					<div class="status-item">
@@ -690,7 +693,6 @@
 					<div class="status-item status-toggle">
 						<span>pédale forte</span>
 						<label class="switch">
-							<!-- MODIFICATION ICI : attribut "checked" supprimé pour être OFF par défaut -->
 							<input type="checkbox" id="sustain-toggle">
 							<span class="slider-switch"><span class="slider-button"></span></span>
 						</label>
@@ -900,10 +902,6 @@
 	analyser.fftSize = 1024;
 	analyser.connect(audioCtx.destination);
 
-	// ==========================================
-	// NOUVEAU : Réveil de l'AudioContext au premier geste utilisateur
-	// Cela élimine l'avertissement de la console et garantit que le son est prêt.
-	// ==========================================
 	function wakeUpAudio() {
 		if (audioCtx.state === 'suspended') {
 			audioCtx.resume();
@@ -912,27 +910,24 @@
 	document.addEventListener('click', wakeUpAudio, { once: true });
 	document.addEventListener('touchstart', wakeUpAudio, { once: true });
 	document.addEventListener('keydown', wakeUpAudio, { once: true });
-	// ==========================================
 
 	const keys = document.querySelectorAll('[data-semi]');
 	const activeFreqEl = document.getElementById('active-freq');
 	const activeRatioEl = document.getElementById('active-ratio');
+	const freqLabelEl = document.getElementById('freq-label');
 	const timbreSelect = document.getElementById('timbre-select');
 	const octaveSlider = document.getElementById('octave-slider');
 	const octaveDisplay = document.getElementById('octave-display');
 	const sustainToggle = document.getElementById('sustain-toggle');
 	const labelsToggle = document.getElementById('labels-toggle');
 
-	// Forçage explicite de l'état OFF pour la pédale forte (sécurité anti-cache)
 	sustainToggle.checked = false;
 
 	let baseOctave = 3;
 	let isDraggingString = false;
 	let positionDoigt = 0;
 
-	// === POLYPHONIE : Map des voix actives ===
 	const activeVoices = new Map();
-	// Cache pour les notes de clavier (partagé entre les pressions successives de la MÊME note)
 	const audioCache = {};
 
 	const stringState = {
@@ -966,18 +961,18 @@
 	};
 
 	const intervalNames = {
-		0:  "prime",
+		0:  "unisson",
 		1:  "seconde mineure",
-		2:  "seconde",
+		2:  "seconde majeure",
 		3:  "tierce mineure",
-		4:  "tierce",
-		5:  "quarte",
+		4:  "tierce majeure",
+		5:  "quarte juste",
 		6:  "triton",
-		7:  "quinte",
-		8:  "quinte augmentée",
-		9:  "sixte",
-		10: "sixte mineure",
-		11: "septième",
+		7:  "quinte juste",
+		8:  "sixte mineure",
+		9:  "sixte majeure",
+		10: "septième mineure",
+		11: "septième majeure",
 		12: "octave"
 	};
 
@@ -1032,7 +1027,6 @@
 		freezeGeometry(segEndRatio, fingerRatio, hasFinger);
 	}
 
-	// === Arrêt d'une voix spécifique ===
 	function stopVoice(voiceId) {
 		const voice = activeVoices.get(voiceId);
 		if (!voice) return;
@@ -1076,15 +1070,14 @@
 		updateStatusDisplay();
 	}
 
-	// === Arrêt de toutes les voix ===
 	function stopAllVoices() {
 		const voiceIds = Array.from(activeVoices.keys());
 		voiceIds.forEach(id => stopVoice(id));
 		activeFreqEl.textContent = '—';
 		activeRatioEl.textContent = '—';
+		freqLabelEl.textContent = 'note';
 	}
 
-	// === Arrêt de tous les glissandos (priorité aux touches du clavier) ===
 	function stopAllGlissandos() {
 		const voiceIds = Array.from(activeVoices.keys());
 		voiceIds.forEach(id => {
@@ -1094,25 +1087,38 @@
 		});
 	}
 
-	// === Mise à jour de l'affichage ===
 	function updateStatusDisplay() {
 		const noteVoices = Array.from(activeVoices.values()).filter(v => v.type !== 'glissando-sample');
 		if (noteVoices.length === 0) {
 			activeFreqEl.textContent = '—';
 			activeRatioEl.textContent = '—';
+			freqLabelEl.textContent = 'note';
 		} else if (noteVoices.length === 1) {
 			const v = noteVoices[0];
-			activeFreqEl.textContent = getIntervalName(v.semi);
+			activeFreqEl.textContent = v.name || "note";
 			activeRatioEl.textContent = pythagoreanRatios[v.semi] ? pythagoreanRatios[v.semi].name : '—';
+			freqLabelEl.textContent = 'note';
 		} else {
-			activeFreqEl.textContent = 'polyphonie';
-			const names = noteVoices.map(v => getIntervalName(v.semi)).filter(n => n !== '—');
-			activeRatioEl.textContent = names.join(' + ');
+			freqLabelEl.textContent = 'notes';
+			const rootSemi = Math.min(...noteVoices.map(v => v.semi));
+			
+			const intervalData = noteVoices.map(v => ({
+				name: v.name || "note",
+				relativeSemi: v.semi - rootSemi
+			})).sort((a, b) => a.relativeSemi - b.relativeSemi);
+			
+			const intervalNamesText = intervalData.map(d => {
+				const intervalName = getIntervalName(d.relativeSemi);
+				return intervalName === "unisson" ? "tonique" : intervalName;
+			});
+			
+			activeRatioEl.textContent = intervalNamesText.join(' + ');
+			
+			const noteNames = intervalData.map(d => d.name).join(' + ');
+			activeFreqEl.textContent = noteNames;
 		}
 	}
 
-	// === Démarrage d'une note (touche du clavier) ===
-	// PRIORITÉ : arrête tous les glissandos en cours avant de jouer la note
 	function startNote(keyEl) {
 		if (!keyEl) return;
 		const semi = parseInt(keyEl.dataset.semi, 10);
@@ -1124,7 +1130,6 @@
 
 		if (audioCtx.state === 'suspended') audioCtx.resume();
 
-		// === PRIORITÉ : arrêt de tous les glissandos avant de jouer la note ===
 		stopAllGlissandos();
 
 		if (timbre === 'piano') {
@@ -1153,7 +1158,8 @@
 				keyEl: keyEl,
 				midiNote: midiNote,
 				semi: semi,
-				baseFreq: getFrequency(semi)
+				baseFreq: getFrequency(semi),
+				name: keyEl.dataset.name
 			};
 			activeVoices.set(voiceId, voice);
 		} else {
@@ -1545,14 +1551,12 @@
 		return { posX, L, offsetX };
 	}
 
-	// === Glissando : crée une instance Audio DÉDIÉE (indépendante du cache) ===
 	function startStringVoice(baseFreq, pointerId) {
 		const timbre = timbreSelect.value;
 		const voiceId = 'g_' + pointerId;
 
 		if (timbre === 'piano') {
 			const baseMidi = 60;
-			// NOUVELLE instance Audio dédiée au glissando (évite les conflits avec le cache des notes)
 			const audio = new Audio(`piano/${baseMidi}.mp3`);
 			audio.preload = 'auto';
 			audio.addEventListener('error', () => {
@@ -1575,7 +1579,8 @@
 				semi: -1,
 				baseFreq: baseFreq,
 				baseMidi: baseMidi,
-				midiNote: baseMidi
+				midiNote: baseMidi,
+				name: "Glissando"
 			};
 			activeVoices.set(voiceId, voice);
 			activeRatioEl.textContent = "Glissando";
