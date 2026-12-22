@@ -1435,6 +1435,14 @@
 		highpassQ: 0.7
 	};
 
+	// Durées selon l'état de la pédale
+	const DUREE_PEDALE_DOUCE = 0.6;
+	const DUREE_SANS_PEDALE = 1.0;
+
+	function obtenirDureeNote() {
+		return PEDALE_DOUCE.actif ? DUREE_PEDALE_DOUCE : DUREE_SANS_PEDALE;
+	}
+
 	const notesFixes = [
 		{ nom: "do", altNom: null, alteration: false },
 		{ nom: "do", altNom: "ré", dièse: true, bémol: true, alteration: true },
@@ -1475,6 +1483,7 @@
 
 		const indexChromatique = ((midiNote - BASE_MIDI_NOTE) % 12 + 12) % 12;
 		const url = CHEMIN_AUDIO + midiNote + ".mp3";
+		const dureeUtilisee = duree !== undefined ? duree : obtenirDureeNote();
 		
 		try {
 			if (!memoireAudio.hasOwnProperty(url)) {
@@ -1490,8 +1499,7 @@
 				const source = contexteAudio.createBufferSource();
 				source.buffer = buffer;
 				
-				// Durée maximale : 1 seconde
-				const dureeFinale = Math.min(duree || 1.0, 1.0);
+				const dureeFinale = Math.min(dureeUtilisee, buffer.duration);
 				
 				let noeudSortie = source;
 				
@@ -1547,7 +1555,7 @@
 		
 		gain.gain.setValueAtTime(0.001, maintenant);
 		gain.gain.exponentialRampToValueAtTime(volumeFinal, maintenant + 0.03);
-		gain.gain.exponentialRampToValueAtTime(0.0001, maintenant + (duree || 1.0));
+		gain.gain.exponentialRampToValueAtTime(0.0001, maintenant + dureeUtilisee);
 		
 		if (PEDALE_DOUCE.actif) {
 			const highpass = contexteAudio.createBiquadFilter();
@@ -1574,7 +1582,7 @@
 		}
 		
 		osc1.start(maintenant); osc2.start(maintenant);
-		osc1.stop(maintenant + (duree || 1.0)); osc2.stop(maintenant + (duree || 1.0));
+		osc1.stop(maintenant + dureeUtilisee); osc2.stop(maintenant + dureeUtilisee);
 	}
 
 	for (let i = 0; i < 12; i++) {
@@ -1707,7 +1715,7 @@
 			if (etatVolet.ouvert) {
 				const indexNote = (obtenirIndexTonique() + etatVolet.decalage) % 12;
 				const midiNote = BASE_MIDI_NOTE + indexNote;
-				jouerNote(midiNote, 0, 1.0);
+				jouerNote(midiNote, 0, obtenirDureeNote());
 			}
 			mettreAJourInterface();
 		});
@@ -1811,12 +1819,17 @@
 	function obtenirIndexTonique() { return ((Math.round(angleCache / 30)) % 12 + 12) % 12; }
 
 	function jouerNotesVisibles() {
-		const indexTonique = obtenirIndexTonique(); let compteur = 0;
+		const indexTonique = obtenirIndexTonique(); 
+		let compteur = 0;
+		const dureeNote = obtenirDureeNote();
+		
 		voletsObjets.forEach(function(v) {
-			if (v.ouvert) {
+			// CORRECTION BUG : on exclut le voletOctave (qui n'a pas d'élément visuel)
+			// de la lecture automatique pour éviter la note fantôme
+			if (v.ouvert && v.element) {
 				const delai = modeAccord ? 0 : compteur * 0.12;
 				const midiNote = BASE_MIDI_NOTE + indexTonique + v.decalage;
-				jouerNote(midiNote, delai, 1.0);
+				jouerNote(midiNote, delai, dureeNote);
 				compteur++;
 			}
 		});
@@ -1845,11 +1858,12 @@
 		if (typeFiltre === "dom7") degresAOuvrir = [1, 5, 8, 11];
 		
 		voletsObjets.forEach(function(v) {
-			v.ouvert = degresAOuvrir.includes(v.degre);
+			// CORRECTION BUG : on ne modifie pas l'état du voletOctave
 			if (v.element) {
+				v.ouvert = degresAOuvrir.includes(v.degre);
 				v.element.setAttribute("fill-opacity", v.ouvert ? "0" : "1");
+				if (v.mettreAJourArcs) v.mettreAJourArcs();
 			}
-			if (v.mettreAJourArcs) v.mettreAJourArcs();
 		});
 		mettreAJourInterface(); 
 		jouerNotesVisibles();
@@ -1893,7 +1907,7 @@
 		const indexTonique = obtenirIndexTonique();
 		const degresOuverts = [];
 		voletsObjets.forEach(function(v) {
-			if (v.ouvert) degresOuverts.push(v.degre);
+			if (v.ouvert && v.element) degresOuverts.push(v.degre);
 		});
 		const estMajeur = degresOuverts.length === 3 && degresOuverts.includes(1) && degresOuverts.includes(5) && degresOuverts.includes(8);
 		document.getElementById("calque-accord").classList.toggle("visible", estMajeur);
