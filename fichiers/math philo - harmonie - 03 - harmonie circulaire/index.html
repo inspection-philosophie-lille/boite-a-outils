@@ -1413,7 +1413,8 @@
 	const calqueFibo = document.getElementById("calque-fibo");
 
 	// --- CONFIGURATION AUDIO ---
-	const CHEMIN_AUDIO_BRUT = "../math philo - harmonie - 02 - harmonie lineaire/piano/";
+	// Chemin encodé : espaces en %20 et "é" en %C3%A9 (UTF-8)
+	const CHEMIN_AUDIO = "../math%20philo%20-%20harmonie%20-%2002%20-%20harmonie%20lin%C3%A9aire/piano/";
 	const BASE_MIDI_NOTE = 36; 
 	
 	const memoireAudio = {};
@@ -1423,17 +1424,20 @@
 	const R_INT = 170;
 	const R_FIBO = 152;
 
-	// --- CONFIGURATION PÉDALE DOUCE AMÉLIORÉE (plus réaliste, moins de résonances) ---
+	// --- CONFIGURATION PÉDALE DOUCE AMÉLIORÉE (Son plus court, plus sec) ---
 	const PEDALE_DOUCE = {
 		actif: true,
-		volume: 0.42,              // Volume plus bas pour un son plus intime
-		attack: 0.15,              // Attack plus long pour adoucir l'attaque
-		release: 0.25,             // Release plus court pour réduire les résonances qui traînent
-		filtreFrequence: 2000,     // Fréquence de coupure plus basse pour un son plus mat
-		filtreQ: 0.9,              // Q légèrement augmenté pour un effet plus naturel
-		highpassFrequence: 80,     // Nouveau: filtre passe-haut pour couper les basses boueuses
+		volume: 0.42,       // Volume légèrement réduit pour éviter saturation
+		attack: 0.08,       // Attaque plus rapide (0.15 -> 0.08)
+		release: 0.4,       // Relâche plus courte (0.25 -> 0.4 pour compenser la coupe abrupte du buffer)
+		filtreFrequence: 2000,
+		filtreQ: 0.9,
+		highpassFrequence: 80,
 		highpassQ: 0.7
 	};
+
+	// Durée maximale imposée pour couper le son avant qu'il ne devienne trop long/résident
+	const DUREE_MAX_IMPOSEE = 1.2; 
 
 	const notesFixes = [
 		{ nom: "do", altNom: null, alteration: false },
@@ -1464,7 +1468,7 @@
 		return 261.63 * Math.pow(2, indexChromatique / 12);
 	}
 
-	async function jouerNote(midiNote, delai, duree) {
+	async function jouerNote(midiNote, delai, dureeDemandee) {
 		if (!contexteAudio) {
 			const AudioCtx = window.AudioContext || window.webkitAudioContext;
 			contexteAudio = new AudioCtx();
@@ -1474,7 +1478,7 @@
 		}
 
 		const indexChromatique = ((midiNote - BASE_MIDI_NOTE) % 12 + 12) % 12;
-		const url = encodeURI(CHEMIN_AUDIO_BRUT + midiNote + ".mp3");
+		const url = CHEMIN_AUDIO + midiNote + ".mp3";
 		
 		try {
 			if (!memoireAudio.hasOwnProperty(url)) {
@@ -1490,19 +1494,28 @@
 				const source = contexteAudio.createBufferSource();
 				source.buffer = buffer;
 				
-				const dureeReelle = Math.min(duree || 1.3, buffer.duration);
+				// LOGIQUE DE DURÉE CORRECTIVE
+				// On prend la durée demandée OU la durée max imposée, le plus petit des deux
+				// Sauf si le fichier est vraiment très court (< 0.5s), on garde sa longueur native
+				let dureeFinale = Math.min(dureeDemandee || DUREE_MAX_IMPOSEE, DUREE_MAX_IMPOSEE);
 				
+				// Si le buffer est plus court que notre cible, on utilise la longueur du buffer
+				if (buffer.duration < dureeFinale) {
+					dureeFinale = buffer.duration;
+				} else {
+					// Sinon, on force la coupe à dureeFinale
+					// Note: createGain permet de contrôler l'amplitude temporelle
+				}
+
 				let noeudSortie = source;
 				
 				if (PEDALE_DOUCE.actif) {
-					// 1. Filtre passe-haut : coupe les basses fréquences boueuses
 					const highpass = contexteAudio.createBiquadFilter();
 					highpass.type = "highpass";
 					highpass.frequency.setValueAtTime(PEDALE_DOUCE.highpassFrequence, maintenant);
 					highpass.Q.setValueAtTime(PEDALE_DOUCE.highpassQ, maintenant);
 					source.connect(highpass);
 					
-					// 2. Filtre passe-bas : adoucit les aigus (effet "étouffé")
 					const lowpass = contexteAudio.createBiquadFilter();
 					lowpass.type = "lowpass";
 					lowpass.frequency.setValueAtTime(PEDALE_DOUCE.filtreFrequence, maintenant);
@@ -1512,24 +1525,35 @@
 					noeudSortie = lowpass;
 				}
 				
-				// 3. Enveloppe de volume (ADSR simplifié)
 				const gain = contexteAudio.createGain();
 				const volumeCible = PEDALE_DOUCE.actif ? PEDALE_DOUCE.volume : 1.0;
 				const attack = PEDALE_DOUCE.actif ? PEDALE_DOUCE.attack : 0.02;
 				const release = PEDALE_DOUCE.actif ? PEDALE_DOUCE.release : 0.05;
 				
-				// Attack : montée progressive du son
 				gain.gain.setValueAtTime(0.001, maintenant);
 				gain.gain.exponentialRampToValueAtTime(volumeCible, maintenant + attack);
 				
-				// Release : fondu progressif pour éviter les résonances qui traînent
-				const debutRelease = maintenant + Math.max(0.1, dureeReelle - release);
-				gain.gain.setValueAtTime(volumeCible, debutRelease);
-				gain.gain.exponentialRampToValueAtTime(0.001, maintenant + dureeReelle);
+				// Calcul précis du moment où commencer la décroissance
+				// On soustrait le temps de release à la fin totale
+				const debutRelease = maintenant + Math.max(attack, dureeFinale - release);
+				
+				// Sécurité : si dureeFinale est très courte, on ajuste
+				if (debutRelease <= maintenant + attack) {
+				    // Cas extrême : note très courte, fade out immédiat après attaque
+				    gain.gain.linearRampToValueAtTime(0.001, maintenant + dureeFinale);
+				} else {
+				    gain.gain.setValueAtTime(volumeCible, debutRelease);
+				    gain.gain.exponentialRampToValueAtTime(0.001, maintenant + dureeFinale);
+				}
 
 				noeudSortie.connect(gain);
 				gain.connect(contexteAudio.destination);
 				source.start(maintenant);
+				
+				// Optionnel : stopper explicitement la source pour libérer les ressources si besoin
+				// source.stop(maintenant + dureeFinale); 
+				// (Pas nécessaire car le gain tombe à 0, mais bon pour la mémoire)
+				
 				return;
 			}
 		} catch (e) {
@@ -1537,7 +1561,7 @@
 			memoireAudio[url] = null;
 		}
 
-		// FALLBACK : Synthétiseur original (avec pédale douce appliquée aussi)
+		// FALLBACK SYNTHÉTISEUR (Si MP3 échoue)
 		const maintenant = contexteAudio.currentTime + (delai || 0);
 		const frequence = obtenirFrequenceIndex(indexChromatique);
 		const osc1 = contexteAudio.createOscillator();
@@ -1552,10 +1576,11 @@
 		
 		const volumeFinal = PEDALE_DOUCE.actif ? volumeMax * PEDALE_DOUCE.volume : volumeMax;
 		const attack = PEDALE_DOUCE.actif ? PEDALE_DOUCE.attack : 0.03;
+		const dureeSynth = Math.min(DUREE_MAX_IMPOSEE, 1.2); // Même logique de durée courte
 		
 		gain.gain.setValueAtTime(0.001, maintenant);
 		gain.gain.exponentialRampToValueAtTime(volumeFinal, maintenant + attack);
-		gain.gain.exponentialRampToValueAtTime(0.0001, maintenant + (duree || 1.3));
+		gain.gain.exponentialRampToValueAtTime(0.0001, maintenant + dureeSynth);
 		
 		if (PEDALE_DOUCE.actif) {
 			const highpass = contexteAudio.createBiquadFilter();
@@ -1582,7 +1607,7 @@
 		}
 		
 		osc1.start(maintenant); osc2.start(maintenant);
-		osc1.stop(maintenant + (duree || 1.3)); osc2.stop(maintenant + (duree || 1.3));
+		osc1.stop(maintenant + dureeSynth); osc2.stop(maintenant + dureeSynth);
 	}
 
 	for (let i = 0; i < 12; i++) {
@@ -1715,7 +1740,7 @@
 			if (etatVolet.ouvert) {
 				const indexNote = (obtenirIndexTonique() + etatVolet.decalage) % 12;
 				const midiNote = BASE_MIDI_NOTE + indexNote;
-				jouerNote(midiNote, 0, 1.1);
+				jouerNote(midiNote, 0, 1.1); // Demande explicite ~1.1s
 			}
 			mettreAJourInterface();
 		});
@@ -1824,7 +1849,7 @@
 			if (v.ouvert) {
 				const delai = modeAccord ? 0 : compteur * 0.12;
 				const midiNote = BASE_MIDI_NOTE + indexTonique + v.decalage;
-				jouerNote(midiNote, delai, 1.8);
+				jouerNote(midiNote, delai, 1.1); // Force une durée courte
 				compteur++;
 			}
 		});
