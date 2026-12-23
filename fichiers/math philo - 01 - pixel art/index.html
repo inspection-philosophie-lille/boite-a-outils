@@ -399,8 +399,8 @@
 
 		.potentiometer-container {
 			position: relative;
-			width: 220px;
-			height: 220px;
+			width: 210px;
+			height: 210px;
 			display: flex;
 			align-items: center;
 			justify-content: center;
@@ -473,12 +473,12 @@
 			position: absolute;
 			left: 50%;
 			top: 50%;
-			font-size: 11px;
+			font-size: 12px;
 			color: var(--font-color);
 			font-weight: bold;
 			opacity: 0.75;
 			text-align: center;
-			width: 82px;
+			width: 56px;
 			line-height: 1.15;
 			cursor: pointer;
 			pointer-events: auto;
@@ -520,15 +520,15 @@
 		}
 		.image-info h3 {
 			font-size: 1.2rem;
-			color: var(--primary-color);
+			color: var(--font-color);
 			margin: 0 0 5px 0;
-			font-weight: bold;
+			font-style: italic;
 		}
 		.image-info p {
 			font-size: 1rem;
 			color: var(--font-color);
 			margin: 0;
-			font-style: italic;
+			font-style: normal;
 			opacity: 0.8;
 		}
 
@@ -628,8 +628,8 @@
 			}
 
 			.potentiometer-container { 
-				width: 175px;
-				height: 175px;
+				width: 165px;
+				height: 165px;
 			}
 			#potentiometer { 
 				width: 72px;
@@ -641,8 +641,8 @@
 				top: 5px;
 			}
 			.graduation-text {
-				font-size: 9.5px;
-				width: 68px;
+				font-size: 10.5px;
+				width: 48px;
 			}
 		
 			#canvas { 
@@ -778,7 +778,7 @@
 			</div>
 			<div class="toolbar-center">
 				<div class="toolbar-title">pixel art philosophique</div>
-				<div class="toolbar-subtitle">la réalité et sa représentation</div>
+				<div class="toolbar-subtitle">carroyage et réalité</div>
 			</div>
 			<div class="toolbar-right">
 				<button class="btn btn-fullscreen" id="fullscreenButton" data-action="fullscreen" data-title="plein écran (F)">
@@ -842,7 +842,7 @@
 			</div>
 			<div class="mobile-title-wrapper">
 				<div class="mobile-title">pixel art philosophique</div>
-				<div class="mobile-subtitle">la réalité et sa représentation</div>
+				<div class="mobile-subtitle">carroyage et réalité</div>
 			</div>
 		</div>
 	</div>
@@ -862,7 +862,7 @@
 		<div class="controls-pixel">
 			<div class="potentiometer-group">
 				<div class="potentiometer-container">
-					<div id="potentiometer" role="slider" tabindex="0" aria-label="niveau de pixellisation" aria-valuemin="1" aria-valuemax="50" aria-valuenow="50"></div>
+					<div id="potentiometer" role="slider" tabindex="0" aria-label="pourcentage de pixellisation" aria-valuemin="1" aria-valuemax="50" aria-valuenow="50"></div>
 					<div class="graduations" id="graduations"></div>
 				</div>
 			</div>
@@ -911,7 +911,7 @@
 					<path d="M21 22v-6h-6"></path>
 					<path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"></path>
 				</svg>
-				<span class="item-label">réinitialiser la pixellisation</span>
+				<span class="item-label">réinitialiser le cadrage</span>
 			</button>
 			<button class="menu-item" id="aboutButton">
 				<svg class="submenu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -942,7 +942,7 @@
 						<circle cx="28" cy="12" r="2"/>
 					</svg>
 					<strong>objectif</strong><br><br>
-					explorer la relation entre réalité et représentation à travers l'effet de pixellisation.
+					explorer la relation entre réalité et représentation en reliant la pixellisation numérique au procédé traditionnel du <strong>carroyage</strong> (ou mise au carreau) utilisé en peinture : en décomposant une image en unités élémentaires de plus en plus fines, l'application interroge le seuil à partir duquel une forme devient reconnaissable et fait sens.
 				</p>
 			</div>
 			<div class="settings-info">
@@ -956,7 +956,7 @@
 				</p>
 				<br>
 				<p>• chargez une image via 📁, glisser-déposer ou collage (Ctrl+V)</p>
-				<p>• utilisez le potentiomètre (clic, rotation ou flèches) pour ajuster la pixellisation</p>
+				<p>• utilisez le potentiomètre (clic, rotation ou flèches) pour affiner la grille de carroyage</p>
 				<p>• clic gauche : cran suivant | clic droit / double-clic : cran précédent</p>
 			</div>
 		</div>
@@ -1028,7 +1028,7 @@
 					<tr><td class="key-combo"><kbd>R</kbd></td><td>nouvelle image aléatoire</td></tr>
 					<tr><td class="key-combo"><kbd>F</kbd></td><td>plein écran</td></tr>
 					<tr><td class="key-combo"><kbd>M</kbd></td><td>ouvrir / fermer le menu</td></tr>
-					<tr><td class="key-combo"><kbd>←</kbd> <kbd>→</kbd></td><td>régler la pixellisation</td></tr>
+					<tr><td class="key-combo"><kbd>←</kbd> <kbd>→</kbd></td><td>régler le carroyage</td></tr>
 					<tr><td class="key-combo"><kbd>Ctrl+V</kbd></td><td>coller une image</td></tr>
 					<tr><td class="key-combo"><kbd>Échap</kbd></td><td>fermer</td></tr>
 				</table>
@@ -1089,12 +1089,20 @@
 	<script>
 		const PHOTOS_FOLDER = 'photos/';
 		const AVAILABLE_IMAGES = [
-			{ file: 'creationdadam.jpg', title: 'La Création d\'Adam', author: 'Michel-Ange' },
-			{ file: 'ladamealhermine.jpg', title: 'La Dame à l\'hermine', author: 'Léonard de Vinci' },
-			{ file: 'lalaitiere.jpg', title: 'La Laitière', author: 'Johannes Vermeer' },
+			{ file: 'creationdadam.jpg', title: 'La création d\'Adam', author: 'Michel-Ange' },
+			{ file: 'dejeunersurlherbe.jpg', title: 'Le déjeuner sur l\'herbe', author: 'Édouard Manet' },
+			{ file: 'guernica.jpg', title: 'Guernica', author: 'Pablo Picasso' },
+			{ file: 'impression.jpg', title: 'Impression, soleil levant', author: 'Claude Monet' },
+			{ file: 'ladamealhermine.jpg', title: 'La dame à l\'hermine', author: 'Léonard de Vinci' },
+			{ file: 'lalaitiere.jpg', title: 'La laitière', author: 'Johannes Vermeer' },
+			{ file: 'laliberteguidantlepeuple.jpg', title: 'La liberté guidant le peuple', author: 'Eugène Delacroix' },
+			{ file: 'leradeaudelameduse.jpg', title: 'Le radeau de la méduse', author: 'Jean-Louis Théodore Géricault' },
 			{ file: 'monalisa.jpg', title: 'La Joconde', author: 'Léonard de Vinci' },
 			{ file: 'nuitetoilee.jpg', title: 'La Nuit étoilée', author: 'Vincent van Gogh' }
 		];
+
+		let unusedImageIndices = [];
+		let lastImageIndex = -1;
 
 		const imageInput = document.getElementById('imageInput');
 		const sequencesBtn = document.getElementById('sequencesBtn');
@@ -1127,15 +1135,14 @@
 		let originalImageData = null;
 		let currentImageTitle = "";
 		let currentImageAuthor = "";
-		let lastImageIndex = -1;
 
-		// 5 crans progressifs de gauche (-120°) à droite (+120°)
+		// 5 crans progressifs de gauche (-120°) à droite (+120°) avec pourcentages uniquement
 		const STEPS = [
-			{ index: 0, angle: -120, label: "très difficile", level: 50 },
-			{ index: 1, angle: -60, label: "difficile", level: 35 },
-			{ index: 2, angle: 0, label: "moyen", level: 20 },
-			{ index: 3, angle: 60, label: "facile", level: 10 },
-			{ index: 4, angle: 120, label: "pas de pixellisation", level: 1 }
+			{ index: 0, angle: -120, label: "50 %", level: 50 },
+			{ index: 1, angle: -60, label: "35 %", level: 35 },
+			{ index: 2, angle: 0, label: "20 %", level: 20 },
+			{ index: 3, angle: 60, label: "10 %", level: 10 },
+			{ index: 4, angle: 120, label: "0 %", level: 1 }
 		];
 		const CLEAR_STEP_INDEX = 4;
 
@@ -1153,7 +1160,7 @@
 			graduationsContainer.innerHTML = '';
 			const isMobile = window.innerWidth <= 600;
 			const markRadius = isMobile ? -49 : -62;
-			const textRadius = isMobile ? -76 : -94;
+			const textRadius = isMobile ? -70 : -86;
 
 			STEPS.forEach(step => {
 				const mark = document.createElement('div');
@@ -1280,8 +1287,9 @@
 			});
 		});
 
-		homeBtnDesktop?.addEventListener('click', () => window.open('https://ac-lille.fr', '_blank'));
-		homeBtnMobile?.addEventListener('click', () => window.open('https://ac-lille.fr', '_blank'));
+		const ACADEMIC_HOME_URL = 'https://pedagogie.ac-lille.fr/philosophie/boite-a-outil/';
+		homeBtnDesktop?.addEventListener('click', () => window.open(ACADEMIC_HOME_URL, '_blank'));
+		homeBtnMobile?.addEventListener('click', () => window.open(ACADEMIC_HOME_URL, '_blank'));
 
 		fullscreenButton?.addEventListener('click', toggleFullscreen);
 		fullscreenButtonMobile?.addEventListener('click', toggleFullscreen);
@@ -1397,13 +1405,24 @@
 				return;
 			}
 
-			let randomIndex = Math.floor(Math.random() * AVAILABLE_IMAGES.length);
-			if (AVAILABLE_IMAGES.length > 1 && randomIndex === lastImageIndex) {
-				randomIndex = (randomIndex + 1) % AVAILABLE_IMAGES.length;
+			// Tirage aléatoire sans remise jusqu'à épuisement de la série
+			if (unusedImageIndices.length === 0) {
+				unusedImageIndices = AVAILABLE_IMAGES.map((_, idx) => idx);
+				if (unusedImageIndices.length > 1 && lastImageIndex !== -1) {
+					unusedImageIndices = unusedImageIndices.filter(idx => idx !== lastImageIndex);
+				}
 			}
-			lastImageIndex = randomIndex;
 
-			const imgData = AVAILABLE_IMAGES[randomIndex];
+			const poolPosition = Math.floor(Math.random() * unusedImageIndices.length);
+			const chosenIndex = unusedImageIndices.splice(poolPosition, 1)[0];
+
+			if (unusedImageIndices.length === AVAILABLE_IMAGES.length - 2 && lastImageIndex !== -1 && !unusedImageIndices.includes(lastImageIndex)) {
+				unusedImageIndices.push(lastImageIndex);
+			}
+
+			lastImageIndex = chosenIndex;
+
+			const imgData = AVAILABLE_IMAGES[chosenIndex];
 			const imageUrl = PHOTOS_FOLDER + imgData.file;
 
 			const img = new Image();
@@ -1446,7 +1465,7 @@
 				return;
 			}
 
-			// Curseur initial sur "très difficile" (index 0, -120°)
+			// Curseur initial sur "50 %" (index 0, -120°)
 			currentStepIndex = 0;
 			rotationAngle = STEPS[0].angle;
 
@@ -1641,7 +1660,7 @@
 				return;
 			}
 			setStep(0);
-			showToaster("✅ pixellisation réinitialisée");
+			showToaster("✅ carroyage réinitialisé");
 		}
 
 		reloadButton?.addEventListener('click', loadRandomImage);
@@ -1682,7 +1701,7 @@
 				case 'r': loadRandomImage(); break;
 				case 'f': toggleFullscreen(); break;
 				case 's': imageInput.click(); break;
-				case 'h': window.open('https://ac-lille.fr', '_blank'); break;
+				case 'h': window.open(ACADEMIC_HOME_URL, '_blank'); break;
 				case 'escape': closeMenu(); break;
 			}
 		});
