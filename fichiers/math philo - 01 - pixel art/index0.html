@@ -579,7 +579,7 @@
 				</button>
 			</div>
 			<div class="toolbar-center">
-				<div class="toolbar-title">pixel art</div>
+				<div class="toolbar-title">pixel art philosophique</div>
 				<div class="toolbar-subtitle">la réalité et sa représentation</div>
 			</div>
 			<div class="toolbar-right">
@@ -657,7 +657,7 @@
 			<div class="potentiometer-group">
 				<div class="potentiometer-container">
 					<div class="potentiometer-shadow"></div>
-					<div id="potentiometer" role="slider" aria-valuemin="1" aria-valuemax="50" aria-valuenow="1"></div>
+					<div id="potentiometer" role="slider" aria-valuemin="1" aria-valuemax="50" aria-valuenow="11"></div>
 					<div class="graduations" id="graduations"></div>
 				</div>
 			</div>
@@ -937,22 +937,23 @@
 		const ctx = canvas.getContext('2d', { willReadFrequently: true });
 		const defaultMessage = document.getElementById('defaultMessage');
 
-		// === VARIABLES GLOBALES (déclarées AVANT toute utilisation) ===
+		// === VARIABLES GLOBALES ===
 		let originalImage = new Image();
 		let originalImageData = null;
-		let pixelationLevel = 1;
+		let pixelationLevel = 11;
 		const pixelationSteps = Array.from({length: 50}, (_, i) => i + 1);
-		let currentStepIndex = 0;
-		let rotationAngle = 0;
+		// 2e grande marque grise = index 10 (0 et 10 sont les grandes marques) → valeur 11, angle 72°
+		let currentStepIndex = 10;
+		let rotationAngle = 10 * 7.2;
 		let isDragging = false;
 		let lastStepIndex = 0;
 		let pixelationTimeout = null;
 
 		// === CONSTANTES ===
-		const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 Mo
+		const MAX_FILE_SIZE = 10 * 1024 * 1024;
 		const DEFAULT_IMAGE_URL = 'mona lisa.jpg';
 
-		// === PARAMÈTRES (déclarés AVANT utilisation dans loadImageToCanvas) ===
+		// === PARAMÈTRES ===
 		let hapticEnabled = localStorage.getItem('hapticEnabled') !== 'false';
 		let startMaxEnabled = localStorage.getItem('startMaxEnabled') === 'true';
 
@@ -985,40 +986,29 @@
 			}
 		}
 
-		// === FOCUS TRAP DANS LES MENUS ===
+		// === FOCUS TRAP ===
 		function trapFocus(element) {
 			const focusableSelectors = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 			const focusableElements = element.querySelectorAll(focusableSelectors);
 			if (focusableElements.length === 0) return;
-			
 			const first = focusableElements[0];
 			const last = focusableElements[focusableElements.length - 1];
-			
 			function handleTab(e) {
 				if (e.key !== 'Tab') return;
-				
 				if (e.shiftKey) {
-					if (document.activeElement === first) {
-						e.preventDefault();
-						last.focus();
-					}
+					if (document.activeElement === first) { e.preventDefault(); last.focus(); }
 				} else {
-					if (document.activeElement === last) {
-						e.preventDefault();
-						first.focus();
-					}
+					if (document.activeElement === last) { e.preventDefault(); first.focus(); }
 				}
 			}
-			
 			element.addEventListener('keydown', handleTab);
 			first.focus();
-			
 			return () => element.removeEventListener('keydown', handleTab);
 		}
 
 		let currentFocusTrapCleanup = null;
 
-		// === GESTION MENU / SUBMENU ===
+		// === MENU / SUBMENU ===
 		function closeAllSubmenus() {
 			document.querySelectorAll('.submenu').forEach(s => s.classList.remove('active'));
 		}
@@ -1029,10 +1019,7 @@
 			document.body.style.overflow = '';
 			document.body.classList.remove('menu-open');
 			closeAllSubmenus();
-			if (currentFocusTrapCleanup) {
-				currentFocusTrapCleanup();
-				currentFocusTrapCleanup = null;
-			}
+			if (currentFocusTrapCleanup) { currentFocusTrapCleanup(); currentFocusTrapCleanup = null; }
 		}
 
 		function toggleMenu() {
@@ -1095,13 +1082,11 @@
 			document.body.classList.toggle('fullscreen', isFullscreen);
 			const trigger = document.getElementById('hoverTrigger');
 			if (trigger) trigger.classList.toggle('active', isFullscreen);
-			
 			document.querySelectorAll('.btn-fullscreen').forEach(btn => {
 				btn.classList.toggle('fullscreen-active', isFullscreen);
 				btn.dataset.title = isFullscreen ? 'quitter plein écran (F)' : 'plein écran (F)';
 				if (isFullscreen) {
-					btn.innerHTML = `
-					<svg class="fullscreen-exit-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="butt">
+					btn.innerHTML = `<svg class="fullscreen-exit-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="butt">
 					<line x1="1" y1="7" x2="7" y2="7"/><line x1="7" y1="7" x2="7" y2="1"/>
 					<line x1="13" y1="1" x2="13" y2="7"/><line x1="13" y1="7" x2="19" y2="7"/>
 					<line x1="1" y1="13" x2="7" y2="13"/><line x1="7" y1="13" x2="7" y2="19"/>
@@ -1118,7 +1103,7 @@
 			});
 		}
 
-		// === EXPORT DE L'IMAGE ===
+		// === EXPORT ===
 		function exportImage() {
 			if (!originalImage.src || originalImage.width === 0) {
 				showToaster("⚠️ aucune image à exporter");
@@ -1126,10 +1111,7 @@
 			}
 			try {
 				canvas.toBlob((blob) => {
-					if (!blob) {
-						showToaster("❌ erreur d'export");
-						return;
-					}
+					if (!blob) { showToaster("❌ erreur d'export"); return; }
 					const url = URL.createObjectURL(blob);
 					const a = document.createElement('a');
 					a.href = url;
@@ -1145,10 +1127,7 @@
 			}
 		}
 
-		exportButton?.addEventListener('click', () => {
-			exportImage();
-			closeMenu();
-		});
+		exportButton?.addEventListener('click', () => { exportImage(); closeMenu(); });
 
 		// === LOGIQUE PIXEL ART ===
 		sequencesBtn?.addEventListener('click', () => imageInput.click());
@@ -1156,7 +1135,6 @@
 
 		// === DRAG & DROP ===
 		let dragCounter = 0;
-		
 		document.addEventListener('dragenter', (e) => {
 			e.preventDefault();
 			dragCounter++;
@@ -1164,47 +1142,28 @@
 				dropOverlay.classList.add('active');
 			}
 		});
-		
 		document.addEventListener('dragleave', (e) => {
 			e.preventDefault();
 			dragCounter--;
-			if (dragCounter === 0) {
-				dropOverlay.classList.remove('active');
-			}
+			if (dragCounter === 0) dropOverlay.classList.remove('active');
 		});
-		
-		document.addEventListener('dragover', (e) => {
-			e.preventDefault();
-		});
-		
+		document.addEventListener('dragover', (e) => { e.preventDefault(); });
 		document.addEventListener('drop', (e) => {
 			e.preventDefault();
 			dragCounter = 0;
 			dropOverlay.classList.remove('active');
-			
 			const files = e.dataTransfer.files;
-			if (files && files.length > 0) {
-				handleImageFile(files[0]);
-			}
+			if (files && files.length > 0) handleImageFile(files[0]);
 		});
+		canvas.addEventListener('dragover', (e) => { e.preventDefault(); canvas.classList.add('drag-over'); });
+		canvas.addEventListener('dragleave', () => { canvas.classList.remove('drag-over'); });
+		canvas.addEventListener('drop', () => { canvas.classList.remove('drag-over'); });
 
-		canvas.addEventListener('dragover', (e) => {
-			e.preventDefault();
-			canvas.classList.add('drag-over');
-		});
-		canvas.addEventListener('dragleave', () => {
-			canvas.classList.remove('drag-over');
-		});
-		canvas.addEventListener('drop', (e) => {
-			canvas.classList.remove('drag-over');
-		});
-
-		// === COLLAGE DEPUIS PRESSE-PAPIER ===
+		// === COLLAGE ===
 		document.addEventListener('paste', (e) => {
 			if (e.target.matches('input, textarea')) return;
 			const items = e.clipboardData?.items;
 			if (!items) return;
-			
 			for (let item of items) {
 				if (item.type.startsWith('image/')) {
 					e.preventDefault();
@@ -1215,19 +1174,17 @@
 			}
 		});
 
-		// === TRAITEMENT FICHIER IMAGE ===
+		// === TRAITEMENT FICHIER ===
 		function handleImageFile(file) {
 			if (!file || !file.type.startsWith('image/')) {
 				showToaster("❌ veuillez sélectionner une image valide");
 				return;
 			}
-			
 			if (file.size > MAX_FILE_SIZE) {
 				const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
 				showToaster(`❌ fichier trop volumineux (${sizeMB} Mo, max 10 Mo)`);
 				return;
 			}
-			
 			const reader = new FileReader();
 			reader.onload = function(event) {
 				const img = new Image();
@@ -1236,18 +1193,14 @@
 					loadImageToCanvas(img);
 					showToaster("✅ image chargée !");
 				};
-				img.onerror = function() {
-					showToaster("❌ erreur de chargement de l'image");
-				};
+				img.onerror = function() { showToaster("❌ erreur de chargement de l'image"); };
 				img.src = event.target.result;
 			};
-			reader.onerror = function() {
-				showToaster("❌ erreur de lecture du fichier");
-			};
+			reader.onerror = function() { showToaster("❌ erreur de lecture du fichier"); };
 			reader.readAsDataURL(file);
 		}
 
-		// === CHARGEMENT DE L'IMAGE PAR DÉFAUT ===
+		// === CHARGEMENT IMAGE PAR DÉFAUT ===
 		function loadDefaultImage() {
 			const img = new Image();
 			img.onload = function() {
@@ -1278,16 +1231,26 @@
 			defaultMessage.style.display = 'none';
 			
 			ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-			originalImageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+			try {
+				originalImageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+			} catch (e) {
+				originalImageData = null;
+				showToaster("⚠️ canvas bloqué : chargez l'image via 📁");
+				console.error('getImageData failed:', e);
+				return;
+			}
 			
+			// Position par défaut : 2e grande marque grise (index 10 → valeur 11, angle 72°)
 			if (startMaxEnabled) {
 				currentStepIndex = 49;
 				rotationAngle = 49 * 7.2;
 			} else {
-				currentStepIndex = 0;
-				rotationAngle = 0;
+				currentStepIndex = 10;
+				rotationAngle = 10 * 7.2;
 			}
+			pixelationLevel = pixelationSteps[currentStepIndex];
 			potentiometer.style.transform = `rotate(${rotationAngle}deg)`;
+			potentiometer.setAttribute('aria-valuenow', pixelationLevel);
 			applyPixelation();
 		}
 
@@ -1352,18 +1315,13 @@
 			newAngle = Math.round(newAngle / 7.2) * 7.2;
 			rotationAngle = newAngle;
 			const newStepIndex = Math.round(newAngle / 7.2) % 50;
-			
-			if (newStepIndex !== currentStepIndex) {
-				hapticFeedback();
-			}
-			
+			if (newStepIndex !== currentStepIndex) hapticFeedback();
 			currentStepIndex = newStepIndex;
 			updatePotentiometer();
 		}
 
 		document.addEventListener('mouseup', stopDragging);
 		document.addEventListener('touchend', stopDragging);
-
 		function stopDragging() { isDragging = false; }
 
 		function updatePotentiometer() {
@@ -1373,7 +1331,7 @@
 			applyPixelationDebounced();
 		}
 
-		// === PIXELISATION AVEC DEBOUNCE ===
+		// === PIXELISATION ===
 		function applyPixelationDebounced() {
 			clearTimeout(pixelationTimeout);
 			pixelationTimeout = setTimeout(applyPixelation, 16);
@@ -1381,18 +1339,14 @@
 
 		function applyPixelation() {
 			if (!originalImageData || !originalImage.src || originalImage.width === 0) return;
-			
 			ctx.putImageData(originalImageData, 0, 0);
-
 			if (pixelationLevel > 1) {
 				const pixelSize = Math.max(1, Math.floor(Math.min(canvas.width, canvas.height) * (pixelationLevel / 100)));
 				const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
 				const data = imageData.data;
-
 				for (let y = 0; y < canvas.height; y += pixelSize) {
 					for (let x = 0; x < canvas.width; x += pixelSize) {
 						let sumR = 0, sumG = 0, sumB = 0, sumA = 0, count = 0;
-						
 						for (let dy = 0; dy < pixelSize && y + dy < canvas.height; dy++) {
 							for (let dx = 0; dx < pixelSize && x + dx < canvas.width; dx++) {
 								const pixelIndex = ((y + dy) * canvas.width + (x + dx)) * 4;
@@ -1404,13 +1358,11 @@
 								count++;
 							}
 						}
-						
 						const avgA = Math.floor(sumA / count);
 						const alphaFactor = avgA > 0 ? 255 / avgA : 0;
 						const avgR = Math.floor((sumR / count) * alphaFactor);
 						const avgG = Math.floor((sumG / count) * alphaFactor);
 						const avgB = Math.floor((sumB / count) * alphaFactor);
-
 						for (let dy = 0; dy < pixelSize && y + dy < canvas.height; dy++) {
 							for (let dx = 0; dx < pixelSize && x + dx < canvas.width; dx++) {
 								const pixelIndex = ((y + dy) * canvas.width + (x + dx)) * 4;
@@ -1431,10 +1383,13 @@
 				currentStepIndex = 49;
 				rotationAngle = 49 * 7.2;
 			} else {
-				currentStepIndex = 0;
-				rotationAngle = 0;
+				currentStepIndex = 10;
+				rotationAngle = 10 * 7.2;
 			}
-			updatePotentiometer();
+			pixelationLevel = pixelationSteps[currentStepIndex];
+			potentiometer.style.transform = `rotate(${rotationAngle}deg)`;
+			potentiometer.setAttribute('aria-valuenow', pixelationLevel);
+			applyPixelationDebounced();
 			showToaster(originalImage.src ? "✅ pixellisation réinitialisée" : "⚠️ aucune image chargée");
 		}
 
@@ -1442,7 +1397,7 @@
 		reloadButtonMobile?.addEventListener('click', resetApp);
 		resetButtonMenu?.addEventListener('click', () => { resetApp(); closeMenu(); });
 
-		// === PARAMÈTRES (toggles) ===
+		// === PARAMÈTRES ===
 		const darkModeToggle = document.getElementById('darkModeToggle');
 		const colorblindToggle = document.getElementById('colorblindToggle');
 		const animationsToggle = document.getElementById('animationsToggle');
@@ -1452,8 +1407,8 @@
 		if(localStorage.getItem('darkMode') === 'true') { document.body.classList.add('dark-theme'); darkModeToggle.checked = true; }
 		if(localStorage.getItem('colorblindMode') === 'true') { document.body.classList.add('colorblind-mode'); colorblindToggle.checked = true; }
 		if(localStorage.getItem('animations') === 'false') { document.body.classList.add('no-animations'); animationsToggle.checked = false; }
-		if(hapticEnabled === false) { hapticToggle.checked = false; }
-		if(startMaxEnabled) { startMaxToggle.checked = true; }
+		if(hapticEnabled === false) hapticToggle.checked = false;
+		if(startMaxEnabled) startMaxToggle.checked = true;
 
 		darkModeToggle?.addEventListener('change', function() {
 			document.body.classList.toggle('dark-theme', this.checked);
