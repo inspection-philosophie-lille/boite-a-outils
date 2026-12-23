@@ -904,6 +904,14 @@
 				</svg>
 				<span class="item-label">raccourcis</span>
 			</button>
+			<button class="menu-item" id="exportButton">
+				<svg class="submenu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+					<polyline points="7 10 12 15 17 10"></polyline>
+					<line x1="12" y1="15" x2="12" y2="3"></line>
+				</svg>
+				<span class="item-label">exporter l'image</span>
+			</button>
 			<button class="menu-item" id="resetButtonMenu">
 				<svg class="submenu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 					<path d="M3 2v6h6"></path>
@@ -958,6 +966,7 @@
 				<p>• chargez une image via 📁, glisser-déposer ou collage (Ctrl+V)</p>
 				<p>• utilisez le potentiomètre (clic, rotation ou flèches) pour ajuster la pixellisation</p>
 				<p>• clic gauche : cran suivant | clic droit / double-clic : cran précédent</p>
+				<p>• exportez votre création via le menu</p>
 			</div>
 		</div>
 	</div>
@@ -1010,6 +1019,17 @@
 				</span>
 				<label class="theme-switch"><input type="checkbox" id="darkModeToggle"><span class="slider"></span></label>
 			</div>
+			<div class="toggle-container">
+				<span class="toggle-label">
+					<svg class="submenu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<polyline points="23 4 23 10 17 10"></polyline>
+						<polyline points="1 20 1 14 7 14"></polyline>
+						<path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+					</svg>
+					démarrer sans pixellisation
+				</span>
+				<label class="theme-switch"><input type="checkbox" id="startMaxToggle"><span class="slider"></span></label>
+			</div>
 		</div>
 	</div>
 
@@ -1026,6 +1046,7 @@
 					<tr><td class="key-combo"><kbd>S</kbd></td><td>charger une image</td></tr>
 					<tr><td class="key-combo"><kbd>H</kbd></td><td>renvoi au site académique</td></tr>
 					<tr><td class="key-combo"><kbd>R</kbd></td><td>nouvelle image aléatoire</td></tr>
+					<tr><td class="key-combo"><kbd>E</kbd></td><td>exporter l'image</td></tr>
 					<tr><td class="key-combo"><kbd>F</kbd></td><td>plein écran</td></tr>
 					<tr><td class="key-combo"><kbd>M</kbd></td><td>ouvrir / fermer le menu</td></tr>
 					<tr><td class="key-combo"><kbd>←</kbd> <kbd>→</kbd></td><td>régler la pixellisation</td></tr>
@@ -1088,8 +1109,9 @@
 	</div>
 	<script>
 		const PHOTOS_FOLDER = 'photos/';
-		const AVAILABLE_IMAGES = [
+		const AVAILABLE_IMAGES = [	
 			{ file: 'creationdadam.jpg', title: 'La création d\'Adam', author: 'Michel-Ange' },
+			{ file: 'dejeunersurlherbe.jpg', title: 'Le déjeuner sur l'herbe', author: 'Edouard Manet' },			
 			{ file: 'guernica.jpg', title: 'Guerinca', author: 'Pablo Picasso' },
 			{ file: 'impression.jpg', title: 'Impression, soleil levant', author: "Claude Monet' },
 			{ file: 'ladamealhermine.jpg', title: 'La dame à l\'hermine', author: 'Léonard de Vinci' },
@@ -1097,7 +1119,7 @@
 			{ file: 'laliberteguidantlepeuple.jpg', title: 'La liberté guidant le peuple', author: 'Eugène Delacroix'},
 			{ file: 'leradeaudelameduse.jpg', title: 'Le radeau de la méduse', author: 'Jean-Louis Théodore Géricault'},
 			{ file: 'monalisa.jpg', title: 'La Joconde', author: 'Léonard de Vinci' },
-			{ file: 'nuitetoilee.jpg', title: 'La Nuit étoilée', author: 'Vincent van Gogh' }
+			{ file: 'nuitetoilee.jpg', title: 'La Nuit étoilée', author: 'Vincent van Gogh' }	
 		];
 
 		const imageInput = document.getElementById('imageInput');
@@ -1106,6 +1128,7 @@
 		const reloadButton = document.getElementById('reloadButton');
 		const reloadButtonMobile = document.getElementById('reloadButtonMobile');
 		const resetButtonMenu = document.getElementById('resetButtonMenu');
+		const exportButton = document.getElementById('exportButton');
 		const homeBtnDesktop = document.getElementById('homeBtnDesktop');
 		const homeBtnMobile = document.getElementById('homeBtnMobile');
 		const fullscreenButton = document.getElementById('fullscreenButton');
@@ -1152,6 +1175,7 @@
 		const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
 		let hapticEnabled = localStorage.getItem('hapticEnabled') !== 'false';
+		let startMaxEnabled = localStorage.getItem('startMaxEnabled') === 'true';
 
 		function renderGraduations() {
 			graduationsContainer.innerHTML = '';
@@ -1324,6 +1348,31 @@
 			});
 		}
 
+		function exportImage() {
+			if (!originalImage.src || originalImage.width === 0) {
+				showToaster("⚠️ aucune image à exporter");
+				return;
+			}
+			try {
+				canvas.toBlob((blob) => {
+					if (!blob) { showToaster("❌ erreur d'export"); return; }
+					const url = URL.createObjectURL(blob);
+					const a = document.createElement('a');
+					a.href = url;
+					a.download = `pixel-art-${Date.now()}.png`;
+					document.body.appendChild(a);
+					a.click();
+					document.body.removeChild(a);
+					URL.revokeObjectURL(url);
+					showToaster("✅ image exportée !");
+				}, 'image/png');
+			} catch (e) {
+				showToaster("❌ erreur d'export : " + e.message);
+			}
+		}
+
+		exportButton?.addEventListener('click', () => { exportImage(); closeMenu(); });
+
 		sequencesBtn?.addEventListener('click', () => imageInput.click());
 		sequencesBtnMobile?.addEventListener('click', () => imageInput.click());
 
@@ -1450,9 +1499,9 @@
 				return;
 			}
 
-			// Curseur initial sur "très difficile" (index 0, -120°)
-			currentStepIndex = 0;
-			rotationAngle = STEPS[0].angle;
+			// Par défaut sur "très difficile" (index 0, -120°), sauf si l'option "démarrer sans pixellisation" est cochée
+			currentStepIndex = startMaxEnabled ? CLEAR_STEP_INDEX : 0;
+			rotationAngle = STEPS[currentStepIndex].angle;
 
 			potentiometer.style.transform = `rotate(${rotationAngle}deg)`;
 			potentiometer.setAttribute('aria-valuenow', STEPS[currentStepIndex].level);
@@ -1656,11 +1705,13 @@
 		const colorblindToggle = document.getElementById('colorblindToggle');
 		const animationsToggle = document.getElementById('animationsToggle');
 		const hapticToggle = document.getElementById('hapticToggle');
+		const startMaxToggle = document.getElementById('startMaxToggle');
 
 		if(localStorage.getItem('darkMode') === 'true') { document.body.classList.add('dark-theme'); darkModeToggle.checked = true; }
 		if(localStorage.getItem('colorblindMode') === 'true') { document.body.classList.add('colorblind-mode'); colorblindToggle.checked = true; }
 		if(localStorage.getItem('animations') === 'false') { document.body.classList.add('no-animations'); animationsToggle.checked = false; }
 		if(hapticEnabled === false) hapticToggle.checked = false;
+		if(startMaxEnabled) startMaxToggle.checked = true;
 
 		darkModeToggle?.addEventListener('change', function() {
 			document.body.classList.toggle('dark-theme', this.checked);
@@ -1678,6 +1729,10 @@
 			hapticEnabled = this.checked;
 			localStorage.setItem('hapticEnabled', this.checked);
 		});
+		startMaxToggle?.addEventListener('change', function() {
+			startMaxEnabled = this.checked;
+			localStorage.setItem('startMaxEnabled', this.checked);
+		});
 
 		document.addEventListener('keydown', (e) => {
 			if(e.target.matches('input, textarea')) return;
@@ -1686,6 +1741,7 @@
 				case 'r': loadRandomImage(); break;
 				case 'f': toggleFullscreen(); break;
 				case 's': imageInput.click(); break;
+				case 'e': exportImage(); break;
 				case 'h': window.open('https://ac-lille.fr', '_blank'); break;
 				case 'escape': closeMenu(); break;
 			}
