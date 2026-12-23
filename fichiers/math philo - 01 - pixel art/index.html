@@ -880,7 +880,7 @@
 		<div class="controls-pixel">
 			<div class="potentiometer-group">
 				<div class="potentiometer-container">
-					<div id="potentiometer" role="slider" tabindex="0" aria-label="pourcentage de pixellisation" aria-valuemin="1" aria-valuemax="100" aria-valuenow="100"></div>
+					<div id="potentiometer" role="slider" tabindex="0" aria-label="pourcentage de pixellisation" aria-valuemin="1" aria-valuemax="100" aria-valuenow="10"></div>
 					<div class="graduations" id="graduations"></div>
 				</div>
 			</div>
@@ -1115,9 +1115,9 @@
 			{ file: 'lalaitiere.jpg', title: 'La laitière', author: 'Johannes Vermeer' },
 			{ file: 'laliberteguidantlepeuple.jpg', title: 'La liberté guidant le peuple', author: 'Eugène Delacroix' },
 			{ file: 'lanaissancedevenus.jpg', title: 'La naissance de Vénus', author: 'Sandro Botticelli' },
-			{ file: 'lavague.jpg', title: 'La Grande Vague de Kanagawa', author: 'Katsushika Hokusai' },			
+			{ file: 'lavague.jpg', title: 'La Grande Vague de Kanagawa', author: 'Katsushika Hokusai' },
 			{ file: 'leradeaudelameduse.jpg', title: 'Le radeau de la méduse', author: 'Jean-Louis Théodore Géricault' },
-			{ file: 'lesacredenapoleon.jpg', title: 'Le sacre de Napoléon', author: 'Jacques-Louis David' },			
+			{ file: 'lesacredenapoleon.jpg', title: 'Le sacre de Napoléon', author: 'Jacques-Louis David' },
 			{ file: 'monalisa.jpg', title: 'La Joconde', author: 'Léonard de Vinci' },
 			{ file: 'nuitetoilee.jpg', title: 'La nuit étoilée', author: 'Vincent van Gogh' }
 		];
@@ -1161,14 +1161,15 @@
 		const STEPS = [
 			{ index: 0, angle: -120, label: "100 %", level: 100 },
 			{ index: 1, angle: -60, label: "10 %", level: 10 },
-			{ index: 2, angle: 0, label: "5 %", level: 5 },
-			{ index: 3, angle: 60, label: "2 %", level: 2 },
+			{ index: 2, angle: 0, label: "6 %", level: 6 },
+			{ index: 3, angle: 60, label: "4 %", level: 4 },
 			{ index: 4, angle: 120, label: "0 %", level: 1 }
 		];
+		const DEFAULT_STEP_INDEX = 1;
 		const CLEAR_STEP_INDEX = 4;
 
-		let currentStepIndex = 0;
-		let rotationAngle = STEPS[0].angle;
+		let currentStepIndex = DEFAULT_STEP_INDEX;
+		let rotationAngle = STEPS[DEFAULT_STEP_INDEX].angle;
 		let isDragging = false;
 		let hasDragged = false;
 		let pixelationTimeout = null;
@@ -1219,6 +1220,7 @@
 		}
 
 		renderGraduations();
+		potentiometer.style.transform = `rotate(${rotationAngle}deg)`;
 		window.addEventListener('resize', renderGraduations);
 
 		function showToaster(message, duration = 3000) {
@@ -1486,9 +1488,9 @@
 				return;
 			}
 
-			// Curseur initial sur "100 %" (index 0, -120°)
-			currentStepIndex = 0;
-			rotationAngle = STEPS[0].angle;
+			// Curseur initial par défaut sur "10 %" (index 1, -60°)
+			currentStepIndex = DEFAULT_STEP_INDEX;
+			rotationAngle = STEPS[DEFAULT_STEP_INDEX].angle;
 
 			potentiometer.style.transform = `rotate(${rotationAngle}deg)`;
 			potentiometer.setAttribute('aria-valuenow', STEPS[currentStepIndex].level);
@@ -1686,7 +1688,7 @@
 				showToaster("⚠️ aucune image chargée");
 				return;
 			}
-			setStep(0);
+			setStep(DEFAULT_STEP_INDEX);
 			showToaster("✅ carroyage réinitialisé");
 		}
 
