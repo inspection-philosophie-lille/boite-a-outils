@@ -865,7 +865,7 @@
 		</div>
 	</div>
 
-	<div id="main-content-area">
+	<div id="main-content-area" tabindex="0">
 		<input type="file" id="imageInput" accept="image/*" style="display: none;">
 
 		<div class="canvas-wrapper">
@@ -922,7 +922,6 @@
 				</svg>
 				<span class="item-label">raccourcis</span>
 			</button>
-			<!-- 🔄 MODIFIÉ : Libellé du bouton mis à jour -->
 			<button class="menu-item" id="resetButtonMenu">
 				<svg class="submenu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 					<path d="M3 2v6h6"></path>
@@ -1096,19 +1095,21 @@
 	<script>
 		const PHOTOS_FOLDER = 'photos/';
 		const AVAILABLE_IMAGES = [
-			{ file: 'creationdadam.jpg', title: 'La création d\'Adam', author: 'Michel-Ange' },
-			{ file: 'dejeunersurlherbe.jpg', title: 'Le déjeuner sur l\'herbe', author: 'Édouard Manet' },
+			{ file: 'creation d\'adam.jpg', title: 'La création d\'Adam', author: 'Michel-Ange' },
+			{ file: 'le dejeuner sur l\'herbe.jpg', title: 'Le déjeuner sur l\'herbe', author: 'Édouard Manet' },
 			{ file: 'guernica.jpg', title: 'Guernica', author: 'Pablo Picasso' },
 			{ file: 'impression.jpg', title: 'Impression, soleil levant', author: 'Claude Monet' },
-			{ file: 'ladamealhermine.jpg', title: 'La dame à l\'hermine', author: 'Léonard de Vinci' },
-			{ file: 'lalaitiere.jpg', title: 'La laitière', author: 'Johannes Vermeer' },
-			{ file: 'laliberteguidantlepeuple.jpg', title: 'La liberté guidant le peuple', author: 'Eugène Delacroix' },
-			{ file: 'lanaissancedevenus.jpg', title: 'La naissance de Vénus', author: 'Sandro Botticelli' },
-			{ file: 'lavague.jpg', title: 'La Grande Vague de Kanagawa', author: 'Katsushika Hokusai' },
-			{ file: 'leradeaudelameduse.jpg', title: 'Le radeau de la méduse', author: 'Jean-Louis Théodore Géricault' },
-			{ file: 'lesacredenapoleon.jpg', title: 'Le sacre de Napoléon', author: 'Jacques-Louis David' },
-			{ file: 'monalisa.jpg', title: 'La Joconde', author: 'Léonard de Vinci' },
-			{ file: 'nuitetoilee.jpg', title: 'La nuit étoilée', author: 'Vincent van Gogh' }
+			{ file: 'la dame a l\'hermine.jpg', title: 'La dame à l\'hermine', author: 'Léonard de Vinci' },
+			{ file: 'la laitiere.jpg', title: 'La laitière', author: 'Johannes Vermeer' },
+			{ file: 'la liberte guidant le peuple.jpg', title: 'La liberté guidant le peuple', author: 'Eugène Delacroix' },
+			{ file: 'la naissance de venus.jpg', title: 'La naissance de Vénus', author: 'Sandro Botticelli' },
+			{ file: 'la persistance de la memoire.jpg', title: 'La persistance de la mémoire', author: 'Salvador Dali' },
+			{ file: 'la vague.jpg', title: 'La grande vague de Kanagawa', author: 'Katsushika Hokusai' },
+			{ file: 'le cri.jpg', title: 'Le cri', author: 'Edvard Munch' },
+			{ file: 'le radeau de la meduse.jpg', title: 'Le radeau de la méduse', author: 'Jean-Louis Théodore Géricault' },
+			{ file: 'le sacre de napoleon.jpg', title: 'Le sacre de Napoléon', author: 'Jacques-Louis David' },
+			{ file: 'mona lisa.jpg', title: 'La Joconde', author: 'Léonard de Vinci' },
+			{ file: 'nuit etoilee.jpg', title: 'La nuit étoilée', author: 'Vincent van Gogh' }
 		];
 
 		let unusedImageIndices = [];
@@ -1409,49 +1410,54 @@
 			reader.readAsDataURL(file);
 		}
 
-		function loadRandomImage() {
-			if (!AVAILABLE_IMAGES || AVAILABLE_IMAGES.length === 0) {
-				showToaster("⚠️ aucune image configurée dans la liste");
-				defaultMessage.textContent = "vérifiez la liste AVAILABLE_IMAGES dans le code";
-				defaultMessage.style.display = 'block';
-				return;
-			}
+	function loadRandomImage() {
+		if (!AVAILABLE_IMAGES || AVAILABLE_IMAGES.length === 0) {
+			showToaster("⚠️ aucune image configurée dans la liste");
+			defaultMessage.textContent = "vérifiez la liste AVAILABLE_IMAGES dans le code";
+			defaultMessage.style.display = 'block';
+			return;
+		}
 
-			// Tirage aléatoire sans remise jusqu'à épuisement de la série
-			if (unusedImageIndices.length === 0) {
-				unusedImageIndices = AVAILABLE_IMAGES.map((_, idx) => idx);
-				if (unusedImageIndices.length > 1 && lastImageIndex !== -1) {
-					unusedImageIndices = unusedImageIndices.filter(idx => idx !== lastImageIndex);
+		// Tirage aléatoire sans remise jusqu'à épuisement de la série
+		if (unusedImageIndices.length === 0) {
+			// 1. On recrée le tableau avec tous les indices disponibles
+			unusedImageIndices = AVAILABLE_IMAGES.map((_, idx) => idx);
+			
+			// 2. On retire l'image précédemment affichée pour éviter qu'elle ne sorte deux fois de suite
+			// (On vérifie qu'il y a bien plus d'une image pour éviter de vider complètement le tableau)
+			if (AVAILABLE_IMAGES.length > 1 && lastImageIndex !== -1) {
+				const indexToRemove = unusedImageIndices.indexOf(lastImageIndex);
+				if (indexToRemove !== -1) {
+					unusedImageIndices.splice(indexToRemove, 1);
 				}
 			}
-
-			const poolPosition = Math.floor(Math.random() * unusedImageIndices.length);
-			const chosenIndex = unusedImageIndices.splice(poolPosition, 1)[0];
-
-			if (unusedImageIndices.length === AVAILABLE_IMAGES.length - 2 && lastImageIndex !== -1 && !unusedImageIndices.includes(lastImageIndex)) {
-				unusedImageIndices.push(lastImageIndex);
-			}
-
-			lastImageIndex = chosenIndex;
-
-			const imgData = AVAILABLE_IMAGES[chosenIndex];
-			const imageUrl = PHOTOS_FOLDER + imgData.file;
-
-			const img = new Image();
-			img.onload = function() {
-				originalImage = img;
-				currentImageTitle = imgData.title;
-				currentImageAuthor = imgData.author;
-				loadImageToCanvas(img);
-				showToaster("✅ nouvelle image aléatoire chargée !");
-			};
-			img.onerror = function() {
-				showToaster(`⚠️ impossible de charger : ${imgData.file}`);
-				defaultMessage.textContent = "vérifiez le nom du fichier dans le code ou chargez une image manuellement";
-				defaultMessage.style.display = 'block';
-			};
-			img.src = imageUrl;
 		}
+
+		// 3. On pioche un indice au hasard dans le tableau restant et on le retire du tableau (splice)
+		const poolPosition = Math.floor(Math.random() * unusedImageIndices.length);
+		const chosenIndex = unusedImageIndices.splice(poolPosition, 1)[0];
+		
+		// 4. On mémorise cet indice pour le prochain tour
+		lastImageIndex = chosenIndex;
+
+		const imgData = AVAILABLE_IMAGES[chosenIndex];
+		const imageUrl = PHOTOS_FOLDER + imgData.file;
+
+		const img = new Image();
+		img.onload = function() {
+			originalImage = img;
+			currentImageTitle = imgData.title;
+			currentImageAuthor = imgData.author;
+			loadImageToCanvas(img);
+			showToaster("✅ nouvelle image aléatoire chargée !");
+		};
+		img.onerror = function() {
+			showToaster(`⚠️ impossible de charger : ${imgData.file}`);
+			defaultMessage.textContent = "vérifiez le nom du fichier dans le code ou chargez une image manuellement";
+			defaultMessage.style.display = 'block';
+		};
+		img.src = imageUrl;
+	}
 
 		function loadImageToCanvas(img) {
 			const maxWidth = window.innerWidth * 0.8;
@@ -1543,9 +1549,11 @@
 		potentiometer.addEventListener('keydown', function(e) {
 			if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
 				e.preventDefault();
+				e.stopPropagation(); // Empêche le déclenchement double avec l'écouteur global
 				setStep(Math.min(STEPS.length - 1, currentStepIndex + 1));
 			} else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
 				e.preventDefault();
+				e.stopPropagation(); // Empêche le déclenchement double avec l'écouteur global
 				setStep(Math.max(0, currentStepIndex - 1));
 			}
 		});
@@ -1672,27 +1680,17 @@
 			}
 		}
 
-		// 🔄 MODIFIÉ : Nouvelle fonction de réinitialisation complète
 		function resetApplication() {
-			// 1. Réinitialiser l'historique du tirage aléatoire pour repartir à zéro
 			unusedImageIndices = [];
 			lastImageIndex = -1;
-			
-			// 2. Masquer les infos de l'image actuelle pour éviter un flash visuel
 			imageInfo.classList.remove('visible');
-			
-			// 3. Recharger une image aléatoire (cela réinitialise aussi automatiquement 
-			// le carroyage à sa valeur par défaut via loadImageToCanvas)
 			loadRandomImage();
-			
-			// 4. Notification
 			showToaster("✅ application réinitialisée");
 		}
 
 		reloadButton?.addEventListener('click', loadRandomImage);
 		reloadButtonMobile?.addEventListener('click', loadRandomImage);
 		
-		// 🔄 MODIFIÉ : Appel de la nouvelle fonction de réinitialisation
 		resetButtonMenu?.addEventListener('click', () => { 
 			resetApplication(); 
 			closeMenu(); 
@@ -1725,17 +1723,29 @@
 			localStorage.setItem('hapticEnabled', this.checked);
 		});
 
-		document.addEventListener('keydown', (e) => {
-			if(e.target.matches('input, textarea')) return;
-			switch(e.key.toLowerCase()) {
-				case 'm': toggleMenu(); break;
-				case 'r': loadRandomImage(); break;
-				case 'f': toggleFullscreen(); break;
-				case 's': imageInput.click(); break;
-				case 'h': window.open(ACADEMIC_HOME_URL, '_blank'); break;
-				case 'escape': closeMenu(); break;
-			}
-		});
+	document.addEventListener('keydown', (e) => {
+		if (e.target.matches('input, textarea')) return;
+		const key = e.key.toLowerCase();
+		if (key === 'arrowleft' || key === 'left') {
+			e.preventDefault();
+			setStep(Math.max(0, currentStepIndex - 1));
+			return;
+		}
+		if (key === 'arrowright' || key === 'right') {
+			e.preventDefault();
+			setStep(Math.min(STEPS.length - 1, currentStepIndex + 1));
+			return;
+		}
+		switch(key) {
+			case 'm': toggleMenu(); break;
+			case 'r': loadRandomImage(); break;
+			case 'f': toggleFullscreen(); break;
+			case 's': imageInput.click(); break;
+			case 'h': window.open(ACADEMIC_HOME_URL, '_blank'); break;
+			case 'escape': 
+			case 'esc': closeMenu(); break;
+		}
+	});
 
 		document.addEventListener('fullscreenchange', updateFullscreen);
 		updateFullscreen();
