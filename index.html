@@ -6,861 +6,861 @@
 	<title>boîte à outils</title>
 	<link rel="icon" href="src/favicon.ico">
 	<style>
-		:root {
-			--bg-light: #F9F9FB;
-			--bg-dark: #121212;
-			--text-light: #000;
-			--text-dark: #fff;
-			--primary: #ff0000;
-			--border-color: #D7D7DB;
-			--hover-color: rgba(0, 0, 0, 0.05);
-			--shadow-outer: 8px 8px 15px rgba(0, 0, 0, 0.1),
-			-8px -8px 15px rgba(255, 255, 255, 0.8);
-			--shadow-inner: inset 2px 2px 5px rgba(0, 0, 0, 0.1),
-			inset -2px -2px 5px rgba(255, 255, 255, 0.8);
-			--shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.1);
-			--transition: all 0.3s ease;
-			--tooltip-bg: #ffffff;
-			--tooltip-color: #333333;
-			--white: #fff;
-			--grey-1: #e9e9e9;
-			--grey-2: #c1c1c1;
-			--grey-3: #3e3e3e;
-			--badge-bg: white;
-			--badge-text: black;
-			--btn-bg: #fff;
-			--font-color: #444;
-			--info-bg: #f0f0f0;
-			--info-border: #cccccc;
-			--info-color: #333333;
+	:root {
+		--bg-light: #F9F9FB;
+		--bg-dark: #121212;
+		--text-light: #000;
+		--text-dark: #fff;
+		--primary: #ff0000;
+		--border-color: #D7D7DB;
+		--hover-color: rgba(0, 0, 0, 0.05);
+		--shadow-outer: 8px 8px 15px rgba(0, 0, 0, 0.1),
+		-8px -8px 15px rgba(255, 255, 255, 0.8);
+		--shadow-inner: inset 2px 2px 5px rgba(0, 0, 0, 0.1),
+		inset -2px -2px 5px rgba(255, 255, 255, 0.8);
+		--shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.1);
+		--transition: all 0.3s ease;
+		--tooltip-bg: #ffffff;
+		--tooltip-color: #333333;
+		--white: #fff;
+		--grey-1: #e9e9e9;
+		--grey-2: #c1c1c1;
+		--grey-3: #3e3e3e;
+		--badge-bg: white;
+		--badge-text: black;
+		--btn-bg: #fff;
+		--font-color: #444;
+		--info-bg: #f0f0f0;
+		--info-border: #cccccc;
+		--info-color: #333333;
+	}
+
+	body.dark-mode {
+		--bg-light: #2B2A33;
+		--bg-dark: #f5f5f5;
+		--text-light: #fbfbfe;
+		--text-dark: #333;
+		--border-color: #4A4A4F;
+		--hover-color: rgba(255, 255, 255, 0.1);
+		--shadow-outer: 8px 8px 15px rgba(0, 0, 0, 0.6),
+		-8px -8px 15px rgba(255, 255, 255, 0.05);
+		--shadow-inner: inset 2px 2px 5px rgba(0, 0, 0, 0.6),
+		inset -2px -2px 5px rgba(255, 255, 255, 0.05);
+		--tooltip-bg: #333333;
+		--tooltip-color: #ffffff;
+		--white: #42414d;
+		--grey-1: #2B2A33;
+		--grey-2: #4A4A4F;
+		--grey-3: #fbfbfe;
+		--badge-bg: #2B2A33;
+		--badge-text: #fbfbfe;
+		--btn-bg: #2d2d2d;
+		--font-color: #e0e0e0;
+		--info-bg: #2a2a2a;
+		--info-border: #4a4a4a;
+		--info-color: #e0e0e0;
+		background: #2B2A33;
+		color: #fbfbfe;
+	}
+	
+	* { 
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+	}
+
+	body {
+		font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+		background: var(--bg-light);
+		color: var(--text-light);
+		line-height: 1.6;
+		min-height: 100vh;
+	}
+
+	.container {
+		max-width: 1300px;
+		margin: 0 auto;
+		padding: 40px 20px;
+	}
+
+	.page-header {
+		text-align: center;
+		margin-bottom: 40px;
+		padding-bottom: 20px;
+	}
+
+	.page-title {
+		font-size: 2.5rem;
+		font-weight: 700;
+		color: var(--primary);
+		margin-bottom: 10px;
+	}
+
+	.page-subtitle {
+		font-size: 1.2rem;
+		color: var(--text-light);
+		font-weight: 400;
+		opacity: 0.7;
+	}
+
+	.toolbar {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		width: 100%;
+		max-width: 1300px;
+		padding: 1rem;
+		margin: 0 auto 2rem auto;
+		background-color: var(--bg-light);
+		border-radius: 20px;
+		flex-wrap: wrap;
+	}
+
+	body.dark-mode .toolbar {
+		background: var(--grey-1);
+	}
+
+	.toolbar-left,
+	.toolbar-right {
+		display: flex;
+		gap: 1rem;
+	}
+
+	.toolbar-title {
+		text-align: center;
+		flex: 1;
+	}
+
+	.toolbar h1 {
+		color: var(--primary);
+		font-size: 2.5rem;
+		margin: 0;
+		font-weight: 603;
+	}
+
+	.toolbar h2 {
+		color: #000000;
+		font-size: 1rem;
+		margin: 0;
+		font-weight: 500;
+	}
+
+	body.dark-mode .toolbar h2 {
+		color: #ffffff;
+	}
+
+	.btn {
+		width: 60px;
+		height: 60px;
+		border-radius: 50%;
+		border: none;
+		background-color: var(--bg-light);
+		box-shadow: var(--shadow-outer);
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: var(--text-light);
+		position: relative;
+		font-size: 1rem;
+		flex-shrink: 0;
+	}
+
+	.btn.disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+		pointer-events: none;
+	}
+
+	body.dark-mode .btn {
+		background: var(--white);
+		color: var(--grey-3);
+	}
+
+	.btn:hover:not(.disabled) {
+		box-shadow: var(--shadow-inner);
+	}
+
+	.btn.reload:hover svg,
+	.btn.reset:hover svg {
+		animation: rotate 1s linear;
+	}
+
+	.btn::after {
+		content: attr(data-title);
+		position: absolute;
+		top: 100%;
+		left: 50%;
+		transform: translateX(-50%);
+		background-color: var(--tooltip-bg);
+		color: var(--tooltip-color);
+		padding: 0.3rem 0.6rem;
+		border-radius: 5px;
+		font-size: 0.8rem;
+		white-space: nowrap;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.2s;
+		margin-top: 0.5rem;
+		z-index: 1000;
+	}
+
+	.btn:hover::after {
+		opacity: 1;
+	}
+
+	@keyframes rotate {
+		from { transform: rotate(0deg); }
+		to { transform: rotate(360deg); }
+	}
+
+	.home-btn {
+		background-color: var(--bg-light) !important;
+		box-shadow: var(--shadow-outer) !important;
+		width: 60px !important;
+		height: 60px !important;
+		perspective: 1200px;
+		padding: 0;
+		border: none !important;
+	}
+	
+	.home-btn .icon-wrapper {
+		width: 60px;
+		height: 60px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		position: relative;
+		transform-style: preserve-3d;
+		transform: rotateY(0deg);
+	}
+	
+	.home-btn:hover .icon-wrapper {
+		animation: tourne360 2s infinite linear;
+	}
+	
+	@keyframes tourne360 {
+		0% { transform: rotateY(0deg); }
+		100% { transform: rotateY(360deg); }
+	}
+	
+	.home-btn svg {
+		width: 30px;
+		height: 30px;
+		color: currentColor;
+		z-index: 2;
+	}
+	
+	.home-btn:hover {
+		box-shadow: var(--shadow-inner) !important;
+	}
+
+	body.dark-mode .home-btn {
+		background: var(--white) !important;
+		color: var(--grey-3) !important;
+	}
+
+	.menu-btn {
+		position: relative;
+		z-index: 100;
+	}
+
+	.menu-btn .menu-icon {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		transition: transform 0.3s ease;
+	}
+
+	.menu-btn:hover .menu-icon {
+		transform: rotate(90deg);
+	}
+
+	.menu-btn span {
+		display: block;
+		width: 17px;
+		height: 2px;
+		background-color: var(--text-light);
+		transition: var(--transition);
+	}
+
+	.top-buttons {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 15px;
+		margin: 30px 0 40px;
+	}
+
+	.top-button {
+		background: var(--white);
+		color: var(--text-light);
+		border: 2px solid var(--border-color);
+		border-radius: 50px;
+		padding: 12px 28px;
+		font-size: 1rem;
+		font-weight: 600;
+		text-decoration: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		transition: all 0.3s ease;
+		cursor: pointer;
+		box-shadow: var(--shadow-outer);
+		letter-spacing: 0.3px;
+		min-width: 160px;
+	}
+
+	.top-button:hover {
+		transform: translateY(-3px);
+		box-shadow: var(--shadow-hover);
+		border-color: var(--primary);
+		background: var(--hover-color);
+	}
+
+	.top-button:focus-visible {
+		outline: 3px solid var(--primary);
+		outline-offset: 2px;
+	}
+
+	.top-button.random {
+		background: linear-gradient(145deg, var(--white), var(--bg-light));
+		border-color: var(--primary);
+		position: relative;
+		overflow: hidden;
+	}
+
+	.top-button.random::after {
+		content: "🎲";
+		margin-left: 8px;
+		font-size: 1.1rem;
+	}
+
+	.top-button.random:hover {
+		background: linear-gradient(145deg, var(--primary), var(--white));
+		color: var(--text-light);
+	}
+
+	.menu-overlay {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background-color: rgba(0, 0, 0, 0.5);
+		z-index: 999;
+		opacity: 0;
+		pointer-events: none;
+		transition: var(--transition);
+	}
+
+	.menu-overlay.active {
+		opacity: 1;
+		pointer-events: all;
+	}
+
+	.menu {
+		position: fixed;
+		top: 0;
+		right: -100%;
+		width: 85%;
+		max-width: 300px;
+		height: 100%;
+		background-color: var(--bg-light);
+		z-index: 1000;
+		transition: right 0.6s ease;
+		padding: 2rem 1.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+		border-top-left-radius: 20px;
+		border-bottom-left-radius: 20px;
+	}
+
+	.menu.active {
+		right: 0;
+	}
+
+	.menu-header {
+		display: flex;
+		justify-content: flex-end;
+	}
+
+	.menu-close, .submenu-close {
+		background: none;
+		border: none;
+		cursor: pointer;
+		color: #000000;
+		background: var(--btn-bg);
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-shadow: var(--shadow-outer);
+		transition: all 0.2s ease;
+		padding: 0;
+	}
+	.menu-close svg, .submenu-close svg {
+		width: 20px;
+		height: 20px;
+		stroke: currentColor;
+		stroke-width: 2;
+	}
+	body.dark-mode .menu-close, body.dark-mode .submenu-close {
+		color: #ffffff;
+		background: #2d2d2d;
+	}
+	.menu-close:hover, .submenu-close:hover {
+		box-shadow: var(--shadow-inner);
+	}
+	.menu-close:hover svg, .submenu-close:hover svg {
+		animation: rotate 1s linear;
+	}
+
+	.menu-item {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		height: 50px;
+		padding: 0.5rem 1rem;
+		border-radius: 25px;
+		cursor: pointer;
+		background: var(--btn-bg);
+		box-shadow: var(--shadow-outer);
+		color: var(--font-color);
+		border: none;
+		transition: all 0.2s ease;
+		width: 100%;
+		margin-bottom: 1rem;
+		font-size: 16px;
+	}
+	.menu-item:hover {
+		box-shadow: var(--shadow-inner);
+		transform: translateY(-2px);
+	}
+	.menu-item svg {
+		transition: transform 0.3s ease;
+		stroke: currentColor;
+		stroke-width: 2;
+		fill: none;
+		width: 24px;
+		height: 24px;
+	}
+	.menu-item:hover svg {
+		animation: rotate 1s linear;
+	}
+
+	.submenu {
+		position: fixed;
+		top: 0;
+		right: -100%;
+		width: 85%;
+		max-width: 320px;
+		height: 100%;
+		background: var(--bg-light);
+		z-index: 1010;
+		box-shadow: -5px 0 20px rgba(0, 0, 0, 0.2);
+		transition: right 0.5s ease;
+		border-radius: 20px 0 0 20px;
+		padding: 2rem 1.5rem;
+		overflow-y: auto;
+	}
+	.submenu.active {
+		right: 0;
+	}
+	.submenu-content {
+		width: 100%;
+	}
+	.submenu-title {
+		font-size: 1.4rem;
+		font-weight: bold;
+		color: var(--primary);
+		margin: 0.5rem 0 1.5rem 0;
+		text-align: center;
+	}
+	.submenu table {
+		width: 100%;
+		color: var(--font-color);
+		margin-bottom: 1rem;
+		border-collapse: collapse;
+		font-size: 14px;
+	}
+	.submenu td {
+		padding: 8px 5px;
+		border-bottom: 1px solid rgba(0,0,0,0.1);
+		font-size: 14px;
+	}
+	body.dark-mode .submenu td {
+		border-bottom: 1px solid rgba(255,255,255,0.1);
+	}
+	.submenu kbd {
+		background-color: #b9b3b3;
+		border-radius: 4px;
+		box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2), 0 1px 0 0 rgba(255, 255, 255, 0.7) inset;
+		color: white;
+		display: inline-block;
+		font-size: 0.85em;
+		font-weight: 700;
+		line-height: 1;
+		padding: 3px 6px;
+		white-space: nowrap;
+	}
+	body.dark-mode .submenu kbd {
+		background-color: #444;
+		color: #eee;
+	}
+	.submenu ul {
+		list-style: none;
+		padding: 0;
+	}
+	.submenu li {
+		padding: 6px 0;
+		font-size: 14px;
+	}
+	.submenu p {
+		margin-bottom: 0.5rem;
+		color: var(--font-color);
+		font-size: 14px;
+	}
+	.settings-container {
+		display: flex;
+		flex-direction: column;
+		gap: 15px;
+		margin-bottom: 20px;
+	}
+	.setting-item {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+	.settings-info {
+		margin-top: 20px;
+		padding: 15px;
+		background: rgba(0, 0, 0, 0.05);
+		border-radius: 15px;
+		font-size: 14px;
+		line-height: 1.5;
+	}
+	.theme-switch {
+		position: relative;
+		display: inline-block;
+		width: 50px;
+		height: 24px;
+		flex-shrink: 0;
+	}
+	.theme-switch input {
+		opacity: 0;
+		width: 0;
+		height: 0;
+	}
+	.theme-switch .slider {
+		position: absolute;
+		inset: 0;
+		background: #ccc;
+		border-radius: 24px;
+		transition: .4s;
+	}
+	.theme-switch .slider:before {
+		content: "";
+		position: absolute;
+		width: 20px;
+		height: 20px;
+		left: 2px;
+		top: 2px;
+		background: white;
+		border-radius: 50%;
+		transition: .4s;
+	}
+	.theme-switch input:checked + .slider {
+		background: #2196F3;
+	}
+	.theme-switch input:checked + .slider:before {
+		transform: translateX(26px);
+	}
+
+	.fullscreen-icon, .fullscreen-exit-icon {
+		transform-origin: center;
+		transition: transform 0.3s ease;
+	}
+	
+	body.dark-mode .fullscreen-exit-icon {
+		fill: var(--text-light);
+	}
+	
+	.btn.fullscreen.fullscreen-active:hover .fullscreen-exit-icon {
+		transform: scale(0.8);
+	}
+	
+	.btn.fullscreen:not(.fullscreen-active):hover svg:not(.fullscreen-exit-icon) {
+		transform: scale(1.3);
+	}
+
+	.section {
+		margin-bottom: 50px;
+		scroll-margin-top: 20px;
+	}
+
+	.section-header {
+		margin-bottom: 30px;
+		padding-bottom: 15px;
+	}
+
+	.section-title {
+		font-size: 1.5rem;
+		font-weight: 600;
+		color: var(--text-light);
+	}
+
+	.card-grid {
+		display: grid;
+		gap: 25px;
+	}
+
+	.card {
+		background: var(--white);
+		border-radius: 12px;
+		box-shadow: var(--shadow-outer);
+		transition: all 0.3s ease;
+		overflow: hidden;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		position: relative;
+		border: 1px solid var(--border-color);
+	}
+
+	.card:hover {
+		transform: translateY(-5px);
+		box-shadow: var(--shadow-hover);
+	}
+
+	.card-link {
+		text-decoration: none;
+		color: inherit;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		outline: none;
+	}
+
+	.card-link:focus-visible {
+		outline: 3px solid var(--primary);
+		outline-offset: 2px;
+		border-radius: 12px;
+	}
+
+	.card-image-container {
+		width: 100%;
+		overflow: hidden;
+	}
+
+	.card-image {
+		width: 100%;
+		height: auto;
+		display: block;
+		transition: transform 0.3s ease;
+	}
+
+	.card:hover .card-image {
+		transform: scale(1.05);
+	}
+
+	.card-content {
+		padding: 20px;
+		flex-grow: 1;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.card-title {
+		font-size: 1.0rem;
+		font-weight: 600;
+		line-height: 1.4;
+		margin-bottom: 8px;
+		color: var(--text-light);
+		margin: 0 -12px 8px -12px;
+	}
+
+	.card-title .ok-badge {
+		color: red;
+		font-weight: 700;
+		margin-right: 5px;
+	}
+
+	.card-description {
+		font-size: 0.9rem;
+		color: var(--text-secondary);
+		margin-bottom: 15px;
+		flex-grow: 1;
+		margin: 0 -12px 15px -12px;
+	}
+
+	.difficulty {
+		display: flex;
+		align-items: center;
+		margin-bottom: 15px;
+	}
+
+	.difficulty-stars {
+		display: flex;
+		gap: 2px;
+	}
+
+	.star {
+		color: #ffd055;
+		font-size: 2rem;
+	}
+
+	.star.empty {
+		color: var(--border-color);
+	}
+
+	.new-badge {
+		position: absolute;
+		top: 0;
+		right: 0;
+		background: var(--badge-bg);
+		color: var(--badge-text);
+		padding: 4px 10px;
+		border-radius: 0 0 0 12px;
+		font-size: 0.8rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+		display: flex;
+		align-items: center;
+		gap: 5px;
+		opacity: 1;
+		transform: translateY(0);
+		z-index: 1;
+		box-shadow: 0 2px 8px rgba(211, 47, 47, 0.3);
+		animation: blink 2s infinite;
+	}
+
+	@keyframes blink {
+		0%, 100% {
+			opacity: 1;
+			box-shadow: 0 2px 8px rgba(211, 47, 47, 0.3);
+		}
+		50% {
+			opacity: 0.7;
+			box-shadow: 0 2px 4px rgba(211, 47, 47, 0.1);
+		}
+	}
+
+	@media (min-width: 769px) and (max-width: 1024px) {
+		.card-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+
+	@media (min-width: 1025px) and (max-width: 1280px) {
+		.card-grid {
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+
+	@media (min-width: 1281px) {
+		.card-grid {
+			grid-template-columns: repeat(6, 1fr);
+		}
+	}
+
+	@media (max-width: 768px) {
+		.toolbar {
+			flex-direction: column;
+			gap: 1rem;
 		}
 
-		body.dark-mode {
-			--bg-light: #2B2A33;
-			--bg-dark: #f5f5f5;
-			--text-light: #fbfbfe;
-			--text-dark: #333;
-			--border-color: #4A4A4F;
-			--hover-color: rgba(255, 255, 255, 0.1);
-			--shadow-outer: 8px 8px 15px rgba(0, 0, 0, 0.6),
-			-8px -8px 15px rgba(255, 255, 255, 0.05);
-			--shadow-inner: inset 2px 2px 5px rgba(0, 0, 0, 0.6),
-			inset -2px -2px 5px rgba(255, 255, 255, 0.05);
-			--tooltip-bg: #333333;
-			--tooltip-color: #ffffff;
-			--white: #42414d;
-			--grey-1: #2B2A33;
-			--grey-2: #4A4A4F;
-			--grey-3: #fbfbfe;
-			--badge-bg: #2B2A33;
-			--badge-text: #fbfbfe;
-			--btn-bg: #2d2d2d;
-			--font-color: #e0e0e0;
-			--info-bg: #2a2a2a;
-			--info-border: #4a4a4a;
-			--info-color: #e0e0e0;
-			background: #2B2A33;
-			color: #fbfbfe;
+		.toolbar-left {
+			display: flex;
+			justify-content: center;
+			gap: 1rem;
+			width: 100%;
+			order: -1;
+		}
+
+		.toolbar-right {
+			display: none;
+		}
+
+		.toolbar-title {
+			order: 1;
+			width: 100%;
+			margin-top: 0rem;
 		}
 		
-		* { 
-			box-sizing: border-box;
-			margin: 0;
-			padding: 0;
-			transition: var(--transition);
+		.btn {
+			width: 50px;
+			height: 50px;
 		}
 
-		body {
-			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
-			background: var(--bg-light);
-			color: var(--text-light);
-			line-height: 1.6;
-			min-height: 100vh;
+		.home-btn {
+			width: 50px !important;
+			height: 50px !important;
+		}
+		
+		.home-btn .icon-wrapper {
+			width: 50px !important;
+			height: 50px !important;
+		}
+		
+		.home-btn svg {
+			width: 25px !important;
+			height: 25px !important;
 		}
 
-		.container {
-			max-width: 1300px;
-			margin: 0 auto;
-			padding: 40px 20px;
+		.btn.fullscreen svg {
+			width: 25px;
+			height: 25px;
 		}
 
-		.page-header {
-			text-align: center;
-			margin-bottom: 40px;
-			padding-bottom: 20px;
+		.card-grid {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 20px;
 		}
-
-		.page-title {
-			font-size: 2.5rem;
-			font-weight: 700;
-			color: var(--primary);
-			margin-bottom: 10px;
+		
+		.top-buttons {
+			gap: 10px;
 		}
-
-		.page-subtitle {
-			font-size: 1.2rem;
-			color: var(--text-light);
-			font-weight: 400;
-			opacity: 0.7;
+		
+		.top-button {
+			padding: 10px 20px;
+			min-width: 140px;
+			font-size: 0.9rem;
 		}
+	}
 
-		.toolbar {
-			display: flex;
-			justify-content: space-between;
+	@media (max-width: 480px) {
+		.top-buttons {
+			flex-direction: column;
 			align-items: center;
+		}
+		
+		.top-button {
 			width: 100%;
-			max-width: 1300px;
-			padding: 1rem;
-			margin: 0 auto 2rem auto;
-			background-color: var(--bg-light);
-			border-radius: 20px;
-			flex-wrap: wrap;
+			max-width: 250px;
 		}
-
-		body.dark-mode .toolbar {
-			background: var(--grey-1);
+		
+		.card-grid {
+			grid-template-columns: 1fr;
 		}
+	}
 
+	@media (min-width: 769px) {
+		.toolbar-left .fullscreen,
+		.toolbar-left .menu-btn {
+			display: none;
+		}
+		
 		.toolbar-left,
 		.toolbar-right {
 			display: flex;
 			gap: 1rem;
 		}
-
-		.toolbar-title {
-			text-align: center;
-			flex: 1;
-		}
-
-		.toolbar h1 {
-			color: var(--primary);
-			font-size: 2.5rem;
-			margin: 0;
-			font-weight: 603;
-		}
-
-.toolbar h2 {
-	color: #000000; /* Noir pur en mode clair */
-	font-size: 1rem;
-	margin: 0;
-	font-weight: 500;
-	/* L'opacité a été supprimée */
-}
-
-body.dark-mode .toolbar h2 {
-	color: #ffffff; /* Blanc pur en mode sombre */
-}
-
-		.btn {
-			width: 60px;
-			height: 60px;
-			border-radius: 50%;
-			border: none;
-			background-color: var(--bg-light);
-			box-shadow: var(--shadow-outer);
-			cursor: pointer;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			color: var(--text-light);
-			position: relative;
-			font-size: 1rem;
-			flex-shrink: 0;
-		}
-
-		.btn.disabled {
-			opacity: 0.5;
-			cursor: not-allowed;
-			pointer-events: none;
-		}
-
-		body.dark-mode .btn {
-			background: var(--white);
-			color: var(--grey-3);
-		}
-
-		.btn:hover:not(.disabled) {
-			box-shadow: var(--shadow-inner);
-		}
-
-		.btn.reload:hover svg,
-		.btn.reset:hover svg {
-			animation: rotate 1s linear;
-		}
-
-		.btn::after {
-			content: attr(data-title);
-			position: absolute;
-			top: 100%;
-			left: 50%;
-			transform: translateX(-50%);
-			background-color: var(--tooltip-bg);
-			color: var(--tooltip-color);
-			padding: 0.3rem 0.6rem;
-			border-radius: 5px;
-			font-size: 0.8rem;
-			white-space: nowrap;
-			opacity: 0;
-			pointer-events: none;
-			transition: opacity 0.2s;
-			margin-top: 0.5rem;
-			z-index: 1000;
-		}
-
-		.btn:hover::after {
-			opacity: 1;
-		}
-
-		@keyframes rotate {
-			from { transform: rotate(0deg); }
-			to { transform: rotate(360deg); }
-		}
-
-		.home-btn {
-			background-color: var(--bg-light) !important;
-			box-shadow: var(--shadow-outer) !important;
-			width: 60px !important;
-			height: 60px !important;
-			perspective: 1200px;
-			padding: 0;
-			border: none !important;
-		}
-		
-		.home-btn .icon-wrapper {
-			width: 60px;
-			height: 60px;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			position: relative;
-			transform-style: preserve-3d;
-			transform: rotateY(0deg);
-		}
-		
-		.home-btn:hover .icon-wrapper {
-			animation: tourne360 2s infinite linear;
-		}
-		
-		@keyframes tourne360 {
-			0% { transform: rotateY(0deg); }
-			100% { transform: rotateY(360deg); }
-		}
-		
-		.home-btn svg {
-			width: 30px;
-			height: 30px;
-			color: currentColor;
-			z-index: 2;
-		}
-		
-		.home-btn:hover {
-			box-shadow: var(--shadow-inner) !important;
-		}
-
-		body.dark-mode .home-btn {
-			background: var(--white) !important;
-			color: var(--grey-3) !important;
-		}
-
-		.menu-btn {
-			position: relative;
-			z-index: 100;
-		}
-
-		.menu-btn .menu-icon {
-			display: flex;
-			flex-direction: column;
-			gap: 4px;
-			transition: transform 0.3s ease;
-		}
-
-		.menu-btn:hover .menu-icon {
-			transform: rotate(90deg);
-		}
-
-		.menu-btn span {
-			display: block;
-			width: 17px;
-			height: 2px;
-			background-color: var(--text-light);
-			transition: var(--transition);
-		}
-
-		.top-buttons {
-			display: flex;
-			flex-wrap: wrap;
-			justify-content: center;
-			gap: 15px;
-			margin: 30px 0 40px;
-		}
-
-		.top-button {
-			background: var(--white);
-			color: var(--text-light);
-			border: 2px solid var(--border-color);
-			border-radius: 50px;
-			padding: 12px 28px;
-			font-size: 1rem;
-			font-weight: 600;
-			text-decoration: none;
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			transition: all 0.3s ease;
-			cursor: pointer;
-			box-shadow: var(--shadow-outer);
-			letter-spacing: 0.3px;
-			min-width: 160px;
-		}
-
-		.top-button:hover {
-			transform: translateY(-3px);
-			box-shadow: var(--shadow-hover);
-			border-color: var(--primary);
-			background: var(--hover-color);
-		}
-
-		.top-button:focus-visible {
-			outline: 3px solid var(--primary);
-			outline-offset: 2px;
-		}
-
-		.top-button.random {
-			background: linear-gradient(145deg, var(--white), var(--bg-light));
-			border-color: var(--primary);
-			position: relative;
-			overflow: hidden;
-		}
-
-		.top-button.random::after {
-			content: "🎲";
-			margin-left: 8px;
-			font-size: 1.1rem;
-		}
-
-		.top-button.random:hover {
-			background: linear-gradient(145deg, var(--primary), var(--white));
-			color: var(--text-light);
-		}
-
-		.menu-overlay {
-			position: fixed;
-			top: 0;
-			left: 0;
-			width: 100%;
-			height: 100%;
-			background-color: rgba(0, 0, 0, 0.5);
-			z-index: 999;
-			opacity: 0;
-			pointer-events: none;
-			transition: var(--transition);
-		}
-
-		.menu-overlay.active {
-			opacity: 1;
-			pointer-events: all;
-		}
-
-		.menu {
-			position: fixed;
-			top: 0;
-			right: -100%;
-			width: 85%;
-			max-width: 300px;
-			height: 100%;
-			background-color: var(--bg-light);
-			z-index: 1000;
-			transition: right 0.6s ease;
-			padding: 2rem 1.5rem;
-			display: flex;
-			flex-direction: column;
-			gap: 2rem;
-			border-top-left-radius: 20px;
-			border-bottom-left-radius: 20px;
-		}
-
-		.menu.active {
-			right: 0;
-		}
-
-		.menu-header {
-			display: flex;
-			justify-content: flex-end;
-		}
-
-		.menu-close, .submenu-close {
-			background: none;
-			border: none;
-			cursor: pointer;
-			color: #000000;
-			background: var(--btn-bg);
-			width: 36px;
-			height: 36px;
-			border-radius: 50%;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			box-shadow: var(--shadow-outer);
-			transition: all 0.2s ease;
-			padding: 0;
-		}
-		.menu-close svg, .submenu-close svg {
-			width: 20px;
-			height: 20px;
-			stroke: currentColor;
-			stroke-width: 2;
-		}
-		body.dark-mode .menu-close, body.dark-mode .submenu-close {
-			color: #ffffff;
-			background: #2d2d2d;
-		}
-		.menu-close:hover, .submenu-close:hover {
-			box-shadow: var(--shadow-inner);
-		}
-		.menu-close:hover svg, .submenu-close:hover svg {
-			animation: rotate 1s linear;
-		}
-
-		.menu-item {
-			display: flex;
-			align-items: center;
-			gap: 1rem;
-			height: 50px;
-			padding: 0.5rem 1rem;
-			border-radius: 25px;
-			cursor: pointer;
-			background: var(--btn-bg);
-			box-shadow: var(--shadow-outer);
-			color: var(--font-color);
-			border: none;
-			transition: all 0.2s ease;
-			width: 100%;
-			margin-bottom: 1rem;
-			font-size: 16px;
-		}
-		.menu-item:hover {
-			box-shadow: var(--shadow-inner);
-			transform: translateY(-2px);
-		}
-		.menu-item svg {
-			transition: transform 0.3s ease;
-			stroke: currentColor;
-			stroke-width: 2;
-			fill: none;
-			width: 24px;
-			height: 24px;
-		}
-		.menu-item:hover svg {
-			animation: rotate 1s linear;
-		}
-
-		.submenu {
-			position: fixed;
-			top: 0;
-			right: -100%;
-			width: 85%;
-			max-width: 320px;
-			height: 100%;
-			background: var(--bg-light);
-			z-index: 1010;
-			box-shadow: -5px 0 20px rgba(0, 0, 0, 0.2);
-			transition: right 0.5s ease;
-			border-radius: 20px 0 0 20px;
-			padding: 2rem 1.5rem;
-			overflow-y: auto;
-		}
-		.submenu.active {
-			right: 0;
-		}
-		.submenu-content {
-			width: 100%;
-		}
-		.submenu-title {
-			font-size: 1.4rem;
-			font-weight: bold;
-			color: var(--primary);
-			margin: 0.5rem 0 1.5rem 0;
-			text-align: center;
-		}
-		.submenu table {
-			width: 100%;
-			color: var(--font-color);
-			margin-bottom: 1rem;
-			border-collapse: collapse;
-			font-size: 14px;
-		}
-		.submenu td {
-			padding: 8px 5px;
-			border-bottom: 1px solid rgba(0,0,0,0.1);
-			font-size: 14px;
-		}
-		body.dark-mode .submenu td {
-			border-bottom: 1px solid rgba(255,255,255,0.1);
-		}
-		.submenu kbd {
-			background-color: #b9b3b3;
-			border-radius: 4px;
-			box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2), 0 1px 0 0 rgba(255, 255, 255, 0.7) inset;
-			color: white;
-			display: inline-block;
-			font-size: 0.85em;
-			font-weight: 700;
-			line-height: 1;
-			padding: 3px 6px;
-			white-space: nowrap;
-		}
-		body.dark-mode .submenu kbd {
-			background-color: #444;
-			color: #eee;
-		}
-		.submenu ul {
-			list-style: none;
-			padding: 0;
-		}
-		.submenu li {
-			padding: 6px 0;
-			font-size: 14px;
-		}
-		.submenu p {
-			margin-bottom: 0.5rem;
-			color: var(--font-color);
-			font-size: 14px;
-		}
-		.settings-container {
-			display: flex;
-			flex-direction: column;
-			gap: 15px;
-			margin-bottom: 20px;
-		}
-		.setting-item {
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-		}
-		.settings-info {
-			margin-top: 20px;
-			padding: 15px;
-			background: rgba(0, 0, 0, 0.05);
-			border-radius: 15px;
-			font-size: 14px;
-			line-height: 1.5;
-		}
-		.theme-switch {
-			position: relative;
-			display: inline-block;
-			width: 50px;
-			height: 24px;
-			flex-shrink: 0;
-		}
-		.theme-switch input {
-			opacity: 0;
-			width: 0;
-			height: 0;
-		}
-		.theme-switch .slider {
-			position: absolute;
-			inset: 0;
-			background: #ccc;
-			border-radius: 24px;
-			transition: .4s;
-		}
-		.theme-switch .slider:before {
-			content: "";
-			position: absolute;
-			width: 20px;
-			height: 20px;
-			left: 2px;
-			top: 2px;
-			background: white;
-			border-radius: 50%;
-			transition: .4s;
-		}
-		.theme-switch input:checked + .slider {
-			background: #2196F3;
-		}
-		.theme-switch input:checked + .slider:before {
-			transform: translateX(26px);
-		}
-
-		.fullscreen-icon, .fullscreen-exit-icon {
-			transform-origin: center;
-			transition: transform 0.3s ease;
-		}
-		
-		body.dark-mode .fullscreen-exit-icon {
-			fill: var(--text-light);
-		}
-		
-		.btn.fullscreen.fullscreen-active:hover .fullscreen-exit-icon {
-			transform: scale(0.8);
-		}
-		
-		.btn.fullscreen:not(.fullscreen-active):hover svg:not(.fullscreen-exit-icon) {
-			transform: scale(1.3);
-		}
-
-		.section {
-			margin-bottom: 50px;
-			scroll-margin-top: 20px;
-		}
-
-		.section-header {
-			margin-bottom: 30px;
-			padding-bottom: 15px;
-		}
-
-		.section-title {
-			font-size: 1.5rem;
-			font-weight: 600;
-			color: var(--text-light);
-		}
-
-		.card-grid {
-			display: grid;
-			gap: 25px;
-		}
-
-		.card {
-			background: var(--white);
-			border-radius: 12px;
-			box-shadow: var(--shadow-outer);
-			transition: all 0.3s ease;
-			overflow: hidden;
-			height: 100%;
-			display: flex;
-			flex-direction: column;
-			position: relative;
-			border: 1px solid var(--border-color);
-		}
-
-		.card:hover {
-			transform: translateY(-5px);
-			box-shadow: var(--shadow-hover);
-		}
-
-		.card-link {
-			text-decoration: none;
-			color: inherit;
-			display: flex;
-			flex-direction: column;
-			height: 100%;
-			outline: none;
-		}
-
-		.card-link:focus-visible {
-			outline: 3px solid var(--primary);
-			outline-offset: 2px;
-			border-radius: 12px;
-		}
-
-		.card-image-container {
-			width: 100%;
-			overflow: hidden;
-		}
-
-		.card-image {
-			width: 100%;
-			height: auto;
-			display: block;
-			transition: transform 0.3s ease;
-		}
-
-		.card:hover .card-image {
-			transform: scale(1.05);
-		}
-
-		.card-content {
-			padding: 20px;
-			flex-grow: 1;
-			display: flex;
-			flex-direction: column;
-		}
-
-		.card-title {
-			font-size: 1.1rem;
-			font-weight: 600;
-			line-height: 1.4;
-			margin-bottom: 8px;
-			color: var(--text-light);
-		}
-
-		.card-title .ok-badge {
-			color: red;
-			font-weight: 700;
-			margin-right: 5px;
-		}
-
-		.card-description {
-			font-size: 0.9rem;
-			color: var(--text-secondary);
-			margin-bottom: 15px;
-			flex-grow: 1;
-		}
-
-		.difficulty {
-			display: flex;
-			align-items: center;
-			margin-bottom: 15px;
-		}
-
-		.difficulty-stars {
-			display: flex;
-			gap: 2px;
-		}
-
-		.star {
-			color: #ffd055;
-			font-size: 2rem;
-		}
-
-		.star.empty {
-			color: var(--border-color);
-		}
-
-		.new-badge {
-			position: absolute;
-			top: 0;
-			right: 0;
-			background: var(--badge-bg);
-			color: var(--badge-text);
-			padding: 4px 10px;
-			border-radius: 0 0 0 12px;
-			font-size: 0.8rem;
-			font-weight: 700;
-			text-transform: uppercase;
-			letter-spacing: 0.5px;
-			display: flex;
-			align-items: center;
-			gap: 5px;
-			opacity: 1;
-			transform: translateY(0);
-			z-index: 1;
-			box-shadow: 0 2px 8px rgba(211, 47, 47, 0.3);
-			animation: blink 2s infinite;
-		}
-
-		@keyframes blink {
-			0%, 100% {
-				opacity: 1;
-				box-shadow: 0 2px 8px rgba(211, 47, 47, 0.3);
-			}
-			50% {
-				opacity: 0.7;
-				box-shadow: 0 2px 4px rgba(211, 47, 47, 0.1);
-			}
-		}
-
-		@media (min-width: 769px) and (max-width: 1024px) {
-			.card-grid {
-				grid-template-columns: repeat(3, 1fr);
-			}
-		}
-
-		@media (min-width: 1025px) and (max-width: 1280px) {
-			.card-grid {
-				grid-template-columns: repeat(4, 1fr);
-			}
-		}
-
-		@media (min-width: 1281px) {
-			.card-grid {
-				grid-template-columns: repeat(5, 1fr);
-			}
-		}
-
-		@media (max-width: 768px) {
-			.toolbar {
-				flex-direction: column;
-				gap: 1rem;
-			}
-
-			.toolbar-left {
-				display: flex;
-				justify-content: center;
-				gap: 1rem;
-				width: 100%;
-				order: -1;
-			}
-
-			.toolbar-right {
-				display: none;
-			}
-
-			.toolbar-title {
-				order: 1;
-				width: 100%;
-				margin-top: 0rem;
-			}
-			
-			.btn {
-				width: 50px;
-				height: 50px;
-			}
-
-			.home-btn {
-				width: 50px !important;
-				height: 50px !important;
-			}
-			
-			.home-btn .icon-wrapper {
-				width: 50px !important;
-				height: 50px !important;
-			}
-			
-			.home-btn svg {
-				width: 25px !important;
-				height: 25px !important;
-			}
-
-			.btn.fullscreen svg {
-				width: 25px;
-				height: 25px;
-			}
-
-			.card-grid {
-				grid-template-columns: repeat(2, 1fr);
-				gap: 20px;
-			}
-			
-			.top-buttons {
-				gap: 10px;
-			}
-			
-			.top-button {
-				padding: 10px 20px;
-				min-width: 140px;
-				font-size: 0.9rem;
-			}
-		}
-
-		@media (max-width: 480px) {
-			.top-buttons {
-				flex-direction: column;
-				align-items: center;
-			}
-			
-			.top-button {
-				width: 100%;
-				max-width: 250px;
-			}
-			
-			.card-grid {
-				grid-template-columns: 1fr;
-			}
-		}
-
-		@media (min-width: 769px) {
-			.toolbar-left .fullscreen,
-			.toolbar-left .menu-btn {
-				display: none;
-			}
-			
-			.toolbar-left,
-			.toolbar-right {
-				display: flex;
-				gap: 1rem;
-			}
-		}
+	}
 	</style>
 </head>
 
@@ -886,7 +886,7 @@ body.dark-mode .toolbar h2 {
 		</div>
 		<div class="toolbar-title">
 			<h1>boîte à outils</h1>
-			<h2>φ / spécialité HLP / option math-φ (new : 57 / 63)</h2>
+			<h2>φ / spécialité HLP / option math-φ (new : 60 / 64)</h2>
 		</div>
 		<div class="toolbar-right">
 			<button class="btn fullscreen" id="fullscreen-btn" data-title="plein écran">
@@ -898,7 +898,7 @@ body.dark-mode .toolbar h2 {
 					<line x1="5" y1="14" x2="5" y2="20" stroke="currentColor" />
 					<line x1="6" y1="19" x2="10" y2="19" stroke="currentColor" />
 					<line x1="14" y1="19" x2="20" y2="19" stroke="currentColor" />
-					<line x1="19" y1="14" x2="19" y2="18" stroke="currentColor" />		 
+					<line x1="19" y1="14" x2="19" y2="18" stroke="currentColor" />	 
 				</svg>
 			</button>
 			<button class="btn menu-btn" id="menu-btn" data-title="menu">
@@ -912,1519 +912,1502 @@ body.dark-mode .toolbar h2 {
 	</div>
 
 	<div class="container">
-		<main>
-			<!-- Section 1 : réviser les repères -->
-			<section class="section" id="reperes">
-				<div class="section-header">
-					<h2 class="section-title">réviser les repères</h2>
-				</div>
-				<div class="card-grid">
-					<article class="card">
-						<a href="fichiers/philo - reperes - 01 - distinguer par exemple/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/distinction.svg" alt="Mise en pratique" class="card-image">
-								<span class="new-badge">new</span>									
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">distinguer par exemple</h3>
-								<p class="card-description">71 repères x 5 exemples</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+	<main>
+		<!-- Section 1 : réviser les repères -->
+		<section class="section" id="reperes">
+			<div class="section-header">
+				<h2 class="section-title">réviser les repères</h2>
+			</div>
+			<div class="card-grid">
+				<article class="card">
+					<a href="fichiers/philo - reperes - 01 - quiz sur les reperes/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/quiz.svg" alt="interrogation" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">quiz</h3>
+							<p class="card-description">apprendre les repères</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - reperes - 02 - definitions a trous/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/texte à trous.svg" alt="repères à trous" class="card-image">
-								<span class="new-badge">new</span>								
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">définitions à trous</h3>
-								<p class="card-description">71 repères x 1 définition</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - reperes - 02 - distinguer par exemple/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/distinction.svg" alt="Mise en pratique" class="card-image">
+							<span class="new-badge">new</span>					
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">distinguer par exemple</h3>
+							<p class="card-description">71 repères x 5 exemples</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - reperes - 03 - mots caches/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/mots cachés.svg" alt="Mots cachés" class="card-image">
-								<span class="new-badge">new</span>		
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">mots cachés</h3>
-								<p class="card-description">découvrir les repères</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - reperes - 03 - definitions a trous/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/texte à trous.svg" alt="repères à trous" class="card-image">
+							<span class="new-badge">new</span>				
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">définitions à trous</h3>
+							<p class="card-description">71 repères x 1 définition</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - reperes - 04 - pendu/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/pendu.svg" alt="Jeu du pendu" class="card-image">
-								<span class="new-badge">new</span>	
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">jeu du pendu</h3>
-								<p class="card-description">découvrir les 71 repères</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - reperes - 04 - mots caches/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/mots cachés.svg" alt="Mots cachés" class="card-image">
+							<span class="new-badge">new</span>	
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">mots cachés</h3>
+							<p class="card-description">découvrir les repères</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - reperes - 05 - definir un repere/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/matching words.svg" alt="lier repère et définition" class="card-image">
-								<span class="new-badge">new</span>								
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">définir un repère</h3>
-								<p class="card-description">71 repères x 1 définition</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - reperes - 05- mots tres caches/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/mots très cachés.svg" alt="Mots très cachés" class="card-image">
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">mots très cachés</h3>
+							<span class="new-badge">new</span>				
+							<p class="card-description">repérer les repères</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - reperes - 06 - exemplifier un repere/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/matching words.svg" alt="appariement de mots" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">exemplifier un repère</h3>
-								<p class="card-description">71 repères x 5 exemples</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - reperes - 06 - pendu/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/pendu.svg" alt="Jeu du pendu" class="card-image">
+							<span class="new-badge">new</span>	
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">jeu du pendu</h3>
+							<p class="card-description">découvrir les 71 repères</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - reperes - 07 - reperes croises/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/repères croisés.svg" alt="repères croisés" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">repères croisés</h3>
-								<p class="card-description">de la définition au repère</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - reperes - 07 - definir un repere/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/matching words.svg" alt="lier repère et définition" class="card-image">
+							<span class="new-badge">new</span>				
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">définir un repère</h3>
+							<p class="card-description">71 repères x 1 définition</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - reperes - 08 - quiz sur les reperes/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/quiz.svg" alt="interrogation" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">quiz sur les repères</h3>
-								<p class="card-description">apprendre les repères</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - reperes - 08 - exemplifier un repere/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/matching words.svg" alt="appariement de mots" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">exemplifier un repère</h3>
+							<p class="card-description">71 repères x 5 exemples</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - reperes - 09 - mots tres caches/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/mots très cachés.svg" alt="Mots très cachés" class="card-image">
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">mots très cachés</h3>
-								<span class="new-badge">new</span>								
-								<p class="card-description">repérer les repères</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - reperes - 09 - reperes croises/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/repères croisés.svg" alt="repères croisés" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">repères croisés</h3>
+							<p class="card-description">de la définition au repère</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - reperes - 10 - reperes-mind/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/repères-mind.svg" alt="repères-mind" class="card-image">
-								<span class="new-badge">new</span>	
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">repères-mind</h3>
-								<p class="card-description">repérer les repères</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - reperes - 10 - reperes-mind/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/repères-mind.svg" alt="repères-mind" class="card-image">
+							<span class="new-badge">new</span>	
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">repères-mind</h3>
+							<p class="card-description">repérer les repères</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
-				</div>
-			</section>
+						</div>
+					</a>
+				</article>
+			</div>
+		</section>
 
-			<!-- Section 2 : réviser les notions -->
-			<section class="section" id="notions">
-				<div class="section-header">
-					<h2 class="section-title">réviser les notions</h2>
-				</div>
-				<div class="card-grid">
-
-					<article class="card">
-						<a href="fichiers/philo - notions - 01 - textes a trous/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/texte à trous.svg" alt="textes à trous" class="card-image">
-								<span class="new-badge">new</span>										
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">textes à trous</h3>
-								<p class="card-description">17 notions x 10 textes</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+		<!-- Section 2 : réviser les notions -->
+		<section class="section" id="notions">
+			<div class="section-header">
+				<h2 class="section-title">réviser les notions</h2>
+			</div>
+			<div class="card-grid">
+				<!-- QUIZ DÉPLACÉ EN 1ʳᵉ POSITION -->
+				<article class="card">
+					<a href="fichiers/philo - notions - 01 - quiz/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/quiz.svg" alt="quiz notions" class="card-image">
+							<span class="new-badge">new</span>					
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">quiz</h3>
+							<p class="card-description">17 notions x 100 questions</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - notions - 02 - quiz/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/quiz.svg" alt="quiz notions" class="card-image">
-								<span class="new-badge">new</span>									
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">quiz</h3>
-								<p class="card-description">17 notions x 100 questions</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - notions - 02 - textes a trous/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/texte à trous.svg" alt="textes à trous" class="card-image">
+							<span class="new-badge">new</span>					
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">textes à trous</h3>
+							<p class="card-description">17 notions x 10 textes</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - notions - 03 - langage/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/langage.svg" alt="quiz notions" class="card-image">
-								<span class="new-badge">new</span>								
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">notion « langage »</h3>
-								<p class="card-description">littérature combinatoire</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - notions - 03 - langage/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/langage.svg" alt="quiz notions" class="card-image">
+							<span class="new-badge">new</span>				
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">notion « langage »</h3>
+							<p class="card-description">littérature combinatoire</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - notions - 04 - liberté/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/boids.svg" alt="quiz notions" class="card-image">
-								<span class="new-badge">new</span>								
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">notion « liberté »</h3>
-								<p class="card-description">le libre arbitre et les boids</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - notions - 04 - liberté/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/boids.svg" alt="quiz notions" class="card-image">
+							<span class="new-badge">new</span>				
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">notion « liberté »</h3>
+							<p class="card-description">le libre arbitre et les boids</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - notions - 05 - philosophie/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/reconstituer.svg" alt="reconstituer" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">notion « philosophie »</h3>
-								<p class="card-description">1 notion x 50 questions</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - notions - 05 - philosophie/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/reconstituer.svg" alt="reconstituer" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">notion « philosophie »</h3>
+							<p class="card-description">1 notion x 50 questions</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
-				</div>
-			</section>
+						</div>
+					</a>
+				</article>
+			</div>
+		</section>
 
-			<!-- Section 3 : réviser les cours -->
-			<section class="section" id="cours">
-				<div class="section-header">
-					<h2 class="section-title">réviser les cours</h2>
-				</div>
-				<div class="card-grid">
-					<article class="card">
-						<a href="fichiers/philo - cours - 01 - cartes mentales/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/carte mentale.svg" alt="Cartes mentales" class="card-image">
-								<span class="new-badge">new</span>	
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">cartes mentales</h3>
-								<p class="card-description">65 textes</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+		<!-- Section 3 : réviser les cours -->
+		<section class="section" id="cours">
+			<div class="section-header">
+				<h2 class="section-title">réviser les cours</h2>
+			</div>
+			<div class="card-grid">
+				<article class="card">
+					<a href="fichiers/philo - cours - 01 - quiz sur des textes/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/quiz.svg" alt="quiz sur textes" class="card-image">
+							<span class="new-badge">new</span>	
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">quiz textes φ</h3>
+							<p class="card-description">65 textes x 50 questions</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - cours - 02 - qui veut gagner des mentions/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/mentions2.png" alt="qui veut gagner des mentions ?" class="card-image">
-								<span class="new-badge">new</span>	
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">qui veut des mentions ?</h3>
-								<p class="card-description">17 notions x 300 questions</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/hlp - 1ere - quiz sur le cours/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/quiz.svg" alt="quiz HLP 1ère" class="card-image">
+							<span class="new-badge">new</span>	
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">quiz <span class="ok-badge">hlp</span> première</h3>
+							<p class="card-description">6&#8239;séquences&#8239;x&#8239;100&#8239;questions</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - cours - 03 - quiz sur des textes/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/quiz.svg" alt="quiz sur textes" class="card-image">
-								<span class="new-badge">new</span>	
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">quiz textes φ</h3>
-								<p class="card-description">65 textes x 50 questions</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/hlp - term - quiz sur le cours/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/quiz.svg" alt="quiz HLP terminale" class="card-image">
+							<span class="new-badge">new</span>	
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">quiz <span class="ok-badge">hlp</span> terminale</h3>
+							<p class="card-description">6&#8239;séquences&#8239;x&#8239;100&#8239;questions</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/hlp - 1ere - quiz sur le cours/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/quiz.svg" alt="quiz HLP 1ère" class="card-image">
-								<span class="new-badge">new</span>	
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">quiz <span class="ok-badge">hlp</span> première</h3>
-								<p class="card-description">6 séquences x 100 questions</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - cours - 02 - qui veut gagner des mentions/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/mentions2.png" alt="qui veut gagner des mentions ?" class="card-image">
+							<span class="new-badge">new</span>	
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">qui veut des mentions&#8239;?</h3>
+							<p class="card-description">17 notions x 300 questions</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/hlp - term - quiz sur le cours/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/quiz.svg" alt="quiz HLP terminale" class="card-image">
-								<span class="new-badge">new</span>	
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">quiz <span class="ok-badge">hlp</span> terminale</h3>
-								<p class="card-description">6 séquences x 100 questions</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - cours - 03 - cartes mentales/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/carte mentale.svg" alt="Cartes mentales" class="card-image">
+							<span class="new-badge">new</span>	
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">cartes mentales</h3>
+							<p class="card-description">65 textes</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
-				</div>
-			</section>
+						</div>
+					</a>
+				</article>
+			</div>
+		</section>
 
-			<!-- Section 4 : réviser la méthodologie -->
-			<section class="section" id="methodologie">
-				<div class="section-header">
-					<h2 class="section-title">réviser la méthodologie</h2>
-				</div>
-				<div class="card-grid">
-					<article class="card">
-						<a href="fichiers/philo - methodologie - 01 - organiser l'intro de la dissertation/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/classer.svg" alt="Introduction dissertation" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">dissertation</h3>
-								<p class="card-description">17 x 100 introductions<p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+		<!-- Section 4 : réviser la méthodologie -->
+		<section class="section" id="methodologie">
+			<div class="section-header">
+				<h2 class="section-title">réviser la méthodologie</h2>
+			</div>
+			<div class="card-grid">
+				<article class="card">
+					<a href="fichiers/philo - methodologie - 01 - organiser l'intro de la dissertation/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/classer.svg" alt="Introduction dissertation" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">dissertation</h3>
+							<p class="card-description">17 x 100 introductions</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - methodologie - 02 - assistant de dissertation/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/feuille de route.svg" alt="introduction dissertation" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">feuille de route</h3>
-								<p class="card-description">1 sujet de dissertation<p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - methodologie - 02 - assistant de dissertation/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/feuille de route.svg" alt="introduction dissertation" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">feuille de route</h3>
+							<p class="card-description">1 sujet de dissertation</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - methodologie - 03 - organiser l'intro de l'explication/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/classer.svg" alt="introduction explication" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">explication de texte</h3>
-								<p class="card-description">123 introductions</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - methodologie - 03 - organiser l'intro de l'explication/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/classer.svg" alt="introduction explication" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">explication de texte</h3>
+							<p class="card-description">123 introductions</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - methodologie - 04 - algorigramme/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/algorigramme.svg" alt="Algorigramme" class="card-image">
-								<span class="new-badge">new</span>								
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">algorigramme</h3>
-								<p class="card-description">construire un raisonnement</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - methodologie - 04 - algorigramme/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/algorigramme.svg" alt="Algorigramme" class="card-image">
+							<span class="new-badge">new</span>				
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">algorigramme</h3>
+							<p class="card-description">construire&#8239;un&#8239;raisonnement</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - methodologie - 05 - enchaîner les idees/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/classer.svg" alt="mettre les idées dans le bon ordre" class="card-image">
-								<span class="new-badge">new</span>	
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">enchaîner les idées</h3>
-								<p class="card-description">65 textes</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - methodologie - 05 - enchaîner les idees/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/classer.svg" alt="mettre les idées dans le bon ordre" class="card-image">
+							<span class="new-badge">new</span>	
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">enchaîner les idées</h3>
+							<p class="card-description">65 textes</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - methodologie - 06 - connecteurs logiques/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/repérer.svg" alt="travailler la logique" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">connecteurs logiques</h3>
-								<p class="card-description">65 textes</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - methodologie - 06 - connecteurs logiques/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/repérer.svg" alt="travailler la logique" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">connecteurs logiques</h3>
+							<p class="card-description">65 textes</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
-				</div>
-			</section>
+						</div>
+					</a>
+				</article>
+			</div>
+		</section>
 
-			<!-- Section 5 : réviser le questionnement -->
-			<section class="section" id="questionnement">
-				<div class="section-header">
-					<h2 class="section-title">réviser le questionnement</h2>
-				</div>
-				<div class="card-grid">
-					<article class="card">
-						<a href="fichiers/philo - questionnement - 01 - identifier un argument/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/matching words.svg" alt="identifier un argument" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">identifier un argument</h3>
-								<p class="card-description">100 exemples</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+		<!-- Section 5 : réviser le questionnement -->
+		<section class="section" id="questionnement">
+			<div class="section-header">
+				<h2 class="section-title">réviser le questionnement (en chantier)</h2>
+			</div>
+			<div class="card-grid">
+
+				<article class="card">
+					<a href="fichiers/philo - questionnement - 01 - identifier un argument/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/matching words.svg" alt="identifier un argument" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">identifier un argument</h3>
+							<p class="card-description">100 exemples</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - questionnement - 02 - identifier un sophisme/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/matching words.svg" alt="identifier un sophisme" class="card-image">
-								<span class="new-badge">new</span>						
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">identifier un sophisme</h3>
-								<p class="card-description">100 exemples</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - questionnement - 02 - identifier un sophisme/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/matching words.svg" alt="identifier un sophisme" class="card-image">
+							<span class="new-badge">new</span>			
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">identifier un sophisme</h3>
+							<p class="card-description">100 exemples</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - questionnement - 03 - identifier un probleme/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/matching words.svg" alt="de deux questions à un problème" class="card-image">
-								<span class="new-badge">new</span>							
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">identifier un problème</h3>
-								<p class="card-description">100 exemples</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - questionnement - 03 - identifier un probleme/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/matching words.svg" alt="de deux questions à un problème" class="card-image">
+							<span class="new-badge">new</span>				
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">identifier un problème</h3>
+							<p class="card-description">100 exemples</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - questionnement - 04 - probleme-enjeu/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/matching words.svg" alt="Problème et enjeu" class="card-image">
-								<span class="new-badge">new</span>							
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">problème → enjeu</h3>
-								<p class="card-description">100 exemples</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - questionnement - 04 - probleme-enjeu/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/matching words.svg" alt="Problème et enjeu" class="card-image">
+							<span class="new-badge">new</span>				
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">problème → enjeu</h3>
+							<p class="card-description">100 exemples</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - questionnement - 05 - intitule-probleme/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/matching words.svg" alt="de l'intitulé au problème" class="card-image">
-								<span class="new-badge">new</span>								
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">intitulé → problème</h3>
-								<p class="card-description">100 exemples</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - questionnement - 05 - intitule-probleme/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/matching words.svg" alt="de l'intitulé au problème" class="card-image">
+							<span class="new-badge">new</span>				
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">intitulé → problème</h3>
+							<p class="card-description">100 exemples</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - questionnement - 06 - probleme-intitule/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/matching words.svg" alt="du problème à l'intitulé" class="card-image">
-								<span class="new-badge">new</span>								
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">problème → intitulé</h3>
-								<p class="card-description">100 exemples</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - questionnement - 06 - probleme-intitule/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/matching words.svg" alt="du problème à l'intitulé" class="card-image">
+							<span class="new-badge">new</span>				
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">problème → intitulé</h3>
+							<p class="card-description">100 exemples</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - questionnement - 07 - intitule-enjeu/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/classer.svg" alt="Construire questionnement" class="card-image">
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">intitulé → enjeu</h3>
-								<p class="card-description">17 notions x 100 questions</p>
-								<span class="new-badge">new</span>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - questionnement - 07 - intitule-enjeu/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/classer.svg" alt="Construire questionnement" class="card-image">
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">intitulé → enjeu</h3>
+							<p class="card-description">17 notions x 100 questions</p>
+							<span class="new-badge">new</span>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
-
-					<article class="card">
-						<a href="fichiers/philo - questionnement - 08 - construire un raisonnement/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/raisonnement.svg" alt="Raisonnement logique" class="card-image">
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">quiz / raisonnement logique</h3>
-								<p class="card-description">quiz construire un raisonnement</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
-								</div>
-							</div>
-						</a>
-					</article>
-				</div>
-			</section>
-
-			<!-- Section 6 : réviser les auteurs -->
-			<section class="section" id="auteurs">
-				<div class="section-header">
-					<h2 class="section-title">réviser les auteurs</h2>
-				</div>
-				<div class="card-grid">
+						</div>
+					</a>
+				</article>
 				
-					<article class="card">
-						<a href="fichiers/philo - auteurs - 01 - textes a trous/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/texte à trous.svg" alt="Textes à trous auteurs" class="card-image">
-								<span class="new-badge">new</span>					
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">textes à trous</h3>
-								<p class="card-description">83 auteurs x 10 textes</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - questionnement - 08 - construire un raisonnement/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/raisonnement.svg" alt="Raisonnement logique" class="card-image">
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">quiz / raisonnement logique</h3>
+							<p class="card-description">construire&#8239;un&#8239;raisonnement</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
+			</div>
+		</section>
+
+		<!-- Section 6 : réviser les auteurs -->
+		<section class="section" id="auteurs">
+			<div class="section-header">
+				<h2 class="section-title">réviser les auteurs</h2>
+			</div>
+			<div class="card-grid">
+				<article class="card">
+					<a href="fichiers/philo - auteurs - 01 - quiz/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/quiz.svg" alt="quiz auteurs" class="card-image">
+							<span class="new-badge">new</span>				
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">quiz</h3>
+							<p class="card-description">84 auteurs x 100 questions</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</article>
+
+				<article class="card">
+					<a href="fichiers/philo - auteurs - 02 - citations a trous/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/texte à trous.svg" alt="textes à trous (citations)" class="card-image">
+							<span class="new-badge">new</span>				
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">citations à trous</h3>
+							<p class="card-description">17 notions x 10 textes</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</article>
+		
+				<article class="card">
+					<a href="fichiers/philo - auteurs - 03 - textes a trous/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/texte à trous.svg" alt="Textes à trous auteurs" class="card-image">
+							<span class="new-badge">new</span>			
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">textes à trous</h3>
+							<p class="card-description">83 auteurs x 10 textes</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</article>
+
+				<article class="card">
+					<a href="fichiers/philo - auteurs - 04 - puzzles de philosophes/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/puzzle.svg" alt="Puzzle auteurs" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">puzzles de philosophes</h3>
+							<p class="card-description">en-visager 84 philosophes</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</article>
+
+				<article class="card">
+					<a href="fichiers/philo - auteurs - 05 - d'ac ou pas d'ac/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/auteurs.svg" alt="d'accord ou pas d'accord ?" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">d'ac ou pas d'ac ?</h3>
+							<p class="card-description">84 auteurs x 100 thèses</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</article>
+
+			</div>
+		</section>
+
+		<!-- Section 7 : Baccalauréat φ -->
+		<section class="section" id="bac-philo">
+			<div class="section-header">
+				<h2 class="section-title">baccalauréat φ</h2>
+			</div>
+			<div class="card-grid">
+				<article class="card">
+					<a href="fichiers/philo - bac - 01 - horloge ecrits/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/minuteur.svg" alt="horloge pour les écrits" class="card-image">
+							<span class="new-badge">new</span>				
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">horloge</h3>
+							<p class="card-description">épreuves écrites</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</article>
+
+				<article class="card">
+					<a href="fichiers/philo - bac - 02 - notation/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/écrit.svg" alt="Paliers de notation" class="card-image">
+							<span class="new-badge">new</span>				
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">paliers de notation</h3>
+							<p class="card-description">épreuves écrites</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</article>
+
+				<article class="card">
+					<a href="fichiers/philo - bac - 03 - oral de controle/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/minuteur.svg" alt="Minuteur oral" class="card-image">
+							<span class="new-badge">new</span>				
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">minuteur oral</h3>
+							<p class="card-description">épreuve orale de contrôle</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</article>
+			</div>
+		</section>
+
+		<!-- Section 8 : Baccalauréat HLP -->
+		<section class="section" id="bac-hlp">
+			<div class="section-header">
+				<h2 class="section-title">baccalauréat HLP</h2>
+			</div>
+			<div class="card-grid">
+				<article class="card">
+					<a href="fichiers/hlp - bac - 01 - horloge ecrits/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/minuteur.svg" alt="horloge pour les écrits" class="card-image">
+							<span class="new-badge">new</span>				
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">horloge</h3>
+							<p class="card-description">épreuves écrites</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</article>
+				<article class="card">
+					<a href="fichiers/hlp - bac - 02 - notation/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/écrit.svg" alt="paliers notation HLP" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">paliers de notation</h3>
+							<p class="card-description">épreuves écrites</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</article>
+
+				<article class="card">
+					<a href="fichiers/hlp - bac - 03 - minuteur oral/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/minuteur.svg" alt="minuteur oral" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">minuteur oral</h3>
+							<p class="card-description">grand oral et rattrapage</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</article>
+
+				<article class="card">
+					<a href="fichiers/hlp - bac - 04 - correction partagee/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/évaluation.svg" alt="correction partagée HLP" class="card-image">			
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">correction partagée</h3>
+							<p class="card-description">mode d'emploi</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</article>
+
+				<article class="card">
+					<a href="fichiers/hlp - bac - 05 - evaluation grand oral/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/évaluation.svg" alt="évaluation grand oral" class="card-image">
+							<span class="new-badge">new</span>				
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">évaluer le grand oral</h3>
+							<p class="card-description">pour les présentations</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</article>
+
+				<article class="card">
+					<a href="fichiers/hlp - bac - 06 - prompteur/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/prompteur.svg" alt="Prompteur" class="card-image">
+							<span class="new-badge">new</span>	
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">prompteur</h3>
+							<p class="card-description">pour la fluidité orale</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</article>
+			</div>
+		</section>
+
+		<!-- Section 9 : Option math-philo -->
+		<section class="section" id="math-philo">
+			<div class="section-header">
+				<h2 class="section-title">option math-philo (en chantier)</h2>
+			</div>
+			<div class="card-grid">
+				<article class="card">
+					<a href="fichiers/math philo - harmonie - 01 - harmonie temporelle/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/harmonie temporelle.svg" alt="harmonie temporelle" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">harmonie temporelle</h3>
+							<p class="card-description">rythmes euclidiens</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</article>
+
+				<article class="card">
+					<a href="fichiers/math philo - harmonie - 02 - harmonie lineaire/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/harmonie spatiale.svg" alt="harmonie spatiale" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">harmonie linéaire</h3>
+							<p class="card-description">monocorde pythagoricien</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</article>
+
+				<article class="card">
+					<a href="fichiers/math philo - harmonie - 03 - harmonie circulaire/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/harmonie spatiale.svg" alt="harmonie circulaire" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">harmonie circulaire</h3>
+							<p class="card-description">de pythagore à fibonacci</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</article>
+
+				<article class="card">
+					<a href="fichiers/math philo - harmonie - 04 - harmonie spatiale des longueurs (version 2)/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/harmonie spatiale.svg" alt="Harmonie spatiale v2" class="card-image">
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">harmonie spatiale des longueurs (v2)</h3>
+							<p class="card-description">monocorde pythagoricien approfondi</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</article>
+
+				<article class="card">
+					<a href="fichiers/math philo - 01 - pixel art/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/pixel art.svg" alt="pixel art" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">pixel art philosophique</h3>
+							<p class="card-description">15 exemples</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</article>
+
+				<article class="card">
+					<a href="fichiers/math philo - 02 - monty hall/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/monty hall.svg" alt="Monty Hall" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">jeu de monty hall</h3>
+							<p class="card-description">probabilités et intuition</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</article>
 				
-					<article class="card">
-						<a href="fichiers/philo - auteurs - 02 - quiz/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/quiz.svg" alt="quiz auteurs" class="card-image">
-								<span class="new-badge">new</span>								
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">quiz</h3>
-								<p class="card-description">84 auteurs x 100 questions</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/math philo - 03 - chemin de table de x/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/chemin de table x.svg" alt="Monty Hall" class="card-image">
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">chemin de table</h3>
+							<p class="card-description">réviser les multiplications</p>
+							<div class="difficulty">
+								<div class="prompteur-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>			
 
-					<article class="card">
-						<a href="fichiers/philo - auteurs - 03 - puzzles de philosophes/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/puzzle.svg" alt="Puzzle auteurs" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">puzzles de philosophes</h3>
-								<p class="card-description">reconnaître 84 philosophes</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/math philo - 04 - produit modulaire/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/produit modulaire.svg" alt="produit modulaire" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">produit modulaire</h3>
+							<p class="card-description">exploration mathématique</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>	
+			</div>
+		</section>
 
-					<article class="card">
-						<a href="fichiers/philo - auteurs - 04 - d'ac ou pas d'ac/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/auteurs.svg" alt="d'accord ou pas d'accord ?" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">d'ac ou pas d'ac ?</h3>
-								<p class="card-description">84 auteurs x 100 thèses</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
-								</div>
-							</div>
-						</a>
-					</article>
+		<!-- Section 10 : Créer une application -->
+		<section class="section" id="creer-app">
+			<div class="section-header">
+				<h2 class="section-title">créer une application (fichiers zippés) (en chantier)</h2>
+			</div>
+			<div class="card-grid">
 
-					<article class="card">
-						<a href="fichiers/philo - auteurs - 05 - citations a trous/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/texte à trous.svg" alt="textes à trous (citations)" class="card-image">
-								<span class="new-badge">new</span>								
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">citations à trous</h3>
-								<p class="card-description">17 notions x 10 textes</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - pattern - apparier/application « apparier ».zip" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/matching words.svg" alt="apparier" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">« apparier »</h3>
+							<p class="card-description">en reliant des éléments</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>	
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
-				</div>
-			</section>
+						</div>
+					</a>
+				</article>
 
-			<!-- Section 7 : Baccalauréat φ -->
-			<section class="section" id="bac-philo">
-				<div class="section-header">
-					<h2 class="section-title">baccalauréat φ</h2>
-				</div>
-				<div class="card-grid">
-					<article class="card">
-						<a href="fichiers/philo - bac - 01 - horloge ecrits/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/minuteur.svg" alt="horloge pour les écrits" class="card-image">
-								<span class="new-badge">new</span>								
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">horloge</h3>
-								<p class="card-description">épreuves écrites</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - pattern - classer/application « classer ».zip" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/classer.svg" alt="compléter" class="card-image">
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">« classer »</h3>
+							<p class="card-description">par glisser-déposer</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - bac - 02 - notation/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/écrit.svg" alt="Paliers de notation" class="card-image">
-								<span class="new-badge">new</span>								
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">paliers de notation</h3>
-								<p class="card-description">évaluer les écrits de φ</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - pattern - completer/application « compléter ».zip" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/texte à trous.svg" alt="compléter" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">« compléter »</h3>
+							<p class="card-description">par glisser-déposer</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/philo - bac - 03 - oral de controle/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/minuteur.svg" alt="Minuteur oral" class="card-image">
-								<span class="new-badge">new</span>								
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">minuteur oral</h3>
-								<p class="card-description">oral de contrôle</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - pattern - distinguer/application « distinguer ».zip" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/distinction.svg" alt="distinguer" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">« distinguer »</h3>
+							<p class="card-description">par glisser-déposer</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
-				</div>
-			</section>
+						</div>
+					</a>
+				</article>
 
-			<!-- Section 8 : Baccalauréat HLP -->
-			<section class="section" id="bac-hlp">
-				<div class="section-header">
-					<h2 class="section-title">baccalauréat HLP</h2>
-				</div>
-				<div class="card-grid">
-					<article class="card">
-						<a href="fichiers/hlp - bac - 01 - horloge ecrits/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/minuteur.svg" alt="horloge pour les écrits" class="card-image">
-								<span class="new-badge">new</span>								
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">horloge</h3>
-								<p class="card-description">épreuves écrites</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - pattern - questionner/application « questionner ».zip" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/quiz.svg" alt="Questionner" class="card-image">
+							<span class="new-badge">new</span>	
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">« questionner »</h3>
+							<p class="card-description">par quiz</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
-					<article class="card">
-						<a href="fichiers/hlp - bac - 02 - notation/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/écrit.svg" alt="paliers notation HLP" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">paliers de notation</h3>
-								<p class="card-description">évaluer les écrits d'hlp</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
-								</div>
-							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/hlp - bac - 06 - correction partagee/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/écrit.svg" alt="correction partagée HLP" class="card-image">						
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">correction partagée</h3>
-								<p class="card-description">mode d'emploi</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - pattern - reconstituer/application « reconstituer ».zip" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/reconstituer.svg" alt="reconstituer" class="card-image">
+							<span class="new-badge">new</span>	
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">« reconstituer »</h3>
+							<p class="card-description">par classement</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
+						</div>
+					</a>
+				</article>
 
-					<article class="card">
-						<a href="fichiers/hlp - bac - 03 - minuteur oral/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/minuteur.svg" alt="minuteur oral" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">minuteur oral</h3>
-								<p class="card-description">grand oral et rattrapage</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+				<article class="card">
+					<a href="fichiers/philo - pattern - reperer/application « repérer ».zip" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/repérer.svg" alt="repérer" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">« repérer »</h3>
+							<p class="card-description">par surlignage</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
-
-					<article class="card">
-						<a href="fichiers/hlp - bac - 04 - evaluation grand oral/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/évaluation.svg" alt="évaluation grand oral" class="card-image">
-								<span class="new-badge">new</span>								
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">évaluer le grand oral</h3>
-								<p class="card-description">pour les présentations</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
+						</div>
+					</a>
+				</article>
+			</div>
+		</section>
+		
+		<!-- Section 11 : Divers -->
+		<section class="section" id="divers">
+			<div class="section-header">
+				<h2 class="section-title">divers</h2>
+			</div>
+			<div class="card-grid">
+				<article class="card">
+					<a href="fichiers/divers - 01 - qr code/index.html" class="card-link">
+						<div class="card-image-container">
+							<img src="src/svg/qr code.svg" alt="apparier" class="card-image">
+							<span class="new-badge">new</span>
+						</div>
+						<div class="card-content">
+							<h3 class="card-title">générateur de qr code</h3>
+							<p class="card-description">1 exemple</p>
+							<div class="difficulty">
+								<div class="difficulty-stars">
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
+									<span class="star empty">★</span>
 								</div>
 							</div>
-						</a>
-					</article>
-
-					<article class="card">
-						<a href="fichiers/hlp - bac - 05 - prompteur/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/prompteur.png" alt="Prompteur" class="card-image">
-								<span class="new-badge">new</span>	
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">prompteur</h3>
-								<p class="card-description">pour la fluidité orale</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
-								</div>
-							</div>
-						</a>
-					</article>
-				</div>
-			</section>
-
-			<!-- Section 9 : Option math-philo -->
-			<section class="section" id="math-philo">
-				<div class="section-header">
-					<h2 class="section-title">option math-philo</h2>
-				</div>
-				<div class="card-grid">
-					<article class="card">
-						<a href="fichiers/math philo - harmonie - 01 - harmonie temporelle/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/harmonie temporelle.svg" alt="harmonie temporelle" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">harmonie temporelle</h3>
-								<p class="card-description">rythmes euclidiens</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
-								</div>
-							</div>
-						</a>
-					</article>
-
-					<article class="card">
-						<a href="fichiers/math philo - harmonie - 02 - harmonie lineaire/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/harmonie spatiale.svg" alt="harmonie spatiale" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">harmonie linéaire</h3>
-								<p class="card-description">monocorde pythagoricien</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
-								</div>
-							</div>
-						</a>
-					</article>
-
-					<article class="card">
-						<a href="fichiers/math philo - harmonie - 03 - harmonie circulaire/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/harmonie spatiale.svg" alt="harmonie circulaire" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">harmonie circulaire</h3>
-								<p class="card-description">de pythagore à fibonacci</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
-								</div>
-							</div>
-						</a>
-					</article>
-
-					<article class="card">
-						<a href="fichiers/math philo - harmonie - 04 - harmonie spatiale des longueurs (version 2)/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/harmonie spatiale.svg" alt="Harmonie spatiale v2" class="card-image">
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">harmonie spatiale des longueurs (v2)</h3>
-								<p class="card-description">monocorde pythagoricien approfondi</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
-								</div>
-							</div>
-						</a>
-					</article>
-
-					<article class="card">
-						<a href="fichiers/math philo - 01 - pixel art/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/pixel art.svg" alt="pixel art" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">pixel art philosophique</h3>
-								<p class="card-description">15 exemples</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
-								</div>
-							</div>
-						</a>
-					</article>
-
-					<article class="card">
-						<a href="fichiers/math philo - 02 - monty hall/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/monty hall.svg" alt="Monty Hall" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">jeu de monty hall</h3>
-								<p class="card-description">probabilités et intuition</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
-								</div>
-							</div>
-						</a>
-					</article>
-					
-					<article class="card">
-						<a href="fichiers/math philo - 03 - chemin de table de x/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/chemin de table x.svg" alt="Monty Hall" class="card-image">
-								<span class="new-badge">nouveau</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">chemin de table</h3>
-								<p class="card-description">réviser les multiplications</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
-								</div>
-							</div>
-						</a>
-					</article>					
-
-					<article class="card">
-						<a href="fichiers/math philo - 04 - produit modulaire/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/produit modulaire.svg" alt="produit modulaire" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">produit modulaire</h3>
-								<p class="card-description">exploration mathématique</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
-								</div>
-							</div>
-						</a>
-					</article>	
-				</div>
-			</section>
-
-			<!-- Section 10 : Créer une application -->
-			<section class="section" id="creer-app">
-				<div class="section-header">
-					<h2 class="section-title">créer une application (fichiers zippés)</h2>
-				</div>
-				<div class="card-grid">
-					<article class="card">
-						<a href="fichiers/philo - pattern - 01 - apparier/application « apparier ».zip" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/matching words.svg" alt="apparier" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">« apparier »</h3>
-								<p class="card-description">en reliant des éléments</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>		
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
-								</div>
-							</div>
-						</a>
-					</article>
-
-					<article class="card">
-						<a href="fichiers/philo - pattern - 02 - classer/application « classer ».zip" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/classer.svg" alt="compléter" class="card-image">
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">« classer »</h3>
-								<p class="card-description">par glisser-déposer</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
-								</div>
-							</div>
-						</a>
-					</article>
-
-					<article class="card">
-						<a href="fichiers/philo - pattern - 03 - completer/application « compléter ».zip" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/texte à trous.svg" alt="compléter" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">« compléter »</h3>
-								<p class="card-description">par glisser-déposer</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
-								</div>
-							</div>
-						</a>
-					</article>
-
-					<article class="card">
-						<a href="fichiers/philo - pattern - 04 - distinguer/application « distinguer ».zip" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/distinction.svg" alt="distinguer" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">« distinguer »</h3>
-								<p class="card-description">par glisser-déposer</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
-								</div>
-							</div>
-						</a>
-					</article>
-
-					<article class="card">
-						<a href="fichiers/philo - pattern - 05 - questionner/application « questionner ».zip" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/quiz.svg" alt="Questionner" class="card-image">
-								<span class="new-badge">new</span>	
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">« questionner »</h3>
-								<p class="card-description">par quiz</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
-								</div>
-							</div>
-						</a>
-					</article>
-
-					<article class="card">
-						<a href="fichiers/philo - pattern - 06 - reconstituer/application « reconstituer ».zip" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/reconstituer.svg" alt="reconstituer" class="card-image">
-								<span class="new-badge">new</span>	
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">« reconstituer »</h3>
-								<p class="card-description">par classement</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
-								</div>
-							</div>
-						</a>
-					</article>
-
-					<article class="card">
-						<a href="fichiers/philo - pattern - 07 - reperer/application « repérer ».zip" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/repérer.svg" alt="repérer" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">« repérer »</h3>
-								<p class="card-description">par surlignage</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
-								</div>
-							</div>
-						</a>
-					</article>
-				</div>
-			</section>
-			
-			<!-- Section 11 : Divers -->
-			<section class="section" id="creer-app">
-				<div class="section-header">
-					<h2 class="section-title">divers</h2>
-				</div>
-				<div class="card-grid">
-					<article class="card">
-						<a href="fichiers/divers - 01 - qr code/index.html" class="card-link">
-							<div class="card-image-container">
-								<img src="src/svg/qr code.svg" alt="apparier" class="card-image">
-								<span class="new-badge">new</span>
-							</div>
-							<div class="card-content">
-								<h3 class="card-title">générateur de qr code</h3>
-								<p class="card-description">1 exemple</p>
-								<div class="difficulty">
-									<div class="difficulty-stars">
-										<span class="star empty">★</span>		
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-										<span class="star empty">★</span>
-									</div>
-								</div>
-							</div>
-						</a>
-					</article>
-				</div>
-			</section>
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-		</main>
+						</div>
+					</a>
+				</article>
+			</div>
+		</section>
+	</main>
 	</div>
 
 	<!-- Menu overlay -->
@@ -2570,176 +2553,176 @@ body.dark-mode .toolbar h2 {
 	</div>
 
 	<script>
-		(function() {
-			'use strict';
+	(function() {
+		'use strict';
 
-			const body = document.body;
-			const menuOverlay = document.getElementById('menu-overlay');
-			const slideMenu = document.getElementById('slideMenu');
-			const menuBtn = document.getElementById('menu-btn');
-			const menuClose = document.getElementById('menu-close');
+		const body = document.body;
+		const menuOverlay = document.getElementById('menu-overlay');
+		const slideMenu = document.getElementById('slideMenu');
+		const menuBtn = document.getElementById('menu-btn');
+		const menuClose = document.getElementById('menu-close');
 
-			const subPresentation = document.getElementById('submenuPresentation');
-			const subSettings = document.getElementById('submenuSettings');
-			const subShortcuts = document.getElementById('submenuShortcuts');
-			const subAbout = document.getElementById('submenuAbout');
-			const submenus = [subPresentation, subSettings, subShortcuts, subAbout];
+		const subPresentation = document.getElementById('submenuPresentation');
+		const subSettings = document.getElementById('submenuSettings');
+		const subShortcuts = document.getElementById('submenuShortcuts');
+		const subAbout = document.getElementById('submenuAbout');
+		const submenus = [subPresentation, subSettings, subShortcuts, subAbout];
 
-			const openPresentation = document.getElementById('openPresentationSub');
-			const openSettings = document.getElementById('openSettingsSub');
-			const openShortcuts = document.getElementById('openShortcutsSub');
-			const openAbout = document.getElementById('openAboutSub');
+		const openPresentation = document.getElementById('openPresentationSub');
+		const openSettings = document.getElementById('openSettingsSub');
+		const openShortcuts = document.getElementById('openShortcutsSub');
+		const openAbout = document.getElementById('openAboutSub');
 
-			const darkModeToggle = document.getElementById('darkModeToggle');
-			const homeBtn = document.getElementById('home-btn');
-			const reloadBtn = document.getElementById('reload-btn');
-			const fullscreenBtn = document.getElementById('fullscreen-btn');
+		const darkModeToggle = document.getElementById('darkModeToggle');
+		const homeBtn = document.getElementById('home-btn');
+		const reloadBtn = document.getElementById('reload-btn');
+		const fullscreenBtn = document.getElementById('fullscreen-btn');
 
-			function toggleMainMenu(force) {
-				const willOpen = (force !== undefined) ? force : !slideMenu.classList.contains('active');
-				slideMenu.classList.toggle('active', willOpen);
-				menuOverlay.classList.toggle('active', willOpen);
-				if (!willOpen) closeAllSubmenus();
+		function toggleMainMenu(force) {
+			const willOpen = (force !== undefined) ? force : !slideMenu.classList.contains('active');
+			slideMenu.classList.toggle('active', willOpen);
+			menuOverlay.classList.toggle('active', willOpen);
+			if (!willOpen) closeAllSubmenus();
+		}
+
+		function closeAllSubmenus() {
+			submenus.forEach(s => s && s.classList.remove('active'));
+		}
+
+		function openSubmenu(submenu) {
+			closeAllSubmenus();
+			if (submenu) submenu.classList.add('active');
+		}
+
+		function applyDarkMode(enabled) {
+			body.classList.toggle('dark-mode', enabled);
+			if (darkModeToggle) darkModeToggle.checked = enabled;
+			localStorage.setItem('darkMode', enabled ? 'enabled' : 'disabled');
+		}
+
+		if (localStorage.getItem('darkMode') === 'enabled') {
+			applyDarkMode(true);
+		}
+
+		if (darkModeToggle) {
+			darkModeToggle.addEventListener('change', (e) => applyDarkMode(e.target.checked));
+		}
+
+		if (menuBtn) menuBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMainMenu(); });
+		if (menuClose) menuClose.addEventListener('click', () => toggleMainMenu(false));
+		if (menuOverlay) menuOverlay.addEventListener('click', () => toggleMainMenu(false));
+
+		if (openPresentation) openPresentation.addEventListener('click', (e) => { e.stopPropagation(); openSubmenu(subPresentation); });
+		if (openSettings) openSettings.addEventListener('click', (e) => { e.stopPropagation(); openSubmenu(subSettings); });
+		if (openShortcuts) openShortcuts.addEventListener('click', (e) => { e.stopPropagation(); openSubmenu(subShortcuts); });
+		if (openAbout) openAbout.addEventListener('click', (e) => { e.stopPropagation(); openSubmenu(subAbout); });
+
+		document.querySelectorAll('.submenu-close').forEach(btn => {
+			btn.addEventListener('click', (e) => { e.stopPropagation(); closeAllSubmenus(); });
+		});
+
+		if (slideMenu) slideMenu.addEventListener('click', e => e.stopPropagation());
+		submenus.forEach(s => s && s.addEventListener('click', e => e.stopPropagation()));
+
+		function toggleFullscreen() {
+			if (!document.fullscreenElement) {
+				document.documentElement.requestFullscreen().catch(err => console.warn(err));
+			} else {
+				document.exitFullscreen();
 			}
+		}
+		if (fullscreenBtn) fullscreenBtn.addEventListener('click', toggleFullscreen);
 
-			function closeAllSubmenus() {
-				submenus.forEach(s => s && s.classList.remove('active'));
-			}
-
-			function openSubmenu(submenu) {
-				closeAllSubmenus();
-				if (submenu) submenu.classList.add('active');
-			}
-
-			function applyDarkMode(enabled) {
-				body.classList.toggle('dark-mode', enabled);
-				if (darkModeToggle) darkModeToggle.checked = enabled;
-				localStorage.setItem('darkMode', enabled ? 'enabled' : 'disabled');
-			}
-
-			if (localStorage.getItem('darkMode') === 'enabled') {
-				applyDarkMode(true);
-			}
-
-			if (darkModeToggle) {
-				darkModeToggle.addEventListener('change', (e) => applyDarkMode(e.target.checked));
-			}
-
-			if (menuBtn) menuBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMainMenu(); });
-			if (menuClose) menuClose.addEventListener('click', () => toggleMainMenu(false));
-			if (menuOverlay) menuOverlay.addEventListener('click', () => toggleMainMenu(false));
-
-			if (openPresentation) openPresentation.addEventListener('click', (e) => { e.stopPropagation(); openSubmenu(subPresentation); });
-			if (openSettings) openSettings.addEventListener('click', (e) => { e.stopPropagation(); openSubmenu(subSettings); });
-			if (openShortcuts) openShortcuts.addEventListener('click', (e) => { e.stopPropagation(); openSubmenu(subShortcuts); });
-			if (openAbout) openAbout.addEventListener('click', (e) => { e.stopPropagation(); openSubmenu(subAbout); });
-
-			document.querySelectorAll('.submenu-close').forEach(btn => {
-				btn.addEventListener('click', (e) => { e.stopPropagation(); closeAllSubmenus(); });
-			});
-
-			if (slideMenu) slideMenu.addEventListener('click', e => e.stopPropagation());
-			submenus.forEach(s => s && s.addEventListener('click', e => e.stopPropagation()));
-
-			function toggleFullscreen() {
-				if (!document.fullscreenElement) {
-					document.documentElement.requestFullscreen().catch(err => console.warn(err));
+		document.addEventListener('fullscreenchange', () => {
+			const isFullscreen = !!document.fullscreenElement;
+			if (fullscreenBtn) {
+				fullscreenBtn.classList.toggle('fullscreen-active', isFullscreen);
+				if (isFullscreen) {
+					fullscreenBtn.innerHTML = `<svg class="fullscreen-exit-icon" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"></path></svg>`;
 				} else {
-					document.exitFullscreen();
+					fullscreenBtn.innerHTML = `<svg class="fullscreen-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt"><line x1="4" y1="5" x2="10" y2="5" stroke="currentColor" /><line x1="5" y1="6" x2="5" y2="10" stroke="currentColor" /><line x1="14" y1="5" x2="20" y2="5" stroke="currentColor" /><line x1="19" y1="6" x2="19" y2="10" stroke="currentColor" /><line x1="5" y1="14" x2="5" y2="20" stroke="currentColor" /><line x1="6" y1="19" x2="10" y2="19" stroke="currentColor" /><line x1="14" y1="19" x2="20" y2="19" stroke="currentColor" /><line x1="19" y1="14" x2="19" y2="18" stroke="currentColor" /></svg>`;
 				}
 			}
-			if (fullscreenBtn) fullscreenBtn.addEventListener('click', toggleFullscreen);
+		});
 
-			document.addEventListener('fullscreenchange', () => {
-				const isFullscreen = !!document.fullscreenElement;
-				if (fullscreenBtn) {
-					fullscreenBtn.classList.toggle('fullscreen-active', isFullscreen);
-					if (isFullscreen) {
-						fullscreenBtn.innerHTML = `<svg class="fullscreen-exit-icon" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"></path></svg>`;
-					} else {
-						fullscreenBtn.innerHTML = `<svg class="fullscreen-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt"><line x1="4" y1="5" x2="10" y2="5" stroke="currentColor" /><line x1="5" y1="6" x2="5" y2="10" stroke="currentColor" /><line x1="14" y1="5" x2="20" y2="5" stroke="currentColor" /><line x1="19" y1="6" x2="19" y2="10" stroke="currentColor" /><line x1="5" y1="14" x2="5" y2="20" stroke="currentColor" /><line x1="6" y1="19" x2="10" y2="19" stroke="currentColor" /><line x1="14" y1="19" x2="20" y2="19" stroke="currentColor" /><line x1="19" y1="14" x2="19" y2="18" stroke="currentColor" /></svg>`;
-					}
+		if (reloadBtn) reloadBtn.addEventListener('click', () => location.reload());
+		if (homeBtn) {
+			homeBtn.addEventListener('click', () => window.open('https://pedagogie.ac-lille.fr/philosophie/boite-a-outil/', '_blank'));
+			const wrapper = homeBtn.querySelector('.icon-wrapper');
+			if (wrapper) {
+				homeBtn.addEventListener('mouseenter', () => {
+					wrapper.style.animation = 'tourne360 2s infinite linear';
+				});
+				homeBtn.addEventListener('mouseleave', () => {
+					wrapper.style.animation = 'none';
+					wrapper.style.transform = 'rotateY(0deg)';
+				});
+			}
+		}
+
+		document.addEventListener('keydown', (e) => {
+			if (e.target.matches('input, textarea, select, [contenteditable]')) return;
+			const key = e.key.toLowerCase();
+			if (key === 'm') { e.preventDefault(); toggleMainMenu(); }
+			else if (key === 'f') { e.preventDefault(); toggleFullscreen(); }
+			else if (key === 'r') { e.preventDefault(); location.reload(); }
+			else if (key === 'h') { e.preventDefault(); window.open('https://pedagogie.ac-lille.fr/philosophie/boite-a-outil/', '_blank'); }
+			else if (key === '?') { e.preventDefault(); openSubmenu(subShortcuts); }
+			else if (e.key === 'Escape') {
+				if (document.querySelector('.submenu.active')) closeAllSubmenus();
+				else if (slideMenu.classList.contains('active')) toggleMainMenu(false);
+				else if (document.fullscreenElement) document.exitFullscreen();
+			}
+		});
+
+		function rearrangeToolbarForMobile() {
+			const toolbarLeft = document.querySelector('.toolbar-left');
+			const toolbarRight = document.querySelector('.toolbar-right');
+			const fullscreen = document.getElementById('fullscreen-btn');
+			const menu = document.getElementById('menu-btn');
+			if (window.innerWidth < 768) {
+				if (fullscreen && menu && toolbarRight) {
+					if (!toolbarLeft.contains(fullscreen)) toolbarLeft.appendChild(fullscreen);
+					if (!toolbarLeft.contains(menu)) toolbarLeft.appendChild(menu);
 				}
-			});
-
-			if (reloadBtn) reloadBtn.addEventListener('click', () => location.reload());
-			if (homeBtn) {
-				homeBtn.addEventListener('click', () => window.open('https://pedagogie.ac-lille.fr/philosophie/boite-a-outil/', '_blank'));
-				const wrapper = homeBtn.querySelector('.icon-wrapper');
-				if (wrapper) {
-					homeBtn.addEventListener('mouseenter', () => {
-						wrapper.style.animation = 'tourne360 2s infinite linear';
-					});
-					homeBtn.addEventListener('mouseleave', () => {
-						wrapper.style.animation = 'none';
-						wrapper.style.transform = 'rotateY(0deg)';
-					});
+			} else {
+				if (fullscreen && menu && toolbarRight) {
+					toolbarRight.innerHTML = '';
+					toolbarRight.appendChild(fullscreen);
+					toolbarRight.appendChild(menu);
+					const home = document.getElementById('home-btn');
+					const reload = document.getElementById('reload-btn');
+					toolbarLeft.innerHTML = '';
+					toolbarLeft.appendChild(home);
+					toolbarLeft.appendChild(reload);
 				}
 			}
+		}
+		window.addEventListener('load', rearrangeToolbarForMobile);
+		window.addEventListener('resize', rearrangeToolbarForMobile);
 
-			document.addEventListener('keydown', (e) => {
-				if (e.target.matches('input, textarea, select, [contenteditable]')) return;
-				const key = e.key.toLowerCase();
-				if (key === 'm') { e.preventDefault(); toggleMainMenu(); }
-				else if (key === 'f') { e.preventDefault(); toggleFullscreen(); }
-				else if (key === 'r') { e.preventDefault(); location.reload(); }
-				else if (key === 'h') { e.preventDefault(); window.open('https://pedagogie.ac-lille.fr/philosophie/boite-a-outil/', '_blank'); }
-				else if (key === '?') { e.preventDefault(); openSubmenu(subShortcuts); }
-				else if (e.key === 'Escape') {
-					if (document.querySelector('.submenu.active')) closeAllSubmenus();
-					else if (slideMenu.classList.contains('active')) toggleMainMenu(false);
-					else if (document.fullscreenElement) document.exitFullscreen();
-				}
-			});
-
-			function rearrangeToolbarForMobile() {
-				const toolbarLeft = document.querySelector('.toolbar-left');
-				const toolbarRight = document.querySelector('.toolbar-right');
-				const fullscreen = document.getElementById('fullscreen-btn');
-				const menu = document.getElementById('menu-btn');
-				if (window.innerWidth < 768) {
-					if (fullscreen && menu && toolbarRight) {
-						if (!toolbarLeft.contains(fullscreen)) toolbarLeft.appendChild(fullscreen);
-						if (!toolbarLeft.contains(menu)) toolbarLeft.appendChild(menu);
-					}
-				} else {
-					if (fullscreen && menu && toolbarRight) {
-						toolbarRight.innerHTML = '';
-						toolbarRight.appendChild(fullscreen);
-						toolbarRight.appendChild(menu);
-						const home = document.getElementById('home-btn');
-						const reload = document.getElementById('reload-btn');
-						toolbarLeft.innerHTML = '';
-						toolbarLeft.appendChild(home);
-						toolbarLeft.appendChild(reload);
-					}
-				}
-			}
-			window.addEventListener('load', rearrangeToolbarForMobile);
-			window.addEventListener('resize', rearrangeToolbarForMobile);
-
-			document.addEventListener('DOMContentLoaded', function() {
-				const randomButton = document.getElementById('randomButton');
-				if (randomButton) {
-					randomButton.addEventListener('click', function(e) {
-						e.preventDefault();
-						const sections = document.querySelectorAll('.section');
-						const sectionsWithCards = [];
-						sections.forEach(section => {
-							const cards = section.querySelectorAll('.card');
-							if (cards.length > 0) sectionsWithCards.push({ element: section, cards: cards });
-						});
-						if (sectionsWithCards.length === 0) return;
-						const randomSectionIndex = Math.floor(Math.random() * sectionsWithCards.length);
-						const selectedSection = sectionsWithCards[randomSectionIndex];
-						const randomCardIndex = Math.floor(Math.random() * selectedSection.cards.length);
-						const selectedCard = selectedSection.cards[randomCardIndex];
-						const cardLink = selectedCard.querySelector('.card-link');
-						if (cardLink && cardLink.href) window.location.href = cardLink.href;
+		document.addEventListener('DOMContentLoaded', function() {
+			const randomButton = document.getElementById('randomButton');
+			if (randomButton) {
+				randomButton.addEventListener('click', function(e) {
+					e.preventDefault();
+					const sections = document.querySelectorAll('.section');
+					const sectionsWithCards = [];
+					sections.forEach(section => {
+						const cards = section.querySelectorAll('.card');
+						if (cards.length > 0) sectionsWithCards.push({ element: section, cards: cards });
 					});
-				}
-			});
-		})();
+					if (sectionsWithCards.length === 0) return;
+					const randomSectionIndex = Math.floor(Math.random() * sectionsWithCards.length);
+					const selectedSection = sectionsWithCards[randomSectionIndex];
+					const randomCardIndex = Math.floor(Math.random() * selectedSection.cards.length);
+					const selectedCard = selectedSection.cards[randomCardIndex];
+					const cardLink = selectedCard.querySelector('.card-link');
+					if (cardLink && cardLink.href) window.location.href = cardLink.href;
+				});
+			}
+		});
+	})();
 	</script>
 </body>
 </html>
